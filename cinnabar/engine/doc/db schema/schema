@@ -1,0 +1,69 @@
+
+### 1. Master Documents Table (`documents`)
+
+|**Database Attribute**|**Python Source (parse_booknlp.py)**|**Mapping Status**|
+|---|---|---|
+|`id`|`document_id` passed into ingestion functions|**DONE**|
+|`title`|Handled at app level before DB execution|**HANDLED_BY_SYSTEM**|
+|`full_text`|Source file text|**HANDLED_BY_SYSTEM**|
+|`word_count`|`len(token_map)`|**DONE**|
+|`created_at` / `updated_at`|SQLite `DEFAULT CURRENT_TIMESTAMP`|**HANDLED_BY_SYSTEM**|
+
+### 2. Master Entities Table (`entities`)
+
+|**Database Attribute**|**Python Source (parse_booknlp.py)**|**Mapping Status**|
+|---|---|---|
+|`id`|Primary Key `AUTOINCREMENT` (`coref_to_db_id`)|**DONE**|
+|`coref_id`|`char["coref_id"]` (`parse_characters`)|**DONE**|
+|`canonical_name`|`char["canonical_name"]` (`parse_characters`)|**DONE**|
+|`category`|`char["category"]` (`"PER"`)|**DONE**|
+|`gender_argmax`|`char["gender_argmax"]` (`parse_characters`)|**DONE**|
+|`note_path`|Reserved for lore file path|**HANDLED_BY_SYSTEM**|
+|`is_user_created`|Default `0`|**HANDLED_BY_SYSTEM**|
+|`metadata_json`|Reserved for extra attributes|**HANDLED_BY_SYSTEM**|
+
+### 3. Positional Entity Mentions Table (`entity_mentions`)
+
+|**Database Attribute**|**Python Source (parse_booknlp.py)**|**Mapping Status**|
+|---|---|---|
+|`id`|Primary Key `AUTOINCREMENT`|**HANDLED_BY_SYSTEM**|
+|`entity_id`|`coref_map.get(m["coref_id"])` (`insert_mentions`)|**DONE**|
+|`document_id`|`document_id` (`insert_mentions`)|**DONE**|
+|`mention_text`|`m["mention_text"]` (`parse_mentions`)|**DONE**|
+|`start_char`|`token_map[start_tok]["start_char"]` (`parse_mentions`)|**DONE**|
+|`end_char`|`token_map[end_tok]["end_char"]` (`parse_mentions`)|**DONE**|
+|`confidence`|Default `1.0`|**HANDLED_BY_SYSTEM**|
+|`source_model`|Hardcoded `'booknlp'` in `insert_mentions`|**DONE**|
+
+### 4. Spoken Dialogue Table (`quotes`)
+
+|**Database Attribute**|**Python Source (parse_booknlp.py)**|**Mapping Status**|
+|---|---|---|
+|`id`|Primary Key `AUTOINCREMENT`|**HANDLED_BY_SYSTEM**|
+|`entity_id`|`coref_map.get(q["coref_id"])` (`insert_quotes`)|**DONE**|
+|`document_id`|`document_id` (`insert_quotes`)|**DONE**|
+|`quote_text`|`q["quote_text"]` (`parse_quotes`)|**DONE**|
+|`start_char`|`token_map[q_start]["start_char"]` (`parse_quotes`)|**DONE**|
+|`end_char`|`token_map[q_end]["end_char"]` (`parse_quotes`)|**DONE**|
+|`addressee_entity_id`|Reserved for listener resolution|**HANDLED_BY_SYSTEM**|
+
+### 5. Foundational Word Tokens Table (`word_tokens`)
+
+|**Database Attribute**|**Python Source (parse_booknlp.py)**|**Mapping Status**|
+|---|---|---|
+|`id`|Primary Key `AUTOINCREMENT`|**HANDLED_BY_SYSTEM**|
+|`document_id`|`document_id` (`parse_tokens`)|**DONE**|
+|`sentence_id`|`int(row["sentence_ID"])` (`parse_tokens`)|**DONE**|
+|`token_index`|`int(row["token_ID_within_document"])` (`parse_tokens`)|**DONE**|
+|`word`|`row["word"]` (`parse_tokens`)|**DONE**|
+|`lemma`|`row["lemma"]` (`parse_tokens`)|**DONE**|
+|`pos_tag`|`row["POS_tag"]` (`parse_tokens`)|**DONE**|
+|`supersense`|`row["supersense"]` (`parse_tokens`)|**DONE**|
+|`start_char`|`int(row["byte_onset"])` (`parse_tokens`)|**DONE**|
+|`end_char`|`int(row["byte_offset"])` (`parse_tokens`)|**DONE**|
+
+### 6. Taxonomy (`tag_definitions`) & Overlay Ledger (`text_annotations`)
+
+|**Database Attribute**|**Python Source (parse_booknlp.py)**|**Mapping Status**|
+|---|---|---|
+|All Attributes|Not populated by BookNLP|**HANDLED_BY_SYSTEM** _(Reserved for GLiNER, user highlights, or UI tags)_|

@@ -1,0 +1,12 @@
+COREF	start_token	end_token	prop	cat	text
+3	1	1	PRON	PER	I
+4	5	5	PRON	PER	we
+0	12	12	PROP	PER	Arthur
+1	16	16	PROP	PER	Ford
+1	19	19	PRON	PER	him
+1	22	22	PRON	PER	his
+0	30	30	PROP	PER	Arthur
+1	33	33	PRON	PER	me
+0	36	36	PROP	PER	Arthur
+1	40	40	PROP	PER	Ford
+2	42	44	NOM	FAC	the glowing cavern

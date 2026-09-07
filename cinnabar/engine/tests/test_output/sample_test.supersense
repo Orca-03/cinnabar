@@ -1,0 +1,16 @@
+start_token	end_token	supersense_category	text
+4	4	verb.cognition	think
+7	8	verb.motion	go in
+12	12	noun.person	Arthur
+13	13	verb.communication	said
+16	16	noun.person	Ford
+17	17	verb.perception	looked
+21	21	verb.change	adjusting
+23	23	noun.artifact	coat
+30	30	noun.person	Arthur
+32	32	verb.cognition	Trust
+36	36	noun.person	Arthur
+37	37	verb.body	sighed
+39	39	verb.motion	followed
+40	40	noun.person	Ford
+44	44	noun.object	cavern
