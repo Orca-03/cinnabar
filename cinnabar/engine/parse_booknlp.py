@@ -1,20 +1,58 @@
+import csv
+import json
+import sqlite3
+from pathlib import Path
+from typing import TextIO
+
+
+# -------------------------------------------------------------------
+# 1. Stream Readers
+# -------------------------------------------------------------------
+
+
+def read_tsv_stream(stream):
+    # type: (TextIO) -> list[dict]
+    """Reads a TSV stream into dictionaries with QUOTE_NONE protection."""
+    return list(csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE))
+
+
+def read_tsv_file(file_path):
+    # type: (Path) -> list[dict]
+    """Safely opens and reads a TSV file if it exists."""
+    if not file_path.exists():
+        return []
+    with open(file_path, mode="r", encoding="utf-8") as f:
+        return read_tsv_stream(f)
+    
+    
+# -------------------------------------------------------------------
+# 2. Parsers with Explicit Schema Mappings
+# -------------------------------------------------------------------
+
+
 def parse_tokens(rows):
-    # -> dict[int, dict[str, int]]
-    # Parses raw BookNLP .tokens rows into an in-memory lookup dictionary.
-    # Returns: dict mapping token_ID -> {"start_char": byte_onset, "end_char": byte_offset}
+    # -> dict[int, dict[str, str | int | None]]
+    """Parses raw BookNLP .tokens rows into an in-memory lookup dictionary."""
     token_map = {}
     for row in rows:
         token_id = int(row["token_ID_within_document"])
+        raw_supersense = row.get("supersense", "").strip()
+
         token_map[token_id] = {
             "start_char": int(row["byte_onset"]),
             "end_char": int(row["byte_offset"]),
+            "word": row.get("word", ""),
+            "lemma": row.get("lemma", ""),
+            "pos_tag": row.get("POS_tag", ""),
+            "fine_pos_tag": row.get("fine_POS_tag", ""),
+            "supersense": raw_supersense if raw_supersense else None,
         }
     return token_map
 
 
 def parse_characters(book_data):
     # -> list[dict]
-    # Extracts canonical character profiles and coreference metadata from .book JSON payload.
+    """Extracts canonical character profiles and coreference metadata from .book JSON payload."""
     characters = []
     for char in book_data.get("characters", []):
         proper_names = [
@@ -35,7 +73,7 @@ def parse_characters(book_data):
 
 def parse_mentions(rows, token_map):
     # -> list[dict]
-    # Parses .entities rows using the token_map to resolve character byte spans.
+    """Parses .entities rows using the token_map to resolve character byte spans."""
     mentions = []
     for row in rows:
         start_tok = int(row["start_token"])
@@ -53,7 +91,7 @@ def parse_mentions(rows, token_map):
 
 def parse_quotes(rows, token_map):
     # -> list[dict]
-    # Parses .quotes rows using the token_map to resolve character byte spans.
+    """Parses .quotes rows using the token_map to resolve character byte spans."""
     quotes = []
     for row in rows:
         q_start = int(row["quote_start"])
