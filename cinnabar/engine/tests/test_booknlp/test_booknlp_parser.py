@@ -17,7 +17,7 @@ from engine.parse_booknlp import (
 
 # Resolve path to test_output relative to this test file location
 TEST_DIR = Path(__file__).resolve().parent
-SAMPLE_DIR = TEST_DIR / "test_output"
+SAMPLE_DIR = TEST_DIR / "test_output_booknlp"
 
 class TestTSVReader(unittest.TestCase):
     """Step 1: Test reading a TSV stream into dictionaries using in-memory string streams."""

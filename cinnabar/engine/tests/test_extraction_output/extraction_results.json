@@ -1,0 +1,3777 @@
+{
+  "booknlp": {
+    "tokens": {
+      "0": {
+        "start_char": 0,
+        "end_char": 7,
+        "word": "Chapter",
+        "lemma": "chapter",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "1": {
+        "start_char": 8,
+        "end_char": 9,
+        "word": "1",
+        "lemma": "1",
+        "pos_tag": "NUM",
+        "fine_pos_tag": "CD",
+        "supersense": null
+      },
+      "2": {
+        "start_char": 9,
+        "end_char": 10,
+        "word": ":",
+        "lemma": ":",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ":",
+        "supersense": null
+      },
+      "3": {
+        "start_char": 11,
+        "end_char": 14,
+        "word": "The",
+        "lemma": "the",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "4": {
+        "start_char": 15,
+        "end_char": 25,
+        "word": "Clockmaker",
+        "lemma": "Clockmaker",
+        "pos_tag": "PROPN",
+        "fine_pos_tag": "NNP",
+        "supersense": null
+      },
+      "5": {
+        "start_char": 25,
+        "end_char": 27,
+        "word": "'s",
+        "lemma": "'s",
+        "pos_tag": "PART",
+        "fine_pos_tag": "POS",
+        "supersense": null
+      },
+      "6": {
+        "start_char": 28,
+        "end_char": 34,
+        "word": "Ledger",
+        "lemma": "Ledger",
+        "pos_tag": "PROPN",
+        "fine_pos_tag": "NNP",
+        "supersense": null
+      },
+      "7": {
+        "start_char": 36,
+        "end_char": 41,
+        "word": "Elias",
+        "lemma": "Elias",
+        "pos_tag": "PROPN",
+        "fine_pos_tag": "NNP",
+        "supersense": null
+      },
+      "8": {
+        "start_char": 42,
+        "end_char": 47,
+        "word": "Finch",
+        "lemma": "Finch",
+        "pos_tag": "PROPN",
+        "fine_pos_tag": "NNP",
+        "supersense": null
+      },
+      "9": {
+        "start_char": 48,
+        "end_char": 51,
+        "word": "sat",
+        "lemma": "sit",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "10": {
+        "start_char": 52,
+        "end_char": 59,
+        "word": "hunched",
+        "lemma": "hunch",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBN",
+        "supersense": null
+      },
+      "11": {
+        "start_char": 60,
+        "end_char": 64,
+        "word": "over",
+        "lemma": "over",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "12": {
+        "start_char": 65,
+        "end_char": 68,
+        "word": "his",
+        "lemma": "his",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP$",
+        "supersense": null
+      },
+      "13": {
+        "start_char": 69,
+        "end_char": 77,
+        "word": "mahogany",
+        "lemma": "mahogany",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "14": {
+        "start_char": 78,
+        "end_char": 82,
+        "word": "desk",
+        "lemma": "desk",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "15": {
+        "start_char": 82,
+        "end_char": 83,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "16": {
+        "start_char": 84,
+        "end_char": 87,
+        "word": "his",
+        "lemma": "his",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP$",
+        "supersense": null
+      },
+      "17": {
+        "start_char": 88,
+        "end_char": 92,
+        "word": "long",
+        "lemma": "long",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "18": {
+        "start_char": 92,
+        "end_char": 93,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "19": {
+        "start_char": 94,
+        "end_char": 97,
+        "word": "ink",
+        "lemma": "ink",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "20": {
+        "start_char": 97,
+        "end_char": 98,
+        "word": "-",
+        "lemma": "-",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "HYPH",
+        "supersense": null
+      },
+      "21": {
+        "start_char": 98,
+        "end_char": 105,
+        "word": "stained",
+        "lemma": "stain",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBN",
+        "supersense": null
+      },
+      "22": {
+        "start_char": 106,
+        "end_char": 113,
+        "word": "fingers",
+        "lemma": "finger",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NNS",
+        "supersense": null
+      },
+      "23": {
+        "start_char": 114,
+        "end_char": 124,
+        "word": "delicately",
+        "lemma": "delicately",
+        "pos_tag": "ADV",
+        "fine_pos_tag": "RB",
+        "supersense": null
+      },
+      "24": {
+        "start_char": 125,
+        "end_char": 134,
+        "word": "adjusting",
+        "lemma": "adjust",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBG",
+        "supersense": null
+      },
+      "25": {
+        "start_char": 135,
+        "end_char": 138,
+        "word": "the",
+        "lemma": "the",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "26": {
+        "start_char": 139,
+        "end_char": 146,
+        "word": "balance",
+        "lemma": "balance",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "27": {
+        "start_char": 147,
+        "end_char": 152,
+        "word": "wheel",
+        "lemma": "wheel",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "28": {
+        "start_char": 153,
+        "end_char": 155,
+        "word": "of",
+        "lemma": "of",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "29": {
+        "start_char": 156,
+        "end_char": 157,
+        "word": "a",
+        "lemma": "a",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "30": {
+        "start_char": 158,
+        "end_char": 163,
+        "word": "brass",
+        "lemma": "brass",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "31": {
+        "start_char": 164,
+        "end_char": 175,
+        "word": "chronometer",
+        "lemma": "chronometer",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "32": {
+        "start_char": 175,
+        "end_char": 176,
+        "word": ".",
+        "lemma": ".",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ".",
+        "supersense": null
+      },
+      "33": {
+        "start_char": 177,
+        "end_char": 179,
+        "word": "At",
+        "lemma": "at",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "34": {
+        "start_char": 180,
+        "end_char": 185,
+        "word": "sixty",
+        "lemma": "sixty",
+        "pos_tag": "NUM",
+        "fine_pos_tag": "CD",
+        "supersense": null
+      },
+      "35": {
+        "start_char": 185,
+        "end_char": 186,
+        "word": "-",
+        "lemma": "-",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "HYPH",
+        "supersense": null
+      },
+      "36": {
+        "start_char": 186,
+        "end_char": 189,
+        "word": "two",
+        "lemma": "two",
+        "pos_tag": "NUM",
+        "fine_pos_tag": "CD",
+        "supersense": null
+      },
+      "37": {
+        "start_char": 189,
+        "end_char": 190,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "38": {
+        "start_char": 191,
+        "end_char": 194,
+        "word": "his",
+        "lemma": "his",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP$",
+        "supersense": null
+      },
+      "39": {
+        "start_char": 195,
+        "end_char": 200,
+        "word": "sharp",
+        "lemma": "sharp",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "40": {
+        "start_char": 200,
+        "end_char": 201,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "41": {
+        "start_char": 202,
+        "end_char": 206,
+        "word": "hawk",
+        "lemma": "hawk",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VB",
+        "supersense": null
+      },
+      "42": {
+        "start_char": 206,
+        "end_char": 207,
+        "word": "-",
+        "lemma": "-",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "HYPH",
+        "supersense": null
+      },
+      "43": {
+        "start_char": 207,
+        "end_char": 211,
+        "word": "like",
+        "lemma": "like",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "44": {
+        "start_char": 212,
+        "end_char": 216,
+        "word": "nose",
+        "lemma": "nose",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "45": {
+        "start_char": 217,
+        "end_char": 220,
+        "word": "and",
+        "lemma": "and",
+        "pos_tag": "CCONJ",
+        "fine_pos_tag": "CC",
+        "supersense": null
+      },
+      "46": {
+        "start_char": 221,
+        "end_char": 224,
+        "word": "icy",
+        "lemma": "icy",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "47": {
+        "start_char": 225,
+        "end_char": 229,
+        "word": "blue",
+        "lemma": "blue",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "48": {
+        "start_char": 230,
+        "end_char": 234,
+        "word": "eyes",
+        "lemma": "eye",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NNS",
+        "supersense": null
+      },
+      "49": {
+        "start_char": 235,
+        "end_char": 239,
+        "word": "gave",
+        "lemma": "give",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "50": {
+        "start_char": 240,
+        "end_char": 243,
+        "word": "him",
+        "lemma": "he",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP",
+        "supersense": null
+      },
+      "51": {
+        "start_char": 244,
+        "end_char": 245,
+        "word": "a",
+        "lemma": "a",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "52": {
+        "start_char": 246,
+        "end_char": 254,
+        "word": "menacing",
+        "lemma": "menacing",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "53": {
+        "start_char": 255,
+        "end_char": 262,
+        "word": "posture",
+        "lemma": "posture",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "54": {
+        "start_char": 262,
+        "end_char": 263,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "55": {
+        "start_char": 264,
+        "end_char": 270,
+        "word": "though",
+        "lemma": "though",
+        "pos_tag": "SCONJ",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "56": {
+        "start_char": 271,
+        "end_char": 276,
+        "word": "those",
+        "lemma": "those",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "57": {
+        "start_char": 277,
+        "end_char": 280,
+        "word": "who",
+        "lemma": "who",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "WP",
+        "supersense": null
+      },
+      "58": {
+        "start_char": 281,
+        "end_char": 285,
+        "word": "knew",
+        "lemma": "know",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "59": {
+        "start_char": 286,
+        "end_char": 289,
+        "word": "him",
+        "lemma": "he",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP",
+        "supersense": null
+      },
+      "60": {
+        "start_char": 290,
+        "end_char": 294,
+        "word": "well",
+        "lemma": "well",
+        "pos_tag": "ADV",
+        "fine_pos_tag": "RB",
+        "supersense": null
+      },
+      "61": {
+        "start_char": 295,
+        "end_char": 305,
+        "word": "recognized",
+        "lemma": "recognize",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "62": {
+        "start_char": 306,
+        "end_char": 309,
+        "word": "his",
+        "lemma": "his",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP$",
+        "supersense": null
+      },
+      "63": {
+        "start_char": 310,
+        "end_char": 314,
+        "word": "deep",
+        "lemma": "deep",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "64": {
+        "start_char": 314,
+        "end_char": 315,
+        "word": "-",
+        "lemma": "-",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "HYPH",
+        "supersense": null
+      },
+      "65": {
+        "start_char": 315,
+        "end_char": 321,
+        "word": "seated",
+        "lemma": "seat",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBN",
+        "supersense": null
+      },
+      "66": {
+        "start_char": 322,
+        "end_char": 329,
+        "word": "anxiety",
+        "lemma": "anxiety",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "67": {
+        "start_char": 330,
+        "end_char": 333,
+        "word": "and",
+        "lemma": "and",
+        "pos_tag": "CCONJ",
+        "fine_pos_tag": "CC",
+        "supersense": null
+      },
+      "68": {
+        "start_char": 334,
+        "end_char": 346,
+        "word": "overwhelming",
+        "lemma": "overwhelming",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "69": {
+        "start_char": 347,
+        "end_char": 361,
+        "word": "meticulousness",
+        "lemma": "meticulousness",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "70": {
+        "start_char": 361,
+        "end_char": 362,
+        "word": ".",
+        "lemma": ".",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ".",
+        "supersense": null
+      },
+      "71": {
+        "start_char": 363,
+        "end_char": 365,
+        "word": "He",
+        "lemma": "he",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP",
+        "supersense": null
+      },
+      "72": {
+        "start_char": 366,
+        "end_char": 374,
+        "word": "adjusted",
+        "lemma": "adjust",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "73": {
+        "start_char": 375,
+        "end_char": 378,
+        "word": "his",
+        "lemma": "his",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP$",
+        "supersense": null
+      },
+      "74": {
+        "start_char": 379,
+        "end_char": 383,
+        "word": "wire",
+        "lemma": "wire",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "75": {
+        "start_char": 383,
+        "end_char": 384,
+        "word": "-",
+        "lemma": "-",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "HYPH",
+        "supersense": null
+      },
+      "76": {
+        "start_char": 384,
+        "end_char": 390,
+        "word": "rimmed",
+        "lemma": "rim",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBN",
+        "supersense": null
+      },
+      "77": {
+        "start_char": 391,
+        "end_char": 401,
+        "word": "spectacles",
+        "lemma": "spectacle",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NNS",
+        "supersense": null
+      },
+      "78": {
+        "start_char": 401,
+        "end_char": 402,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "79": {
+        "start_char": 403,
+        "end_char": 409,
+        "word": "sighed",
+        "lemma": "sigh",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "80": {
+        "start_char": 410,
+        "end_char": 417,
+        "word": "heavily",
+        "lemma": "heavily",
+        "pos_tag": "ADV",
+        "fine_pos_tag": "RB",
+        "supersense": null
+      },
+      "81": {
+        "start_char": 417,
+        "end_char": 418,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "82": {
+        "start_char": 419,
+        "end_char": 422,
+        "word": "and",
+        "lemma": "and",
+        "pos_tag": "CCONJ",
+        "fine_pos_tag": "CC",
+        "supersense": null
+      },
+      "83": {
+        "start_char": 423,
+        "end_char": 431,
+        "word": "smoothed",
+        "lemma": "smooth",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "84": {
+        "start_char": 432,
+        "end_char": 436,
+        "word": "down",
+        "lemma": "down",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "RP",
+        "supersense": null
+      },
+      "85": {
+        "start_char": 437,
+        "end_char": 440,
+        "word": "his",
+        "lemma": "his",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP$",
+        "supersense": null
+      },
+      "86": {
+        "start_char": 441,
+        "end_char": 445,
+        "word": "worn",
+        "lemma": "worn",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "87": {
+        "start_char": 446,
+        "end_char": 452,
+        "word": "woolen",
+        "lemma": "woolen",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "88": {
+        "start_char": 453,
+        "end_char": 457,
+        "word": "vest",
+        "lemma": "vest",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "89": {
+        "start_char": 457,
+        "end_char": 458,
+        "word": ".",
+        "lemma": ".",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ".",
+        "supersense": null
+      },
+      "90": {
+        "start_char": 460,
+        "end_char": 461,
+        "word": "\"",
+        "lemma": "\"",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "``",
+        "supersense": null
+      },
+      "91": {
+        "start_char": 461,
+        "end_char": 464,
+        "word": "You",
+        "lemma": "you",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP",
+        "supersense": null
+      },
+      "92": {
+        "start_char": 464,
+        "end_char": 467,
+        "word": "'re",
+        "lemma": "be",
+        "pos_tag": "AUX",
+        "fine_pos_tag": "VBP",
+        "supersense": null
+      },
+      "93": {
+        "start_char": 468,
+        "end_char": 472,
+        "word": "late",
+        "lemma": "late",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "94": {
+        "start_char": 472,
+        "end_char": 473,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "95": {
+        "start_char": 474,
+        "end_char": 479,
+        "word": "Clara",
+        "lemma": "Clara",
+        "pos_tag": "PROPN",
+        "fine_pos_tag": "NNP",
+        "supersense": null
+      },
+      "96": {
+        "start_char": 479,
+        "end_char": 480,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "97": {
+        "start_char": 480,
+        "end_char": 481,
+        "word": "\"",
+        "lemma": "\"",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "''",
+        "supersense": null
+      },
+      "98": {
+        "start_char": 482,
+        "end_char": 487,
+        "word": "Elias",
+        "lemma": "Elias",
+        "pos_tag": "PROPN",
+        "fine_pos_tag": "NNP",
+        "supersense": null
+      },
+      "99": {
+        "start_char": 488,
+        "end_char": 492,
+        "word": "said",
+        "lemma": "say",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "100": {
+        "start_char": 493,
+        "end_char": 500,
+        "word": "without",
+        "lemma": "without",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "101": {
+        "start_char": 501,
+        "end_char": 508,
+        "word": "looking",
+        "lemma": "look",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBG",
+        "supersense": null
+      },
+      "102": {
+        "start_char": 509,
+        "end_char": 511,
+        "word": "up",
+        "lemma": "up",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "RP",
+        "supersense": null
+      },
+      "103": {
+        "start_char": 512,
+        "end_char": 516,
+        "word": "from",
+        "lemma": "from",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "104": {
+        "start_char": 517,
+        "end_char": 520,
+        "word": "the",
+        "lemma": "the",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "105": {
+        "start_char": 521,
+        "end_char": 526,
+        "word": "gears",
+        "lemma": "gear",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NNS",
+        "supersense": null
+      },
+      "106": {
+        "start_char": 526,
+        "end_char": 527,
+        "word": ".",
+        "lemma": ".",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ".",
+        "supersense": null
+      },
+      "107": {
+        "start_char": 529,
+        "end_char": 534,
+        "word": "Clara",
+        "lemma": "Clara",
+        "pos_tag": "PROPN",
+        "fine_pos_tag": "NNP",
+        "supersense": null
+      },
+      "108": {
+        "start_char": 535,
+        "end_char": 540,
+        "word": "Vance",
+        "lemma": "Vance",
+        "pos_tag": "PROPN",
+        "fine_pos_tag": "NNP",
+        "supersense": null
+      },
+      "109": {
+        "start_char": 541,
+        "end_char": 548,
+        "word": "stepped",
+        "lemma": "step",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "110": {
+        "start_char": 549,
+        "end_char": 553,
+        "word": "into",
+        "lemma": "into",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "111": {
+        "start_char": 554,
+        "end_char": 557,
+        "word": "the",
+        "lemma": "the",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "112": {
+        "start_char": 558,
+        "end_char": 563,
+        "word": "dimly",
+        "lemma": "dimly",
+        "pos_tag": "ADV",
+        "fine_pos_tag": "RB",
+        "supersense": null
+      },
+      "113": {
+        "start_char": 564,
+        "end_char": 567,
+        "word": "lit",
+        "lemma": "light",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBN",
+        "supersense": null
+      },
+      "114": {
+        "start_char": 568,
+        "end_char": 576,
+        "word": "workshop",
+        "lemma": "workshop",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "115": {
+        "start_char": 576,
+        "end_char": 577,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "116": {
+        "start_char": 578,
+        "end_char": 585,
+        "word": "shaking",
+        "lemma": "shake",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBG",
+        "supersense": null
+      },
+      "117": {
+        "start_char": 586,
+        "end_char": 594,
+        "word": "raindrop",
+        "lemma": "raindrop",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "118": {
+        "start_char": 595,
+        "end_char": 603,
+        "word": "droplets",
+        "lemma": "droplet",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NNS",
+        "supersense": null
+      },
+      "119": {
+        "start_char": 604,
+        "end_char": 608,
+        "word": "from",
+        "lemma": "from",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "120": {
+        "start_char": 609,
+        "end_char": 612,
+        "word": "her",
+        "lemma": "her",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP$",
+        "supersense": null
+      },
+      "121": {
+        "start_char": 613,
+        "end_char": 618,
+        "word": "faded",
+        "lemma": "fade",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBN",
+        "supersense": null
+      },
+      "122": {
+        "start_char": 619,
+        "end_char": 622,
+        "word": "red",
+        "lemma": "red",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "123": {
+        "start_char": 623,
+        "end_char": 629,
+        "word": "velvet",
+        "lemma": "velvet",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "124": {
+        "start_char": 630,
+        "end_char": 635,
+        "word": "cloak",
+        "lemma": "cloak",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "125": {
+        "start_char": 635,
+        "end_char": 636,
+        "word": ".",
+        "lemma": ".",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ".",
+        "supersense": null
+      },
+      "126": {
+        "start_char": 637,
+        "end_char": 640,
+        "word": "She",
+        "lemma": "she",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP",
+        "supersense": null
+      },
+      "127": {
+        "start_char": 641,
+        "end_char": 644,
+        "word": "was",
+        "lemma": "be",
+        "pos_tag": "AUX",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "128": {
+        "start_char": 645,
+        "end_char": 650,
+        "word": "short",
+        "lemma": "short",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "129": {
+        "start_char": 650,
+        "end_char": 651,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "130": {
+        "start_char": 652,
+        "end_char": 656,
+        "word": "with",
+        "lemma": "with",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "131": {
+        "start_char": 657,
+        "end_char": 658,
+        "word": "a",
+        "lemma": "a",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "132": {
+        "start_char": 659,
+        "end_char": 663,
+        "word": "oval",
+        "lemma": "oval",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "133": {
+        "start_char": 664,
+        "end_char": 668,
+        "word": "face",
+        "lemma": "face",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "134": {
+        "start_char": 669,
+        "end_char": 674,
+        "word": "frame",
+        "lemma": "frame",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "135": {
+        "start_char": 674,
+        "end_char": 675,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "136": {
+        "start_char": 676,
+        "end_char": 684,
+        "word": "freckled",
+        "lemma": "freckle",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBN",
+        "supersense": null
+      },
+      "137": {
+        "start_char": 685,
+        "end_char": 691,
+        "word": "cheeks",
+        "lemma": "cheek",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NNS",
+        "supersense": null
+      },
+      "138": {
+        "start_char": 691,
+        "end_char": 692,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "139": {
+        "start_char": 693,
+        "end_char": 696,
+        "word": "and",
+        "lemma": "and",
+        "pos_tag": "CCONJ",
+        "fine_pos_tag": "CC",
+        "supersense": null
+      },
+      "140": {
+        "start_char": 697,
+        "end_char": 703,
+        "word": "wildly",
+        "lemma": "wildly",
+        "pos_tag": "ADV",
+        "fine_pos_tag": "RB",
+        "supersense": null
+      },
+      "141": {
+        "start_char": 704,
+        "end_char": 711,
+        "word": "untamed",
+        "lemma": "untamed",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "142": {
+        "start_char": 712,
+        "end_char": 717,
+        "word": "curly",
+        "lemma": "curly",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "143": {
+        "start_char": 718,
+        "end_char": 724,
+        "word": "Auburn",
+        "lemma": "auburn",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "144": {
+        "start_char": 725,
+        "end_char": 729,
+        "word": "hair",
+        "lemma": "hair",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "145": {
+        "start_char": 730,
+        "end_char": 734,
+        "word": "tied",
+        "lemma": "tie",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBN",
+        "supersense": null
+      },
+      "146": {
+        "start_char": 735,
+        "end_char": 742,
+        "word": "loosely",
+        "lemma": "loosely",
+        "pos_tag": "ADV",
+        "fine_pos_tag": "RB",
+        "supersense": null
+      },
+      "147": {
+        "start_char": 743,
+        "end_char": 745,
+        "word": "in",
+        "lemma": "in",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "148": {
+        "start_char": 746,
+        "end_char": 747,
+        "word": "a",
+        "lemma": "a",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "149": {
+        "start_char": 748,
+        "end_char": 752,
+        "word": "blue",
+        "lemma": "blue",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "150": {
+        "start_char": 753,
+        "end_char": 759,
+        "word": "ribbon",
+        "lemma": "ribbon",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "151": {
+        "start_char": 759,
+        "end_char": 760,
+        "word": ".",
+        "lemma": ".",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ".",
+        "supersense": null
+      },
+      "152": {
+        "start_char": 761,
+        "end_char": 770,
+        "word": "Impulsive",
+        "lemma": "impulsive",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "153": {
+        "start_char": 771,
+        "end_char": 774,
+        "word": "and",
+        "lemma": "and",
+        "pos_tag": "CCONJ",
+        "fine_pos_tag": "CC",
+        "supersense": null
+      },
+      "154": {
+        "start_char": 775,
+        "end_char": 783,
+        "word": "fiercely",
+        "lemma": "fiercely",
+        "pos_tag": "ADV",
+        "fine_pos_tag": "RB",
+        "supersense": null
+      },
+      "155": {
+        "start_char": 784,
+        "end_char": 795,
+        "word": "independent",
+        "lemma": "independent",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "156": {
+        "start_char": 795,
+        "end_char": 796,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "157": {
+        "start_char": 797,
+        "end_char": 802,
+        "word": "Clara",
+        "lemma": "Clara",
+        "pos_tag": "PROPN",
+        "fine_pos_tag": "NNP",
+        "supersense": null
+      },
+      "158": {
+        "start_char": 803,
+        "end_char": 809,
+        "word": "tossed",
+        "lemma": "toss",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "159": {
+        "start_char": 810,
+        "end_char": 811,
+        "word": "a",
+        "lemma": "a",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "160": {
+        "start_char": 812,
+        "end_char": 816,
+        "word": "damp",
+        "lemma": "damp",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "161": {
+        "start_char": 817,
+        "end_char": 824,
+        "word": "leather",
+        "lemma": "leather",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "162": {
+        "start_char": 825,
+        "end_char": 830,
+        "word": "pouch",
+        "lemma": "pouch",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "163": {
+        "start_char": 831,
+        "end_char": 835,
+        "word": "onto",
+        "lemma": "onto",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "164": {
+        "start_char": 836,
+        "end_char": 839,
+        "word": "the",
+        "lemma": "the",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "165": {
+        "start_char": 840,
+        "end_char": 849,
+        "word": "workbench",
+        "lemma": "workbench",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "166": {
+        "start_char": 849,
+        "end_char": 850,
+        "word": ".",
+        "lemma": ".",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ".",
+        "supersense": null
+      },
+      "167": {
+        "start_char": 852,
+        "end_char": 853,
+        "word": "\"",
+        "lemma": "\"",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "``",
+        "supersense": null
+      },
+      "168": {
+        "start_char": 853,
+        "end_char": 856,
+        "word": "The",
+        "lemma": "the",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "169": {
+        "start_char": 857,
+        "end_char": 863,
+        "word": "guards",
+        "lemma": "guard",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NNS",
+        "supersense": null
+      },
+      "170": {
+        "start_char": 864,
+        "end_char": 868,
+        "word": "were",
+        "lemma": "be",
+        "pos_tag": "AUX",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "171": {
+        "start_char": 869,
+        "end_char": 879,
+        "word": "patrolling",
+        "lemma": "patrol",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBG",
+        "supersense": null
+      },
+      "172": {
+        "start_char": 880,
+        "end_char": 883,
+        "word": "the",
+        "lemma": "the",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "173": {
+        "start_char": 884,
+        "end_char": 889,
+        "word": "Lower",
+        "lemma": "Lower",
+        "pos_tag": "PROPN",
+        "fine_pos_tag": "NNP",
+        "supersense": null
+      },
+      "174": {
+        "start_char": 890,
+        "end_char": 895,
+        "word": "Docks",
+        "lemma": "Docks",
+        "pos_tag": "PROPN",
+        "fine_pos_tag": "NNPS",
+        "supersense": null
+      },
+      "175": {
+        "start_char": 895,
+        "end_char": 896,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "176": {
+        "start_char": 896,
+        "end_char": 897,
+        "word": "\"",
+        "lemma": "\"",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "''",
+        "supersense": null
+      },
+      "177": {
+        "start_char": 898,
+        "end_char": 903,
+        "word": "Clara",
+        "lemma": "Clara",
+        "pos_tag": "PROPN",
+        "fine_pos_tag": "NNP",
+        "supersense": null
+      },
+      "178": {
+        "start_char": 904,
+        "end_char": 908,
+        "word": "said",
+        "lemma": "say",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "179": {
+        "start_char": 908,
+        "end_char": 909,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "180": {
+        "start_char": 910,
+        "end_char": 918,
+        "word": "crossing",
+        "lemma": "cross",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBG",
+        "supersense": null
+      },
+      "181": {
+        "start_char": 919,
+        "end_char": 922,
+        "word": "her",
+        "lemma": "her",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP$",
+        "supersense": null
+      },
+      "182": {
+        "start_char": 923,
+        "end_char": 927,
+        "word": "arms",
+        "lemma": "arm",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NNS",
+        "supersense": null
+      },
+      "183": {
+        "start_char": 928,
+        "end_char": 931,
+        "word": "and",
+        "lemma": "and",
+        "pos_tag": "CCONJ",
+        "fine_pos_tag": "CC",
+        "supersense": null
+      },
+      "184": {
+        "start_char": 932,
+        "end_char": 940,
+        "word": "grinning",
+        "lemma": "grin",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBG",
+        "supersense": null
+      },
+      "185": {
+        "start_char": 941,
+        "end_char": 945,
+        "word": "with",
+        "lemma": "with",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "186": {
+        "start_char": 946,
+        "end_char": 954,
+        "word": "arrogant",
+        "lemma": "arrogant",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "187": {
+        "start_char": 955,
+        "end_char": 965,
+        "word": "confidence",
+        "lemma": "confidence",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "188": {
+        "start_char": 965,
+        "end_char": 966,
+        "word": ".",
+        "lemma": ".",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ".",
+        "supersense": null
+      },
+      "189": {
+        "start_char": 967,
+        "end_char": 968,
+        "word": "\"",
+        "lemma": "\"",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "``",
+        "supersense": null
+      },
+      "190": {
+        "start_char": 968,
+        "end_char": 975,
+        "word": "Besides",
+        "lemma": "besides",
+        "pos_tag": "ADV",
+        "fine_pos_tag": "RB",
+        "supersense": null
+      },
+      "191": {
+        "start_char": 975,
+        "end_char": 976,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "192": {
+        "start_char": 977,
+        "end_char": 981,
+        "word": "your",
+        "lemma": "your",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP$",
+        "supersense": null
+      },
+      "193": {
+        "start_char": 982,
+        "end_char": 990,
+        "word": "precious",
+        "lemma": "precious",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "194": {
+        "start_char": 991,
+        "end_char": 1000,
+        "word": "blueprint",
+        "lemma": "blueprint",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "195": {
+        "start_char": 1001,
+        "end_char": 1004,
+        "word": "was",
+        "lemma": "be",
+        "pos_tag": "AUX",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "196": {
+        "start_char": 1004,
+        "end_char": 1007,
+        "word": "n't",
+        "lemma": "not",
+        "pos_tag": "PART",
+        "fine_pos_tag": "RB",
+        "supersense": null
+      },
+      "197": {
+        "start_char": 1008,
+        "end_char": 1013,
+        "word": "where",
+        "lemma": "where",
+        "pos_tag": "SCONJ",
+        "fine_pos_tag": "WRB",
+        "supersense": null
+      },
+      "198": {
+        "start_char": 1014,
+        "end_char": 1017,
+        "word": "you",
+        "lemma": "you",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP",
+        "supersense": null
+      },
+      "199": {
+        "start_char": 1018,
+        "end_char": 1022,
+        "word": "said",
+        "lemma": "say",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "200": {
+        "start_char": 1023,
+        "end_char": 1025,
+        "word": "it",
+        "lemma": "it",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP",
+        "supersense": null
+      },
+      "201": {
+        "start_char": 1026,
+        "end_char": 1031,
+        "word": "would",
+        "lemma": "would",
+        "pos_tag": "AUX",
+        "fine_pos_tag": "MD",
+        "supersense": null
+      },
+      "202": {
+        "start_char": 1032,
+        "end_char": 1034,
+        "word": "be",
+        "lemma": "be",
+        "pos_tag": "AUX",
+        "fine_pos_tag": "VB",
+        "supersense": null
+      },
+      "203": {
+        "start_char": 1034,
+        "end_char": 1035,
+        "word": ".",
+        "lemma": ".",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ".",
+        "supersense": null
+      },
+      "204": {
+        "start_char": 1035,
+        "end_char": 1036,
+        "word": "\"",
+        "lemma": "\"",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "''",
+        "supersense": null
+      },
+      "205": {
+        "start_char": 1038,
+        "end_char": 1043,
+        "word": "Elias",
+        "lemma": "Elias",
+        "pos_tag": "PROPN",
+        "fine_pos_tag": "NNP",
+        "supersense": null
+      },
+      "206": {
+        "start_char": 1044,
+        "end_char": 1051,
+        "word": "frowned",
+        "lemma": "frown",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "207": {
+        "start_char": 1051,
+        "end_char": 1052,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "208": {
+        "start_char": 1053,
+        "end_char": 1056,
+        "word": "his",
+        "lemma": "his",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP$",
+        "supersense": null
+      },
+      "209": {
+        "start_char": 1057,
+        "end_char": 1062,
+        "word": "stoic",
+        "lemma": "stoic",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "210": {
+        "start_char": 1063,
+        "end_char": 1071,
+        "word": "demeanor",
+        "lemma": "demeanor",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "211": {
+        "start_char": 1072,
+        "end_char": 1080,
+        "word": "cracking",
+        "lemma": "crack",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBG",
+        "supersense": null
+      },
+      "212": {
+        "start_char": 1081,
+        "end_char": 1084,
+        "word": "for",
+        "lemma": "for",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "213": {
+        "start_char": 1085,
+        "end_char": 1086,
+        "word": "a",
+        "lemma": "a",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "214": {
+        "start_char": 1087,
+        "end_char": 1092,
+        "word": "brief",
+        "lemma": "brief",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "215": {
+        "start_char": 1093,
+        "end_char": 1099,
+        "word": "second",
+        "lemma": "second",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "216": {
+        "start_char": 1099,
+        "end_char": 1100,
+        "word": ".",
+        "lemma": ".",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ".",
+        "supersense": null
+      },
+      "217": {
+        "start_char": 1101,
+        "end_char": 1103,
+        "word": "He",
+        "lemma": "he",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP",
+        "supersense": null
+      },
+      "218": {
+        "start_char": 1104,
+        "end_char": 1110,
+        "word": "picked",
+        "lemma": "pick",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "219": {
+        "start_char": 1111,
+        "end_char": 1113,
+        "word": "up",
+        "lemma": "up",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "RP",
+        "supersense": null
+      },
+      "220": {
+        "start_char": 1114,
+        "end_char": 1117,
+        "word": "the",
+        "lemma": "the",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "221": {
+        "start_char": 1118,
+        "end_char": 1123,
+        "word": "brass",
+        "lemma": "brass",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "222": {
+        "start_char": 1124,
+        "end_char": 1134,
+        "word": "magnifying",
+        "lemma": "magnifying",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "223": {
+        "start_char": 1135,
+        "end_char": 1140,
+        "word": "glass",
+        "lemma": "glass",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "224": {
+        "start_char": 1140,
+        "end_char": 1141,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "225": {
+        "start_char": 1142,
+        "end_char": 1145,
+        "word": "his",
+        "lemma": "his",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP$",
+        "supersense": null
+      },
+      "226": {
+        "start_char": 1146,
+        "end_char": 1151,
+        "word": "habit",
+        "lemma": "habit",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "227": {
+        "start_char": 1152,
+        "end_char": 1154,
+        "word": "of",
+        "lemma": "of",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "228": {
+        "start_char": 1155,
+        "end_char": 1162,
+        "word": "chewing",
+        "lemma": "chew",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBG",
+        "supersense": null
+      },
+      "229": {
+        "start_char": 1163,
+        "end_char": 1166,
+        "word": "his",
+        "lemma": "his",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP$",
+        "supersense": null
+      },
+      "230": {
+        "start_char": 1167,
+        "end_char": 1172,
+        "word": "lower",
+        "lemma": "low",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJR",
+        "supersense": null
+      },
+      "231": {
+        "start_char": 1173,
+        "end_char": 1176,
+        "word": "lip",
+        "lemma": "lip",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "232": {
+        "start_char": 1177,
+        "end_char": 1181,
+        "word": "when",
+        "lemma": "when",
+        "pos_tag": "SCONJ",
+        "fine_pos_tag": "WRB",
+        "supersense": null
+      },
+      "233": {
+        "start_char": 1182,
+        "end_char": 1189,
+        "word": "nervous",
+        "lemma": "nervous",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "234": {
+        "start_char": 1190,
+        "end_char": 1199,
+        "word": "surfacing",
+        "lemma": "surface",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBG",
+        "supersense": null
+      },
+      "235": {
+        "start_char": 1200,
+        "end_char": 1211,
+        "word": "immediately",
+        "lemma": "immediately",
+        "pos_tag": "ADV",
+        "fine_pos_tag": "RB",
+        "supersense": null
+      },
+      "236": {
+        "start_char": 1211,
+        "end_char": 1212,
+        "word": ".",
+        "lemma": ".",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ".",
+        "supersense": null
+      },
+      "237": {
+        "start_char": 1213,
+        "end_char": 1214,
+        "word": "\"",
+        "lemma": "\"",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "``",
+        "supersense": null
+      },
+      "238": {
+        "start_char": 1214,
+        "end_char": 1217,
+        "word": "Did",
+        "lemma": "do",
+        "pos_tag": "AUX",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "239": {
+        "start_char": 1218,
+        "end_char": 1224,
+        "word": "anyone",
+        "lemma": "anyone",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "240": {
+        "start_char": 1225,
+        "end_char": 1231,
+        "word": "follow",
+        "lemma": "follow",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VB",
+        "supersense": null
+      },
+      "241": {
+        "start_char": 1232,
+        "end_char": 1235,
+        "word": "you",
+        "lemma": "you",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP",
+        "supersense": null
+      },
+      "242": {
+        "start_char": 1236,
+        "end_char": 1240,
+        "word": "from",
+        "lemma": "from",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "243": {
+        "start_char": 1241,
+        "end_char": 1244,
+        "word": "the",
+        "lemma": "the",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "244": {
+        "start_char": 1245,
+        "end_char": 1251,
+        "word": "square",
+        "lemma": "square",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "245": {
+        "start_char": 1251,
+        "end_char": 1252,
+        "word": "?",
+        "lemma": "?",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ".",
+        "supersense": null
+      },
+      "246": {
+        "start_char": 1252,
+        "end_char": 1253,
+        "word": "\"",
+        "lemma": "\"",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "``",
+        "supersense": null
+      },
+      "247": {
+        "start_char": 1255,
+        "end_char": 1256,
+        "word": "\"",
+        "lemma": "\"",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "``",
+        "supersense": null
+      },
+      "248": {
+        "start_char": 1256,
+        "end_char": 1258,
+        "word": "No",
+        "lemma": "no",
+        "pos_tag": "INTJ",
+        "fine_pos_tag": "UH",
+        "supersense": null
+      },
+      "249": {
+        "start_char": 1258,
+        "end_char": 1259,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "250": {
+        "start_char": 1259,
+        "end_char": 1260,
+        "word": "\"",
+        "lemma": "\"",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "''",
+        "supersense": null
+      },
+      "251": {
+        "start_char": 1261,
+        "end_char": 1266,
+        "word": "Clara",
+        "lemma": "Clara",
+        "pos_tag": "PROPN",
+        "fine_pos_tag": "NNP",
+        "supersense": null
+      },
+      "252": {
+        "start_char": 1267,
+        "end_char": 1274,
+        "word": "replied",
+        "lemma": "reply",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "253": {
+        "start_char": 1274,
+        "end_char": 1275,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "254": {
+        "start_char": 1276,
+        "end_char": 1283,
+        "word": "leaning",
+        "lemma": "lean",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBG",
+        "supersense": null
+      },
+      "255": {
+        "start_char": 1284,
+        "end_char": 1291,
+        "word": "against",
+        "lemma": "against",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "256": {
+        "start_char": 1292,
+        "end_char": 1295,
+        "word": "the",
+        "lemma": "the",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "257": {
+        "start_char": 1296,
+        "end_char": 1303,
+        "word": "counter",
+        "lemma": "counter",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "258": {
+        "start_char": 1304,
+        "end_char": 1308,
+        "word": "with",
+        "lemma": "with",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "259": {
+        "start_char": 1309,
+        "end_char": 1310,
+        "word": "a",
+        "lemma": "a",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "260": {
+        "start_char": 1311,
+        "end_char": 1318,
+        "word": "relaxed",
+        "lemma": "relaxed",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "261": {
+        "start_char": 1318,
+        "end_char": 1319,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "262": {
+        "start_char": 1320,
+        "end_char": 1324,
+        "word": "lazy",
+        "lemma": "lazy",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "263": {
+        "start_char": 1325,
+        "end_char": 1332,
+        "word": "posture",
+        "lemma": "posture",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "264": {
+        "start_char": 1332,
+        "end_char": 1333,
+        "word": ".",
+        "lemma": ".",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ".",
+        "supersense": null
+      },
+      "265": {
+        "start_char": 1334,
+        "end_char": 1335,
+        "word": "\"",
+        "lemma": "\"",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "``",
+        "supersense": null
+      },
+      "266": {
+        "start_char": 1335,
+        "end_char": 1336,
+        "word": "I",
+        "lemma": "I",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP",
+        "supersense": null
+      },
+      "267": {
+        "start_char": 1337,
+        "end_char": 1341,
+        "word": "lost",
+        "lemma": "lose",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "268": {
+        "start_char": 1342,
+        "end_char": 1346,
+        "word": "them",
+        "lemma": "they",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP",
+        "supersense": null
+      },
+      "269": {
+        "start_char": 1347,
+        "end_char": 1351,
+        "word": "near",
+        "lemma": "near",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "270": {
+        "start_char": 1352,
+        "end_char": 1355,
+        "word": "the",
+        "lemma": "the",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "271": {
+        "start_char": 1356,
+        "end_char": 1362,
+        "word": "weaver",
+        "lemma": "weaver",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "272": {
+        "start_char": 1362,
+        "end_char": 1364,
+        "word": "'s",
+        "lemma": "'s",
+        "pos_tag": "PART",
+        "fine_pos_tag": "POS",
+        "supersense": null
+      },
+      "273": {
+        "start_char": 1365,
+        "end_char": 1370,
+        "word": "alley",
+        "lemma": "alley",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "274": {
+        "start_char": 1370,
+        "end_char": 1371,
+        "word": ".",
+        "lemma": ".",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ".",
+        "supersense": null
+      },
+      "275": {
+        "start_char": 1371,
+        "end_char": 1372,
+        "word": "\"",
+        "lemma": "\"",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "''",
+        "supersense": null
+      },
+      "276": {
+        "start_char": 1374,
+        "end_char": 1379,
+        "word": "Elias",
+        "lemma": "Elias",
+        "pos_tag": "PROPN",
+        "fine_pos_tag": "NNP",
+        "supersense": null
+      },
+      "277": {
+        "start_char": 1380,
+        "end_char": 1384,
+        "word": "rose",
+        "lemma": "rise",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "278": {
+        "start_char": 1385,
+        "end_char": 1389,
+        "word": "from",
+        "lemma": "from",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "279": {
+        "start_char": 1390,
+        "end_char": 1393,
+        "word": "his",
+        "lemma": "his",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP$",
+        "supersense": null
+      },
+      "280": {
+        "start_char": 1394,
+        "end_char": 1399,
+        "word": "chair",
+        "lemma": "chair",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "281": {
+        "start_char": 1399,
+        "end_char": 1400,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "282": {
+        "start_char": 1401,
+        "end_char": 1404,
+        "word": "his",
+        "lemma": "his",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP$",
+        "supersense": null
+      },
+      "283": {
+        "start_char": 1405,
+        "end_char": 1409,
+        "word": "tall",
+        "lemma": "tall",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "284": {
+        "start_char": 1409,
+        "end_char": 1410,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "285": {
+        "start_char": 1411,
+        "end_char": 1418,
+        "word": "slender",
+        "lemma": "slender",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "286": {
+        "start_char": 1419,
+        "end_char": 1424,
+        "word": "frame",
+        "lemma": "frame",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "287": {
+        "start_char": 1425,
+        "end_char": 1432,
+        "word": "casting",
+        "lemma": "cast",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBG",
+        "supersense": null
+      },
+      "288": {
+        "start_char": 1433,
+        "end_char": 1434,
+        "word": "a",
+        "lemma": "a",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "289": {
+        "start_char": 1435,
+        "end_char": 1439,
+        "word": "long",
+        "lemma": "long",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "290": {
+        "start_char": 1440,
+        "end_char": 1446,
+        "word": "shadow",
+        "lemma": "shadow",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "291": {
+        "start_char": 1447,
+        "end_char": 1453,
+        "word": "across",
+        "lemma": "across",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "292": {
+        "start_char": 1454,
+        "end_char": 1457,
+        "word": "the",
+        "lemma": "the",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "293": {
+        "start_char": 1458,
+        "end_char": 1467,
+        "word": "parchment",
+        "lemma": "parchment",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "294": {
+        "start_char": 1468,
+        "end_char": 1472,
+        "word": "maps",
+        "lemma": "map",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NNS",
+        "supersense": null
+      },
+      "295": {
+        "start_char": 1473,
+        "end_char": 1479,
+        "word": "spread",
+        "lemma": "spread",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "296": {
+        "start_char": 1480,
+        "end_char": 1486,
+        "word": "across",
+        "lemma": "across",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "297": {
+        "start_char": 1487,
+        "end_char": 1490,
+        "word": "the",
+        "lemma": "the",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "298": {
+        "start_char": 1491,
+        "end_char": 1496,
+        "word": "floor",
+        "lemma": "floor",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "299": {
+        "start_char": 1496,
+        "end_char": 1497,
+        "word": ".",
+        "lemma": ".",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ".",
+        "supersense": null
+      },
+      "300": {
+        "start_char": 1498,
+        "end_char": 1504,
+        "word": "Though",
+        "lemma": "though",
+        "pos_tag": "SCONJ",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "301": {
+        "start_char": 1505,
+        "end_char": 1513,
+        "word": "cautious",
+        "lemma": "cautious",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "302": {
+        "start_char": 1514,
+        "end_char": 1516,
+        "word": "to",
+        "lemma": "to",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "303": {
+        "start_char": 1517,
+        "end_char": 1518,
+        "word": "a",
+        "lemma": "a",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "304": {
+        "start_char": 1519,
+        "end_char": 1524,
+        "word": "fault",
+        "lemma": "fault",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "305": {
+        "start_char": 1525,
+        "end_char": 1528,
+        "word": "and",
+        "lemma": "and",
+        "pos_tag": "CCONJ",
+        "fine_pos_tag": "CC",
+        "supersense": null
+      },
+      "306": {
+        "start_char": 1529,
+        "end_char": 1534,
+        "word": "prone",
+        "lemma": "prone",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "307": {
+        "start_char": 1535,
+        "end_char": 1537,
+        "word": "to",
+        "lemma": "to",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "308": {
+        "start_char": 1538,
+        "end_char": 1544,
+        "word": "sudden",
+        "lemma": "sudden",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "309": {
+        "start_char": 1545,
+        "end_char": 1549,
+        "word": "fits",
+        "lemma": "fit",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NNS",
+        "supersense": null
+      },
+      "310": {
+        "start_char": 1550,
+        "end_char": 1552,
+        "word": "of",
+        "lemma": "of",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "311": {
+        "start_char": 1553,
+        "end_char": 1561,
+        "word": "paranoia",
+        "lemma": "paranoia",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "312": {
+        "start_char": 1561,
+        "end_char": 1562,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "313": {
+        "start_char": 1563,
+        "end_char": 1565,
+        "word": "he",
+        "lemma": "he",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP",
+        "supersense": null
+      },
+      "314": {
+        "start_char": 1566,
+        "end_char": 1573,
+        "word": "trusted",
+        "lemma": "trust",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "315": {
+        "start_char": 1574,
+        "end_char": 1579,
+        "word": "Clara",
+        "lemma": "Clara",
+        "pos_tag": "PROPN",
+        "fine_pos_tag": "NNP",
+        "supersense": null
+      },
+      "316": {
+        "start_char": 1579,
+        "end_char": 1581,
+        "word": "'s",
+        "lemma": "'s",
+        "pos_tag": "PART",
+        "fine_pos_tag": "POS",
+        "supersense": null
+      },
+      "317": {
+        "start_char": 1582,
+        "end_char": 1587,
+        "word": "sharp",
+        "lemma": "sharp",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "318": {
+        "start_char": 1588,
+        "end_char": 1597,
+        "word": "instincts",
+        "lemma": "instinct",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NNS",
+        "supersense": null
+      },
+      "319": {
+        "start_char": 1597,
+        "end_char": 1598,
+        "word": ".",
+        "lemma": ".",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ".",
+        "supersense": null
+      },
+      "320": {
+        "start_char": 1599,
+        "end_char": 1601,
+        "word": "He",
+        "lemma": "he",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP",
+        "supersense": null
+      },
+      "321": {
+        "start_char": 1602,
+        "end_char": 1609,
+        "word": "reached",
+        "lemma": "reach",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "322": {
+        "start_char": 1610,
+        "end_char": 1614,
+        "word": "into",
+        "lemma": "into",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "323": {
+        "start_char": 1615,
+        "end_char": 1618,
+        "word": "his",
+        "lemma": "his",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP$",
+        "supersense": null
+      },
+      "324": {
+        "start_char": 1619,
+        "end_char": 1625,
+        "word": "pocket",
+        "lemma": "pocket",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "325": {
+        "start_char": 1625,
+        "end_char": 1626,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "326": {
+        "start_char": 1627,
+        "end_char": 1633,
+        "word": "pulled",
+        "lemma": "pull",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "327": {
+        "start_char": 1634,
+        "end_char": 1637,
+        "word": "out",
+        "lemma": "out",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "RP",
+        "supersense": null
+      },
+      "328": {
+        "start_char": 1638,
+        "end_char": 1639,
+        "word": "a",
+        "lemma": "a",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "329": {
+        "start_char": 1640,
+        "end_char": 1645,
+        "word": "small",
+        "lemma": "small",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "330": {
+        "start_char": 1646,
+        "end_char": 1652,
+        "word": "silver",
+        "lemma": "silver",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "331": {
+        "start_char": 1653,
+        "end_char": 1656,
+        "word": "key",
+        "lemma": "key",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "332": {
+        "start_char": 1656,
+        "end_char": 1657,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "333": {
+        "start_char": 1658,
+        "end_char": 1661,
+        "word": "and",
+        "lemma": "and",
+        "pos_tag": "CCONJ",
+        "fine_pos_tag": "CC",
+        "supersense": null
+      },
+      "334": {
+        "start_char": 1662,
+        "end_char": 1668,
+        "word": "handed",
+        "lemma": "hand",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "335": {
+        "start_char": 1669,
+        "end_char": 1671,
+        "word": "it",
+        "lemma": "it",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP",
+        "supersense": null
+      },
+      "336": {
+        "start_char": 1672,
+        "end_char": 1674,
+        "word": "to",
+        "lemma": "to",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "337": {
+        "start_char": 1675,
+        "end_char": 1678,
+        "word": "the",
+        "lemma": "the",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "338": {
+        "start_char": 1679,
+        "end_char": 1683,
+        "word": "girl",
+        "lemma": "girl",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "339": {
+        "start_char": 1683,
+        "end_char": 1684,
+        "word": ".",
+        "lemma": ".",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ".",
+        "supersense": null
+      },
+      "340": {
+        "start_char": 1686,
+        "end_char": 1687,
+        "word": "\"",
+        "lemma": "\"",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "``",
+        "supersense": null
+      },
+      "341": {
+        "start_char": 1687,
+        "end_char": 1691,
+        "word": "Take",
+        "lemma": "take",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VB",
+        "supersense": null
+      },
+      "342": {
+        "start_char": 1692,
+        "end_char": 1696,
+        "word": "this",
+        "lemma": "this",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "343": {
+        "start_char": 1697,
+        "end_char": 1699,
+        "word": "to",
+        "lemma": "to",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "344": {
+        "start_char": 1700,
+        "end_char": 1706,
+        "word": "Julian",
+        "lemma": "Julian",
+        "pos_tag": "PROPN",
+        "fine_pos_tag": "NNP",
+        "supersense": null
+      },
+      "345": {
+        "start_char": 1707,
+        "end_char": 1709,
+        "word": "at",
+        "lemma": "at",
+        "pos_tag": "ADP",
+        "fine_pos_tag": "IN",
+        "supersense": null
+      },
+      "346": {
+        "start_char": 1710,
+        "end_char": 1713,
+        "word": "the",
+        "lemma": "the",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "347": {
+        "start_char": 1714,
+        "end_char": 1719,
+        "word": "grand",
+        "lemma": "grand",
+        "pos_tag": "ADJ",
+        "fine_pos_tag": "JJ",
+        "supersense": null
+      },
+      "348": {
+        "start_char": 1720,
+        "end_char": 1727,
+        "word": "archive",
+        "lemma": "archive",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "349": {
+        "start_char": 1727,
+        "end_char": 1728,
+        "word": ",",
+        "lemma": ",",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ",",
+        "supersense": null
+      },
+      "350": {
+        "start_char": 1728,
+        "end_char": 1729,
+        "word": "\"",
+        "lemma": "\"",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "''",
+        "supersense": null
+      },
+      "351": {
+        "start_char": 1730,
+        "end_char": 1735,
+        "word": "Elias",
+        "lemma": "Elias",
+        "pos_tag": "PROPN",
+        "fine_pos_tag": "NNP",
+        "supersense": null
+      },
+      "352": {
+        "start_char": 1736,
+        "end_char": 1746,
+        "word": "instructed",
+        "lemma": "instruct",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBD",
+        "supersense": null
+      },
+      "353": {
+        "start_char": 1747,
+        "end_char": 1754,
+        "word": "quietly",
+        "lemma": "quietly",
+        "pos_tag": "ADV",
+        "fine_pos_tag": "RB",
+        "supersense": null
+      },
+      "354": {
+        "start_char": 1754,
+        "end_char": 1755,
+        "word": ".",
+        "lemma": ".",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ".",
+        "supersense": null
+      },
+      "355": {
+        "start_char": 1756,
+        "end_char": 1757,
+        "word": "\"",
+        "lemma": "\"",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "``",
+        "supersense": null
+      },
+      "356": {
+        "start_char": 1757,
+        "end_char": 1761,
+        "word": "Tell",
+        "lemma": "tell",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VB",
+        "supersense": null
+      },
+      "357": {
+        "start_char": 1762,
+        "end_char": 1765,
+        "word": "him",
+        "lemma": "he",
+        "pos_tag": "PRON",
+        "fine_pos_tag": "PRP",
+        "supersense": null
+      },
+      "358": {
+        "start_char": 1766,
+        "end_char": 1769,
+        "word": "the",
+        "lemma": "the",
+        "pos_tag": "DET",
+        "fine_pos_tag": "DT",
+        "supersense": null
+      },
+      "359": {
+        "start_char": 1770,
+        "end_char": 1775,
+        "word": "clock",
+        "lemma": "clock",
+        "pos_tag": "NOUN",
+        "fine_pos_tag": "NN",
+        "supersense": null
+      },
+      "360": {
+        "start_char": 1776,
+        "end_char": 1779,
+        "word": "has",
+        "lemma": "have",
+        "pos_tag": "AUX",
+        "fine_pos_tag": "VBZ",
+        "supersense": null
+      },
+      "361": {
+        "start_char": 1780,
+        "end_char": 1787,
+        "word": "stopped",
+        "lemma": "stop",
+        "pos_tag": "VERB",
+        "fine_pos_tag": "VBN",
+        "supersense": null
+      },
+      "362": {
+        "start_char": 1787,
+        "end_char": 1788,
+        "word": ".",
+        "lemma": ".",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": ".",
+        "supersense": null
+      },
+      "363": {
+        "start_char": 1788,
+        "end_char": 1789,
+        "word": "\"",
+        "lemma": "\"",
+        "pos_tag": "PUNCT",
+        "fine_pos_tag": "''",
+        "supersense": null
+      }
+    },
+    "characters": [
+      {
+        "coref_id": 0,
+        "canonical_name": "Elias",
+        "category": "PER",
+        "gender_argmax": "he/him/his"
+      },
+      {
+        "coref_id": 1,
+        "canonical_name": "Clara",
+        "category": "PER",
+        "gender_argmax": "she/her"
+      }
+    ],
+    "mentions": [
+      {
+        "coref_id": 3,
+        "category": "PER",
+        "mention_text": "The Clockmaker",
+        "start_char": 11,
+        "end_char": 25
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "Elias Finch",
+        "start_char": 36,
+        "end_char": 47
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "his",
+        "start_char": 65,
+        "end_char": 68
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "his",
+        "start_char": 84,
+        "end_char": 87
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "his",
+        "start_char": 191,
+        "end_char": 194
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "him",
+        "start_char": 240,
+        "end_char": 243
+      },
+      {
+        "coref_id": 4,
+        "category": "PER",
+        "mention_text": "those who knew him well recognized his deep - seated anxiety and overwhelming meticulousness",
+        "start_char": 271,
+        "end_char": 361
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "him",
+        "start_char": 286,
+        "end_char": 289
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "his",
+        "start_char": 306,
+        "end_char": 309
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "He",
+        "start_char": 363,
+        "end_char": 365
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "his",
+        "start_char": 375,
+        "end_char": 378
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "his",
+        "start_char": 437,
+        "end_char": 440
+      },
+      {
+        "coref_id": 1,
+        "category": "PER",
+        "mention_text": "You",
+        "start_char": 461,
+        "end_char": 464
+      },
+      {
+        "coref_id": 1,
+        "category": "PER",
+        "mention_text": "Clara",
+        "start_char": 474,
+        "end_char": 479
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "Elias",
+        "start_char": 482,
+        "end_char": 487
+      },
+      {
+        "coref_id": 1,
+        "category": "PER",
+        "mention_text": "Clara Vance",
+        "start_char": 529,
+        "end_char": 540
+      },
+      {
+        "coref_id": 1,
+        "category": "PER",
+        "mention_text": "her",
+        "start_char": 609,
+        "end_char": 612
+      },
+      {
+        "coref_id": 1,
+        "category": "PER",
+        "mention_text": "She",
+        "start_char": 637,
+        "end_char": 640
+      },
+      {
+        "coref_id": 1,
+        "category": "PER",
+        "mention_text": "Clara",
+        "start_char": 797,
+        "end_char": 802
+      },
+      {
+        "coref_id": 6,
+        "category": "PER",
+        "mention_text": "The guards",
+        "start_char": 853,
+        "end_char": 863
+      },
+      {
+        "coref_id": 7,
+        "category": "FAC",
+        "mention_text": "the Lower Docks",
+        "start_char": 880,
+        "end_char": 895
+      },
+      {
+        "coref_id": 1,
+        "category": "PER",
+        "mention_text": "Clara",
+        "start_char": 898,
+        "end_char": 903
+      },
+      {
+        "coref_id": 1,
+        "category": "PER",
+        "mention_text": "her",
+        "start_char": 919,
+        "end_char": 922
+      },
+      {
+        "coref_id": 1,
+        "category": "PER",
+        "mention_text": "your",
+        "start_char": 977,
+        "end_char": 981
+      },
+      {
+        "coref_id": 1,
+        "category": "PER",
+        "mention_text": "you",
+        "start_char": 1014,
+        "end_char": 1017
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "Elias",
+        "start_char": 1038,
+        "end_char": 1043
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "his",
+        "start_char": 1053,
+        "end_char": 1056
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "He",
+        "start_char": 1101,
+        "end_char": 1103
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "his",
+        "start_char": 1142,
+        "end_char": 1145
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "his",
+        "start_char": 1163,
+        "end_char": 1166
+      },
+      {
+        "coref_id": 8,
+        "category": "PER",
+        "mention_text": "anyone",
+        "start_char": 1218,
+        "end_char": 1224
+      },
+      {
+        "coref_id": 1,
+        "category": "PER",
+        "mention_text": "you",
+        "start_char": 1232,
+        "end_char": 1235
+      },
+      {
+        "coref_id": 9,
+        "category": "FAC",
+        "mention_text": "the square",
+        "start_char": 1241,
+        "end_char": 1251
+      },
+      {
+        "coref_id": 1,
+        "category": "PER",
+        "mention_text": "Clara",
+        "start_char": 1261,
+        "end_char": 1266
+      },
+      {
+        "coref_id": 1,
+        "category": "PER",
+        "mention_text": "I",
+        "start_char": 1335,
+        "end_char": 1336
+      },
+      {
+        "coref_id": 10,
+        "category": "FAC",
+        "mention_text": "the weaver 's alley",
+        "start_char": 1352,
+        "end_char": 1370
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "Elias",
+        "start_char": 1374,
+        "end_char": 1379
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "his",
+        "start_char": 1390,
+        "end_char": 1393
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "his",
+        "start_char": 1401,
+        "end_char": 1404
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "he",
+        "start_char": 1563,
+        "end_char": 1565
+      },
+      {
+        "coref_id": 1,
+        "category": "PER",
+        "mention_text": "Clara",
+        "start_char": 1574,
+        "end_char": 1579
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "He",
+        "start_char": 1599,
+        "end_char": 1601
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "his",
+        "start_char": 1615,
+        "end_char": 1618
+      },
+      {
+        "coref_id": 5,
+        "category": "PER",
+        "mention_text": "the girl",
+        "start_char": 1675,
+        "end_char": 1683
+      },
+      {
+        "coref_id": 2,
+        "category": "PER",
+        "mention_text": "Julian",
+        "start_char": 1700,
+        "end_char": 1706
+      },
+      {
+        "coref_id": 11,
+        "category": "FAC",
+        "mention_text": "the grand archive",
+        "start_char": 1710,
+        "end_char": 1727
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "Elias",
+        "start_char": 1730,
+        "end_char": 1735
+      },
+      {
+        "coref_id": 0,
+        "category": "PER",
+        "mention_text": "him",
+        "start_char": 1762,
+        "end_char": 1765
+      }
+    ],
+    "quotes": [
+      {
+        "coref_id": 0,
+        "quote_text": "\" You 're late , Clara , \"",
+        "start_char": 460,
+        "end_char": 481
+      },
+      {
+        "coref_id": 1,
+        "quote_text": "\" The guards were patrolling the Lower Docks , \"",
+        "start_char": 852,
+        "end_char": 897
+      },
+      {
+        "coref_id": 1,
+        "quote_text": "\" Besides , your precious blueprint was n't where you said it would be . \"",
+        "start_char": 967,
+        "end_char": 1036
+      },
+      {
+        "coref_id": 0,
+        "quote_text": "\" Did anyone follow you from the square ? \"",
+        "start_char": 1213,
+        "end_char": 1253
+      },
+      {
+        "coref_id": 1,
+        "quote_text": "\" No , \"",
+        "start_char": 1255,
+        "end_char": 1260
+      },
+      {
+        "coref_id": 1,
+        "quote_text": "\" I lost them near the weaver 's alley . \"",
+        "start_char": 1334,
+        "end_char": 1372
+      },
+      {
+        "coref_id": 0,
+        "quote_text": "\" Take this to Julian at the grand archive , \"",
+        "start_char": 1686,
+        "end_char": 1729
+      },
+      {
+        "coref_id": 0,
+        "quote_text": "\" Tell him the clock has stopped . \"",
+        "start_char": 1756,
+        "end_char": 1789
+      }
+    ]
+  },
+  "gliner": [
+    {
+      "start": 180,
+      "end": 189,
+      "text": "sixty-two",
+      "label": "physical appearance",
+      "score": 0.6070647835731506
+    },
+    {
+      "start": 202,
+      "end": 216,
+      "text": "hawk-like nose",
+      "label": "physical appearance",
+      "score": 0.6317470669746399
+    },
+    {
+      "start": 221,
+      "end": 234,
+      "text": "icy blue eyes",
+      "label": "physical appearance",
+      "score": 0.7747192978858948
+    },
+    {
+      "start": 379,
+      "end": 401,
+      "text": "wire-rimmed spectacles",
+      "label": "personality trait",
+      "score": 0.41460952162742615
+    },
+    {
+      "start": 474,
+      "end": 479,
+      "text": "Clara",
+      "label": "physical appearance",
+      "score": 0.3043241500854492
+    },
+    {
+      "start": 645,
+      "end": 650,
+      "text": "short",
+      "label": "physical appearance",
+      "score": 0.3418692946434021
+    },
+    {
+      "start": 659,
+      "end": 674,
+      "text": "oval face frame",
+      "label": "physical appearance",
+      "score": 0.7680178880691528
+    },
+    {
+      "start": 676,
+      "end": 691,
+      "text": "freckled cheeks",
+      "label": "physical appearance",
+      "score": 0.7460049390792847
+    },
+    {
+      "start": 718,
+      "end": 729,
+      "text": "Auburn hair",
+      "label": "physical appearance",
+      "score": 0.639255940914154
+    },
+    {
+      "start": 748,
+      "end": 759,
+      "text": "blue ribbon",
+      "label": "physical appearance",
+      "score": 0.56236732006073
+    },
+    {
+      "start": 761,
+      "end": 770,
+      "text": "Impulsive",
+      "label": "personality trait",
+      "score": 0.6238141655921936
+    },
+    {
+      "start": 775,
+      "end": 795,
+      "text": "fiercely independent",
+      "label": "personality trait",
+      "score": 0.6266687512397766
+    },
+    {
+      "start": 1553,
+      "end": 1561,
+      "text": "paranoia",
+      "label": "personality trait",
+      "score": 0.537118136882782
+    }
+  ]
+}
