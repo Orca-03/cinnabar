@@ -46,9 +46,10 @@ def run_booknlp(input_file: Path, output_dir: Path, book_id: str) -> dict:
     with open(book_path, mode="r", encoding="utf-8") as f:
         book_data = json.load(f)
     characters = parse_characters(book_data)
-
+    
+    #"tokens": token_map,
+    
     return {
-        "tokens": token_map,
         "characters": characters,
         "mentions": mentions,
         "quotes": quotes,
