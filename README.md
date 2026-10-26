@@ -16,6 +16,8 @@ python -m spacy download en_core_web_sm
 
 # Use virtual environment
 
+Run this command to use GLiNER and BookNLP 
+
 ```powershell
 cd \cinnabar\cinnabar\
 .\engine\.venv\Scripts\Activate.ps1
