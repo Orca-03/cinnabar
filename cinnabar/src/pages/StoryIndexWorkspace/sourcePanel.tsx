@@ -3,6 +3,31 @@ import ImportBatch from "./importBatch";
 import { sortNewestFirst } from "./batchUtils";
 import { importBatches } from "./mockData";
 
+/**
+ * Component (Import side). The Import panel: header, drop zone and the list of import batches.
+ *
+ * @remarks
+ * ### Description
+ * - Header with the title "Import" and an add (⊕) button.
+ * - `DropBox` below the header.
+ * - A scrollable list of `ImportBatch` cards, newest first.
+ *
+ * ### Props
+ * None.
+ *
+ * ### Implementation Logic
+ * - Sorts the batches with `sortNewestFirst()` before rendering.
+ * - The batch list is the only scrolling area, so the header and drop zone stay in view.
+ *
+ * ### Relationships
+ * - Used by: `StoryIndexWorkspace`
+ * - Uses: `DropBox`, `ImportBatch`, `sortNewestFirst`, `importBatches`
+ *
+ * ### Current limitations
+ * - The add (⊕) button does nothing.
+ * - Scroll container only, no infinite scroll yet.
+ * - Data comes from `mockData`.
+ */
 export default function SourcePanel() {
   return (
     <div className="h-full flex flex-col bg-(--bg) text-(color:--text)">

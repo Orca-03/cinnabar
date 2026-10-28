@@ -1,3 +1,10 @@
+/**
+ * Output side. The compiled entries of one import batch, grouped by entity type.
+ * Contains `EntriesCompiledBatch` (default export) and its helpers `sortBySignificance`, `EntityRow` and `EntityGroup`.
+ *
+ * @packageDocumentation
+ */
+
 // child of main input
 import MoreButton from "../../components/moreButton";
 import { formatBatchName } from "./batchUtils";
@@ -17,12 +24,38 @@ const STATUS_CLASS: Record<EntityStatus, string> = {
 
 
 // TODO: Implement scoring
-function sortBySignificance(entities: EntityData[]): EntityData[] {
+/**
+ * Utility (Output side, internal). Sorts entities by significance: New first, then Merged, then Updated.
+ *
+ * @param entities - The entities to sort.
+ * @returns A new sorted array. The input is not changed.
+ *
+ * @internal
+ */
+export function sortBySignificance(entities: EntityData[]): EntityData[] {
   return [...entities].sort((a, b) => STATUS_RANK[a.status] - STATUS_RANK[b.status]);
 }
 
 // Highlight 
-function EntityRow({ entity }: { entity: EntityData }) {
+/**
+ * Component (Output side, internal). One entity with its status tag and name or names.
+ *
+ * @remarks
+ * ### Props
+ * - `entity`: the entity data (`EntityData`).
+ *
+ * ### Implementation Logic
+ * - The status tag color comes from the `STATUS_CLASS` map (New, Merged and Updated each use a different App.css variable).
+ * - Merged entities show all their names, one per line.
+ * - On mouse enter it calls `setHighlightedIds(entity.sourceIds)`. On mouse leave it calls `setHighlightedIds([])`.
+ *
+ * ### Relationships
+ * - Used by: `EntityGroup`
+ * - Shared state: writes `highlightedIds` (see the highlight flow guide)
+ *
+ * @internal
+ */
+export function EntityRow({ entity }: { entity: EntityData }) {
   const { setHighlightedIds } = useHighlight();
 
   return (
@@ -41,7 +74,24 @@ function EntityRow({ entity }: { entity: EntityData }) {
   );
 }
 
-function EntityGroup({ group }: { group: EntityGroupData }) {
+/**
+ * Component (Output side, internal). A titled list of entities, for example "Characters".
+ *
+ * @remarks
+ * ### Props
+ * - `group`: the group data (`EntityGroupData`).
+ *
+ * ### Implementation Logic
+ * - Sorts the entities with `sortBySignificance()`.
+ * - `useTruncate()` limits the visible rows to `VISIBLE_ENTITIES` (4). The "..." button reveals the rest.
+ *
+ * ### Relationships
+ * - Used by: `EntriesCompiledBatch`
+ * - Uses: `EntityRow`, `sortBySignificance`, `MoreButton`, `useTruncate`
+ *
+ * @internal
+ */
+export function EntityGroup({ group }: { group: EntityGroupData }) {
   const sorted = sortBySignificance(group.entities);
   const { visible, hasMore, expand } = useTruncate(sorted, VISIBLE_ENTITIES);
 
@@ -58,6 +108,24 @@ function EntityGroup({ group }: { group: EntityGroupData }) {
   );
 }
 
+/**
+ * Component (Output side). Card with the compiled entries of one import batch. Not to be confused with `ImportBatch`, which is the Import side.
+ *
+ * @remarks
+ * ### Description
+ * Shows the batch name and one `EntityGroup` per entity type that has at least one entity.
+ *
+ * ### Props
+ * - `batch`: the output batch data (`OutputBatchData`).
+ *
+ * ### Implementation Logic
+ * - Filters out groups with no entities, so empty groups (for example Organizations with nothing new) are hidden.
+ * - `formatBatchName()` builds the title from the batch date.
+ *
+ * ### Relationships
+ * - Used by: `OutputPanel`
+ * - Uses: `EntityGroup`, `formatBatchName`
+ */
 export default function EntriesCompiledBatch({ batch }: { batch: OutputBatchData }) {
   const relevantGroups = batch.groups.filter((group) => group.entities.length > 0);
 

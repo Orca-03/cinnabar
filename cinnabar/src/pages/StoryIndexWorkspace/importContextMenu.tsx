@@ -1,5 +1,8 @@
 import ContextMenu from "../../components/contextMenu";
 
+/**
+ * Data. The actions the import context menu can trigger: `"omit"`, `"showUnaccepted"` or `"copyPath"`.
+ */
 export type ImportMenuAction = "omit" | "showUnaccepted" | "copyPath";
 
 const OPTIONS: { action: ImportMenuAction; label: string }[] = [
@@ -16,6 +19,30 @@ type Props = {
   onSelect: (action: ImportMenuAction) => void;
 };
 
+/**
+ * Component (Import side). The right-click menu for an import item.
+ *
+ * @remarks
+ * ### Description
+ * Lists three options: "omit file", "show unaccepted files" and "copy path". It is a thin wrapper that supplies the options to the shared `ContextMenu`.
+ *
+ * ### Props
+ * - `x`, `y`: screen position of the menu.
+ * - `visible`: whether the menu is shown.
+ * - `onClose`: function that closes the menu.
+ * - `onSelect`: function called with the chosen `ImportMenuAction`.
+ *
+ * ### Implementation Logic
+ * - `handleClick()`: calls `onSelect` with the chosen action, then calls `onClose`.
+ * - The `OPTIONS` list defines each action and its label, so adding an option means adding one entry.
+ *
+ * ### Relationships
+ * - Used by: `ImportItem`
+ * - Uses: `ContextMenu`
+ *
+ * ### Current limitations
+ * - "show unaccepted files" is not handled by `ImportItem` and does nothing.
+ */
 export default function ImportContextMenu({ x, y, visible, onClose, onSelect }: Props) {
   function handleClick(action: ImportMenuAction) {
     onSelect(action);

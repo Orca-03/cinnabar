@@ -2,7 +2,7 @@ import { Layout, Model, type IJsonModel, type TabNode } from "flexlayout-react";
 import "flexlayout-react/style/alpha_dark.css";
 import { HighlightProvider } from "./highlightContext";
 import SourcePanel from "./sourcePanel";
-import OutputPanel from "./outPanel";
+import OutputPanel from "./outputPanel";
 import PreviewPanel from "./previewPanel";
 
 const json: IJsonModel = {
@@ -49,6 +49,24 @@ function factory(node: TabNode) {
   }
 }
 
+/**
+ * Component (Shared). Root of the Import page. Lays out the three panels with flexlayout-react.
+ *
+ * @remarks
+ * ### Description
+ * - Import panel (`SourcePanel`) in the left border.
+ * - Output panel (`OutputPanel`) in the center tabset.
+ * - Preview panel (`PreviewPanel`) in the right border.
+ * - The flexlayout model is created once at module level, not on every render.
+ *
+ * ### Implementation Logic
+ * - `factory()`: receives a flexlayout tab node and returns the panel component matching its component name (`source`, `output` or `preview`).
+ * - Wraps the layout in `HighlightProvider` so all three panels can share the highlight state.
+ *
+ * ### Relationships
+ * - Used by: `App` (when the Import tab is active)
+ * - Uses: `SourcePanel`, `OutputPanel`, `PreviewPanel`, `HighlightProvider`
+ */
 export default function StoryIndexWorkspace() {
   return (
     <main className="absolute inset-0">

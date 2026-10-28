@@ -6,6 +6,28 @@ import type { ImportBatchData } from "./mockData";
 
 const VISIBLE_ITEMS = 3;
 
+/**
+ * Component (Import side). Card for one import date. Not to be confused with `EntriesCompiledBatch`, which is the Output side.
+ *
+ * @remarks
+ * ### Description
+ * - Shows the batch name (for example "Import Batch 2026/09/12") and the files or folders imported that day.
+ * - Only the first 3 items are shown. The "..." button reveals the rest.
+ *
+ * ### Props
+ * - `batch`: the import batch data (`ImportBatchData`).
+ *
+ * ### Implementation Logic
+ * - `formatBatchName()` builds the title from the batch date.
+ * - `useTruncate()` limits the visible items to `VISIBLE_ITEMS` (3) and provides `expand`.
+ *
+ * ### Relationships
+ * - Used by: `SourcePanel`
+ * - Uses: `ImportItem`, `MoreButton`, `useTruncate`, `formatBatchName`
+ *
+ * ### Current limitations
+ * - A new batch per day is not created here; batches come from `mockData`.
+ */
 export default function ImportBatch({ batch }: { batch: ImportBatchData }) {
   const { visible, hasMore, expand } = useTruncate(batch.items, VISIBLE_ITEMS);
 

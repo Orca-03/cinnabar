@@ -1,5 +1,24 @@
 import { previewEntry } from "./mockData";
 
+/**
+ * Component (Preview side). The Preview panel showing one encyclopedia entry: name, summary and mentions.
+ *
+ * @remarks
+ * ### Description
+ * Displays the entry in a dark card with a "Summary" section and a "Mentions" list of chapter links. The panel scrolls when its content exceeds the view.
+ *
+ * ### Props
+ * None.
+ *
+ * ### Relationships
+ * - Used by: `StoryIndexWorkspace`
+ * - Uses: `previewEntry`
+ *
+ * ### Current limitations
+ * - Shows a static entry and is not connected to the selection in the Output panel.
+ * - The mention links do nothing.
+ * - Scroll container only, no infinite scroll yet.
+ */
 export default function PreviewPanel() {
   return (
     <div className="h-full overflow-y-auto bg-(--bg) p-4 text-(color:--text)">

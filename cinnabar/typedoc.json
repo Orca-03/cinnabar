@@ -1,0 +1,29 @@
+{
+  "plugin": ["typedoc-plugin-markdown"],
+  "entryPoints": [
+    "src/components/contextMenu.tsx",
+    "src/components/dropBox.tsx",
+    "src/components/moreButton.tsx",
+    "src/pages/StoryIndexWorkspace/storyIndexWorkspace.tsx",
+    "src/pages/StoryIndexWorkspace/sourcePanel.tsx",
+    "src/pages/StoryIndexWorkspace/importBatch.tsx",
+    "src/pages/StoryIndexWorkspace/importItem.tsx",
+    "src/pages/StoryIndexWorkspace/importContextMenu.tsx",
+    "src/pages/StoryIndexWorkspace/outputPanel.tsx",
+    "src/pages/StoryIndexWorkspace/entriesCompiledBatch.tsx",
+    "src/pages/StoryIndexWorkspace/previewPanel.tsx",
+    "src/pages/StoryIndexWorkspace/highlightContext.tsx",
+    "src/pages/StoryIndexWorkspace/useTruncate.ts",
+    "src/pages/StoryIndexWorkspace/batchUtils.ts",
+    "src/pages/StoryIndexWorkspace/mockData.ts"
+  ],
+  "basePath": "src",
+  "out": "src/documentation/api",
+  "entryFileName": "index",
+  "outputFileStrategy": "modules",
+  "cleanOutputDir": true,
+  "readme": "none",
+  "excludeInternal": false,
+  "validation": { "notExported": false },
+  "tsconfig": "tsconfig.json"
+}
