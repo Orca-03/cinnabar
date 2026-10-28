@@ -1,0 +1,16 @@
+import EntriesCompiledBatch from "./entriesCompiledBatch";
+import { sortNewestFirst } from "./batchUtils";
+import { outputBatches } from "./mockData";
+
+export default function OutputPanel() {
+  return (
+    <div className="h-full overflow-y-auto bg-(--bg) p-6 text-(color:--text)">
+      <h2 className="mb-6 text-center text-3xl">Output</h2>
+      <div className="mx-auto flex max-w-(--max-width) flex-col gap-6">
+        {sortNewestFirst(outputBatches).map((batch) => (
+          <EntriesCompiledBatch key={batch.id} batch={batch} />
+        ))}
+      </div>
+    </div>
+  );
+}

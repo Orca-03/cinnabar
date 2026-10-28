@@ -1,46 +1,4 @@
 
-## Directory Structure
-Refer to this hierarchy to locate files directly without traversing directories:
-
-```text
-.
-├── .pytest_cache/       # Pytest cache directory
-├── .vscode/             # Editor workspace settings
-├── cinnabar.egg-info/   # Python package distribution metadata
-├── engine/              # Python processing core (BookNLP & GLiNER integrations)
-│   ├── __pycache__/     # Compiled Python files
-│   ├── .venv/           # Python virtual environment
-│   ├── database/        # Database files and storage models
-│   ├── documentation/   # Engine-specific docs
-│   ├── tests/           # Integration & module test suites
-│   │   ├── __pycache__/
-│   │   ├── test_booknlp/
-│   │   ├── test_gliner/
-│   │   └── test_staging_pipeline.py
-│   ├── __init__.py
-│   └── parse_booknlp.py # BookNLP parser module
-├── node_modules/        # Frontend dependencies
-├── public/              # Static web assets
-├── src/                 # React frontend source files
-├── src-tauri/           # Tauri backend Rust core & configuration
-├── test_output/         # Test output artifacts
-├── .gitignore
-├── Agents.md            # Agent operating guidelines
-├── Considerations.md    # Architecture and design notes
-├── index.html           # Vite entry HTML
-├── package-lock.json
-├── package.json         # Node.js project manifest
-├── pyproject.toml       # Python package configuration
-├── test_input.txt       # Sample input text for testing
-├── TODO.md              # Project task tracking
-├── tsconfig.json        # TypeScript main config
-├── tsconfig.node.json   # TypeScript Node config
-├── vite.config.ts       # Vite bundler configuration
-├── LICENSE
-└── README.md            # Execution and setup instructions
-```
----
-
 ## Core Execution Rules
 1. **Direct File Editing Over Terminal:** 
    - ALWAYS use native file editing/reading capabilities to view, search, or modify code.
@@ -71,3 +29,10 @@ Refer to this hierarchy to locate files directly without traversing directories:
    - Functions must return ONLY the requested data payload or minimal success status.
    - DO NOT append unrequested metadata, wrapper objects, console logging bloat, or predictive side-effects to return values.
    - Keep data interfaces explicit and predictable across the Python engine and TypeScript frontend.
+
+4. **Follow App.css variables for colors**
+   - Every stylization regarding colors should follow variables set up in App.css
+   - Do not hard code color 
+
+5. **Do not waste time double checking if dependencies exist assume they do**
+   - Do not waste time reading node-modules.

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 
 /**
   * @name ContextMenu
@@ -90,13 +90,16 @@ import { useEffect } from "react";
 
 // TODO: convert to TypeScript
 
-export default function ContextMenu({
-  x,
-  y,
-  visible,
-  onClose,
-  children,
-}) {
+
+type ContextMenuProps = {
+  x: number;
+  y: number;
+  visible: boolean;
+  onClose: () => void;
+  children: ReactNode;
+};
+
+export default function ContextMenu({ x, y, visible, onClose, children }: ContextMenuProps) {
   useEffect(() => {
     if (!visible) return;
 
@@ -104,7 +107,7 @@ export default function ContextMenu({
       onClose();
     }
 
-    function handleEscape(event) {
+    function handleEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
         onClose();
       }
@@ -123,11 +126,8 @@ export default function ContextMenu({
 
   return (
     <div
-      className="fixed border bg-(--bg) border-white rounded-lg py-2 min-w-52 z-50"
-      style={{
-        left: x,
-        top: y,
-      }}
+      className="fixed border bg-(--bg) text-(color:--text) border-(color:--text-muted) rounded-lg min-w-52 z-50 overflow-hidden"
+      style={{ left: x, top: y }}
       onClick={(e) => e.stopPropagation()}
     >
       {children}

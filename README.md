@@ -1,3 +1,10 @@
+# Cinnabar
+
+Cinnabar is an automatic encyclopedia generator. 
+It reads imported files and creates encyclopedia entries based on entities extracted from text.
+
+Uses Tauri, Tailwind, React, TypeScript, Vite
+
 # Set-up
 
 ### Create python virtual environment

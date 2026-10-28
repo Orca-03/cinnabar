@@ -1,0 +1,95 @@
+export type ImportItemData = {
+  id: string;
+  name: string;
+  kind: "file" | "folder";
+  progress: number;
+  children?: ImportItemData[];
+};
+
+export type ImportBatchData = { id: string; date: string; items: ImportItemData[] };
+
+export type EntityStatus = "New" | "Merged" | "Updated";
+
+export type EntityData = {
+  id: string;
+  names: string[];
+  status: EntityStatus;
+  sourceIds: string[];
+};
+
+export type EntityGroupData = { name: string; entities: EntityData[] };
+
+export type OutputBatchData = { id: string; date: string; groups: EntityGroupData[] };
+
+export const importBatches: ImportBatchData[] = [
+  {
+    id: "b1",
+    date: "2026-09-12",
+    items: [
+      { id: "f1", name: "Harry_Potter_1.epub", kind: "file", progress: 100 },
+      {
+        id: "d1",
+        name: "Folder",
+        kind: "folder",
+        progress: 40,
+        children: [
+          { id: "d1-c1", name: "Chapter 1.txt", kind: "file", progress: 100 },
+          { id: "d1-c2", name: "Chapter 2.txt", kind: "file", progress: 20 },
+        ],
+      },
+    ],
+  },
+  {
+    id: "b2",
+    date: "2026-09-11",
+    items: Array.from({ length: 5 }, (_, i) => ({
+      id: `b2-f${i}`,
+      name: `Notes_${i + 1}.txt`,
+      kind: "file" as const,
+      progress: 100,
+    })),
+  },
+];
+
+export const outputBatches: OutputBatchData[] = [
+  {
+    id: "b1",
+    date: "2026-09-12",
+    groups: [
+      {
+        name: "Characters",
+        entities: [
+          { id: "e1", names: ["Harry Potter"], status: "Updated", sourceIds: ["d1-c1", "d1-c2"] },
+          { id: "e2", names: ["Voldemort", "Tom Riddle"], status: "Merged", sourceIds: ["f1", "d1-c1"] },
+          { id: "e3", names: ["Dumbledore"], status: "New", sourceIds: ["f1"] },
+        ],
+      },
+      {
+        name: "Locations",
+        entities: [{ id: "e4", names: ["Hogwarts"], status: "Updated", sourceIds: ["d1-c1"] }],
+      },
+      { name: "Organizations", entities: [] },
+    ],
+  },
+  {
+    id: "b2",
+    date: "2026-09-11",
+    groups: [
+      {
+        name: "Characters",
+        entities: Array.from({ length: 6 }, (_, i) => ({
+          id: `b2-e${i}`,
+          names: [`Character ${i + 1}`],
+          status: "New" as const,
+          sourceIds: [`b2-f${i % 5}`],
+        })),
+      },
+    ],
+  },
+];
+
+export const previewEntry = {
+  name: "Harry Potter",
+  summary: "Placeholder summary of the selected entry.",
+  mentions: ["chapter 1", "chapter 2"],
+};

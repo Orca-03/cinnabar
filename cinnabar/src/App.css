@@ -4,34 +4,38 @@
 /* Change values only */
 
 :root {
-    --bg: hsl(251, 30%, 11%);
-    --bg-dark:   hsl(253, 70%, 5%);
-    --bg-light:   hsl(253, 70%, 15%);
-    --text: hsl(258, 27%, 82%);
-    --text-muted: hsl(258, 27%, 60%);
-    --text-more-muted: hsl(258, 27%, 30%);
-    --primary: hsl(197, 100%, 66%);
-    --secondary: hsl(225, 82%, 36%);
-    --gradient: linear-gradient(0deg, var(--bg), var(--bg-light)); 
-    --highlight: hsl(0%,0%,100%);
-    --error-color: hsl(332, 74%, 61%);
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    --font-header: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-    --max-width: 64rem;
-
+  --bg: hsl(251, 30%, 11%);
+  --bg-dark: hsl(253, 70%, 5%);
+  --bg-light: hsl(253, 70%, 15%);
+  --text: hsl(258, 27%, 82%);
+  --text-muted: hsl(258, 27%, 60%);
+  --text-more-muted: hsl(258, 27%, 30%);
+  --primary: hsl(197, 100%, 66%);
+  --secondary: hsl(225, 82%, 36%);
+  --gradient: linear-gradient(0deg, var(--bg), var(--bg-light));
+  --highlight: hsl(0%, 0%, 100%);
+  --error-color: hsl(332, 74%, 61%);
+  --success: hsl(142, 70%, 50%);
+  --warning: hsl(30, 100%, 60%);
+  --merge: hsl(292, 80%, 60%);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-header: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  --max-width: 64rem;
 }
 
 .light {
-    --bg: hsl(251, 30%, 89%);
-    --bg-dark: hsl(252, 71%, 93%);
-    --bg-light: hsl(253, 70%, 95%);
-    --text: hsl(258, 27%, 12%);
-    --text-muted: hsl(258, 27%, 20%);
-    --text-more-muted: hsl(258, 27%, 40%);
-    --primary: hsl(275, 69%, 14%);
-    --secondary: hsl(332, 74%, 39%);
-    --gradient: linear-gradient(0deg, var(--bg), var(--bg-light));
-    --highlight: hsl(0, 0%, 0%);
-    --error-color: hsl(332, 74%, 39%);
+  --bg: hsl(251, 30%, 89%);
+  --bg-dark: hsl(252, 71%, 93%);
+  --bg-light: hsl(253, 70%, 95%);
+  --text: hsl(258, 27%, 12%);
+  --text-muted: hsl(258, 27%, 20%);
+  --text-more-muted: hsl(258, 27%, 40%);
+  --primary: hsl(275, 69%, 14%);
+  --secondary: hsl(332, 74%, 39%);
+  --gradient: linear-gradient(0deg, var(--bg), var(--bg-light));
+  --success: hsl(142, 70%, 28%);
+  --warning: hsl(25, 90%, 38%);
+  --merge: hsl(292, 80%, 35%);
+  --highlight: hsl(0, 0%, 0%);
+  --error-color: hsl(332, 74%, 39%);
 }
-

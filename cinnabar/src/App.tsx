@@ -1,50 +1,40 @@
 import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import { invoke } from "@tauri-apps/api/core";
+import StoryIndexWorkspace from "./pages/StoryIndexWorkspace/storyIndexWorkspace";
 import "./App.css";
 
-function App() {
-  const [greetMsg, setGreetMsg] = useState("");
-  const [name, setName] = useState("");
+const TABS = ["Projects", "Import", "Browse", "Write"] as const;
+type Tab = (typeof TABS)[number];
 
-  async function greet() {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    setGreetMsg(await invoke("greet", { name }));
-  }
+function NavTab({ label, active, onSelect }: { label: Tab; active: boolean; onSelect: () => void }) {
+  const state = active
+    ? "border-(color:--primary) text-(color:--primary)"
+    : "border-transparent text-(color:--text-muted)";
+  return (
+    <button onClick={onSelect} className={`px-4 py-3 border-b-2 cursor-pointer ${state}`}>
+      {label}
+    </button>
+  );
+}
+
+function App() {
+  const [activeTab, setActiveTab] = useState<Tab>("Import");
 
   return (
-    <main className="container">
-      <h1>Welcome to Tauri + React</h1>
-
-      <div className="row">
-        <a href="https://vite.dev" target="_blank">
-          <img src="/vite.svg" className="logo vite" alt="Vite logo" />
-        </a>
-        <a href="https://tauri.app" target="_blank">
-          <img src="/tauri.svg" className="logo tauri" alt="Tauri logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="flex flex-col h-screen bg-(--bg) text-(color:--text)">
+      <header className="bg-(--bg-dark) px-4 py-2 text-sm">Cinnabar</header>
+      <nav className="bg-(--bg-dark) flex border-t border-(color:--text-more-muted)">
+        {TABS.map((tab) => (
+          <NavTab key={tab} label={tab} active={tab === activeTab} onSelect={() => setActiveTab(tab)} />
+        ))}
+      </nav>
+      <div className="relative flex-1 min-h-0">
+        {activeTab === "Import" ? (
+          <StoryIndexWorkspace />
+        ) : (
+          <p className="p-6 text-(color:--text-muted)">{activeTab} is not built yet.</p>
+        )}
       </div>
-      <p>Click on the Tauri, Vite, and React logos to learn more.</p>
-
-      <form
-        className="row"
-        onSubmit={(e) => {
-          e.preventDefault();
-          greet();
-        }}
-      >
-        <input
-          id="greet-input"
-          onChange={(e) => setName(e.currentTarget.value)}
-          placeholder="Enter a name..."
-        />
-        <button type="submit">Greet</button>
-      </form>
-      <p>{greetMsg}</p>
-    </main>
+    </div>
   );
 }
 
