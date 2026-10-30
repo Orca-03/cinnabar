@@ -18,13 +18,17 @@ export type ImportItemData = {
   children?: ImportItemData[];
 };
 
-/** The files and folders imported on one date. */
-export type ImportBatchData = { id: string; date: string; items: ImportItemData[] };
+export type ProjectData = { id: string; name: string };
 
-/** How an entity changed in a batch: "New", "Merged" or "Updated". */
+export type ImportBatchData = {
+  id: string;
+  // projectId: string;
+  createdAt: string;
+  items: ImportItemData[];
+};
+
 export type EntityStatus = "New" | "Merged" | "Updated";
 
-/** One compiled entity. Merged entities list several names. sourceIds are the ids of the ImportItemData it came from. */
 export type EntityData = {
   id: string;
   names: string[];
@@ -32,17 +36,22 @@ export type EntityData = {
   sourceIds: string[];
 };
 
-/** Entities of one type, for example "Characters". */
 export type EntityGroupData = { name: string; entities: EntityData[] };
 
-/** The compiled entity groups of one import batch. */
-export type OutputBatchData = { id: string; date: string; groups: EntityGroupData[] };
+export type OutputBatchData = {
+  id: string;
+  projectId: string;
+  createdAt: string;
+  groups: EntityGroupData[];
+};
 
-/** Placeholder import batches for the Import panel. */
+export const activeProject: ProjectData = { id: "p1", name: "Harry Potter Series" };
+
 export const importBatches: ImportBatchData[] = [
   {
     id: "b1",
-    date: "2026-09-12",
+    // projectId: "p1",
+    createdAt: "2026-09-12T09:15:00",
     items: [
       { id: "f1", name: "Harry_Potter_1.epub", kind: "file", progress: 100 },
       {
@@ -59,7 +68,8 @@ export const importBatches: ImportBatchData[] = [
   },
   {
     id: "b2",
-    date: "2026-09-11",
+    // projectId: "p1",
+    createdAt: "2026-09-12T16:40:00",
     items: Array.from({ length: 5 }, (_, i) => ({
       id: `b2-f${i}`,
       name: `Notes_${i + 1}.txt`,
@@ -67,13 +77,19 @@ export const importBatches: ImportBatchData[] = [
       progress: 100,
     })),
   },
+  {
+    id: "b3",
+    //projectId: "p2",
+    createdAt: "2026-09-10T20:05:00",
+    items: [{ id: "b3-f0", name: "Other_Book.epub", kind: "file", progress: 100 }],
+  },
 ];
 
-/** Placeholder output batches for the Output panel. */
 export const outputBatches: OutputBatchData[] = [
   {
     id: "b1",
-    date: "2026-09-12",
+    projectId: "p1",
+    createdAt: "2026-09-12T09:15:00",
     groups: [
       {
         name: "Characters",
@@ -92,7 +108,8 @@ export const outputBatches: OutputBatchData[] = [
   },
   {
     id: "b2",
-    date: "2026-09-11",
+    projectId: "p1",
+    createdAt: "2026-09-12T16:40:00",
     groups: [
       {
         name: "Characters",
@@ -105,9 +122,19 @@ export const outputBatches: OutputBatchData[] = [
       },
     ],
   },
+  {
+    id: "b3",
+    projectId: "p2",
+    createdAt: "2026-09-10T20:05:00",
+    groups: [
+      {
+        name: "Characters",
+        entities: [{ id: "b3-e0", names: ["Unrelated Hero"], status: "New", sourceIds: ["b3-f0"] }],
+      },
+    ],
+  },
 ];
 
-/** Placeholder entry for the Preview panel. */
 export const previewEntry = {
   name: "Harry Potter",
   summary: "Placeholder summary of the selected entry.",

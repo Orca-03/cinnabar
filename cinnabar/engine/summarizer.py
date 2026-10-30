@@ -16,6 +16,9 @@ def get_characters(data: dict) -> list:
     ]
 
 
+# This wont' matter, 
+# Change to API to tauri File system
+
 def character_file_exists(output_dir: Path, canonical_name: str) -> bool:
     """Check whether a markdown file for the character already exists."""
     return (output_dir / f"{canonical_name}.md").exists()

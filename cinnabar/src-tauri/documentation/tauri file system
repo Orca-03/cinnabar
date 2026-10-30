@@ -1,0 +1,82 @@
+
+# So Considerations and Options:
+
+# Capabilities JSON
+- How much permission you give your app?
+- write, read, delete, etc.
+
+# Base vs Path
+- I'm going to need Path
+- file extensions reading
+
+# Path
+
+```rust
+import { readFile } from '@tauri-apps/plugin-fs';
+import * as path from '@tauri-apps/api/path';
+
+const home = await path.homeDir();
+const contents = await readFile(await path.join(home, 'avatars/tauri.png'));
+```
+We're going to need path because we are reading and importing files
+
+• await path.homeDir(): Calls the Rust backend to ask, "What is the absolute path string for this user's home folder?" (e.g., returns "/Users/alex"). It needs await because it has to ask the operating system.
+
+• await path.join(...): Takes multiple strings and glues them together into a valid file path using the correct slashes for the operating system (/ for Mac/Linux, \ for Windows). It needs await because path rules depend on the underlying OS.
+
+• await readFile(...): Finally reads the fully assembled absolute path string (e.g., "/Users/alex/avatars/tauri.png").
+
+
+# Methods
+
+- Create files
+    - There is a way for create files to read files of the same name
+- Write files 
+    - write txt
+    - write binary
+- Append, add to the file
+- Open, alows more options 
+    - read
+    - write
+    - append
+    - truncate (overwrite old file)
+    - create (if file does not exist)
+    - createNew (if the file already exist create a new one like file(2)?)
+- Read
+    - txt read
+    - readTextFileLines, read txt only for files that are txt and other media
+    - read binary
+- Remove
+- Copy (needs source and destination)
+- Exist
+
+- It can do DIRECTORIES too
+
+## Watch
+- Watch method allows you to watch changes done in the files
+
+# Permissions
+
+## Scopes
+- specify path 
+- allow or deny
+
+- [operation] recursive allow or not. 
+
+# THis has to be manually created
+AppConfig, AppData, AppLocalData, AppCache, AppLog
+
+# path variables 
+
+OS have different ways to name their paths Path variables are created by Tauri so it pretty much work no matter the device and OS the user is using. and you can target those files. These paths are automatically created by the user's device or it's already there.
+```
+$<path> variables
+```
+
+# Architecture  Async
+ - When interacting with FrontEnd the Tauri Filesystem needs Async
+ - Need to change summarizer.py to not create files and read if files exist
+ - Have Tauri handle it
+ - Change Python create file and read file to API to tauri File system 
+
+

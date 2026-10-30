@@ -6,11 +6,11 @@
  */
 
 import { useState, type MouseEvent } from "react";
-import MoreButton from "../../components/moreButton";
+import MoreButton from "@/components/moreButton";
 import ImportContextMenu, { type ImportMenuAction } from "./importContextMenu";
-import { useHighlight } from "./highlightContext";
-import { useTruncate } from "./useTruncate";
-import type { ImportItemData } from "./mockData";
+import { useHighlight } from "../highlightContext";
+import { useTruncate } from "../useTruncate";
+import type { ImportItemData } from "../mockData";
 
 const VISIBLE_CHILDREN = 3;
 

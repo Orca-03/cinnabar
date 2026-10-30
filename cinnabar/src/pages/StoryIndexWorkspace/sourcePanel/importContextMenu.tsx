@@ -1,4 +1,4 @@
-import ContextMenu from "../../components/contextMenu";
+import ContextMenu from "@/components/contextMenu";
 
 /**
  * Data. The actions the import context menu can trigger: `"omit"`, `"showUnaccepted"` or `"copyPath"`.
