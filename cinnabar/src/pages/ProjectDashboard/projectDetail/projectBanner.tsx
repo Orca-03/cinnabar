@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useDropZone } from "../../../components/useDropZone";
-import { pickImageFile } from "../../../components/fileUtils";
+import { pickImagePath } from "../../../components/fileUtils";
+import { loadImageUrl } from "../../../components/loadImageUrl";
 
 /**
  * Component (Dashboard, detail side). The banner at the top of the project: a dark header with the project title, and an optional cover image.
@@ -15,25 +16,31 @@ import { pickImageFile } from "../../../components/fileUtils";
  *
  * ### Implementation Logic
  * - `coverUrl` state: an object URL for the dropped image, or null.
- * - `handleFiles()`: picks the first image with `pickImageFile()` and stores a URL for it.
+ * - `handlePaths()`: picks the first image path with `pickImagePath()`, loads it with `loadImageUrl()` and stores the URL. If loading fails, the current cover is kept.
  * - An effect revokes the previous URL when the cover changes and when the banner unmounts, so the browser does not keep old images in memory.
- * - `useDropZone()` supplies `isDragging` (used for the outline and the hint) and the drop handlers.
+ * - `useDropZone()` supplies `isDragging` (used for the outline and the hint) and the `ref` that tells it where the banner is.
  *
  * ### Relationships
- * - Used by: `ProjectDashboard`
- * - Uses: `useDropZone`, `pickImageFile`
+ * - Used by: `ProjectsPage`
+ * - Uses: `useDropZone`, `pickImagePath`, `loadImageUrl`
  *
  * ### Current limitations
  * - The cover is not saved. It is lost when the page unmounts or another project is selected (the parent gives the banner a new key per project).
  * - There is no click-to-choose alternative, so people who cannot drag cannot set a cover yet.
- * - Drop events depend on the Tauri drag-and-drop setting (see `useDropZone`).
+ * - Only images up to 10 MB with a known image extension can be loaded.
  */
 export default function ProjectBanner({ title }: { title: string }) {
   const [coverUrl, setCoverUrl] = useState<string | null>(null);
 
-  function handleFiles(files: File[]) {
-    const image = pickImageFile(files);
-    if (image) setCoverUrl(URL.createObjectURL(image));
+  async function handlePaths(paths: string[]) {
+    const path = pickImagePath(paths);
+    if (!path) return;
+    try {
+      const url = await loadImageUrl(path);
+      setCoverUrl(url);
+    } catch (err) {
+      console.error(err);
+    }
   }
 
   useEffect(() => {
@@ -42,7 +49,7 @@ export default function ProjectBanner({ title }: { title: string }) {
     };
   }, [coverUrl]);
 
-  const { isDragging, dropProps } = useDropZone(handleFiles);
+  const { isDragging, dropProps } = useDropZone<HTMLElement>(handlePaths);
 
   const style = coverUrl
     ? { backgroundImage: `url(${coverUrl})` }

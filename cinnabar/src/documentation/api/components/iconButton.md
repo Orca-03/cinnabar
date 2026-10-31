@@ -12,7 +12,7 @@
 
 > **default**(`__namedParameters`): `Element`
 
-Defined in: components/iconButton.tsx:22
+Defined in: [components/iconButton.tsx:22](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/components/iconButton.tsx#L22)
 
 Component (Shared). A button that shows only an icon.
 

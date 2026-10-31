@@ -14,7 +14,7 @@ Utility (Shared). Helpers for naming and ordering batches.
 
 > **filterByProject**\<`T`\>(`batches`, `projectId`): `T`[]
 
-Defined in: [pages/StoryIndexWorkspace/batchUtils.ts:52](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/batchUtils.ts#L52)
+Defined in: [pages/StoryIndexWorkspace/batchUtils.ts:52](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/batchUtils.ts#L52)
 
 #### Type Parameters
 
@@ -42,7 +42,7 @@ Defined in: [pages/StoryIndexWorkspace/batchUtils.ts:52](https://github.com/Orca
 
 > **formatBatchName**(`isoTimestamp`): `string`
 
-Defined in: [pages/StoryIndexWorkspace/batchUtils.ts:32](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/batchUtils.ts#L32)
+Defined in: [pages/StoryIndexWorkspace/batchUtils.ts:32](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/batchUtils.ts#L32)
 
 Utility. Builds the batch title from a date.
 
@@ -71,7 +71,7 @@ The title is based on the batch date, because a new import batch starts on a new
 
 > **sortNewestFirst**\<`T`\>(`batches`): `T`[]
 
-Defined in: [pages/StoryIndexWorkspace/batchUtils.ts:48](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/batchUtils.ts#L48)
+Defined in: [pages/StoryIndexWorkspace/batchUtils.ts:48](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/batchUtils.ts#L48)
 
 Utility. Sorts batches by date, newest first.
 

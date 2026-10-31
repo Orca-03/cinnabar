@@ -56,7 +56,7 @@ App
     ├── ProjectListPanel
     │   ├── ProjectListToolbar → IconButton → Icon
     │   └── ProjectListItem → ProjectMeta, IconButton
-    ├── ProjectBanner → useDropZone, pickImageFile
+    ├── ProjectBanner → useDropZone, pickImagePath, loadImageUrl
     ├── DashboardTabs → DashboardTab
     ├── PendingCard → PendingRow
     └── IndexButton
@@ -67,6 +67,7 @@ App
 - [components/iconButton](../api/components/iconButton.md)
 - [components/useDropZone](../api/components/useDropZone.md)
 - [components/fileUtils](../api/components/fileUtils.md)
+- [components/loadImageUrl](../api/components/loadImageUrl.md)
 - [projectDashboard](../api/pages/ProjectDashboard/projectDashboard.md)
 - [projectMockData](../api/pages/ProjectDashboard/shared/projectMockData.md)
 - [projectUtils](../api/pages/ProjectDashboard/shared/projectUtils.md)

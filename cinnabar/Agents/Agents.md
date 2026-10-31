@@ -13,6 +13,12 @@
     - The virtual environment, runtime, and project dependencies are ALREADY set up and configured.
     - DO NOT run diagnostic environment verification commands (e.g., checking package versions or environment existence).
     - Execute project build/run commands directly as specified in `README.md`.
+4. **Testing & Evaluation**
+
+    - Avoid evaluation that runs "npm run build" 
+    - Notify user if iteration is completed
+    - User personally tests app
+
 
 ---
 

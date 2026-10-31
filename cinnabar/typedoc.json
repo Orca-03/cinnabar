@@ -20,6 +20,7 @@
     "src/components/iconButton.tsx",
     "src/components/useDropZone.ts",
     "src/components/fileUtils.ts",
+    "src/components/loadImageUrl.ts",
     "src/pages/ProjectDashboard/projectDashboard.tsx",
     "src/pages/ProjectDashboard/shared/projectMockData.ts",
     "src/pages/ProjectDashboard/shared/projectUtils.ts",

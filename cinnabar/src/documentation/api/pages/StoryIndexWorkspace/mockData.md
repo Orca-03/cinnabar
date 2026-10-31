@@ -20,7 +20,7 @@ All values in this file are placeholders to be replaced later.
 
 > **EntityData** = `object`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:32](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L32)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:32](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L32)
 
 #### Properties
 
@@ -28,25 +28,25 @@ Defined in: [pages/StoryIndexWorkspace/mockData.ts:32](https://github.com/Orca-0
 
 > **id**: `string`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:33](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L33)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:33](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L33)
 
 ##### names
 
 > **names**: `string`[]
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:34](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L34)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:34](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L34)
 
 ##### sourceIds
 
 > **sourceIds**: `string`[]
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:36](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L36)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:36](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L36)
 
 ##### status
 
 > **status**: [`EntityStatus`](#entitystatus)
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:35](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L35)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:35](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L35)
 
 ***
 
@@ -54,7 +54,7 @@ Defined in: [pages/StoryIndexWorkspace/mockData.ts:35](https://github.com/Orca-0
 
 > **EntityGroupData** = `object`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:39](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L39)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:39](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L39)
 
 #### Properties
 
@@ -62,13 +62,13 @@ Defined in: [pages/StoryIndexWorkspace/mockData.ts:39](https://github.com/Orca-0
 
 > **entities**: [`EntityData`](#entitydata)[]
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:39](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L39)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:39](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L39)
 
 ##### name
 
 > **name**: `string`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:39](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L39)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:39](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L39)
 
 ***
 
@@ -76,7 +76,7 @@ Defined in: [pages/StoryIndexWorkspace/mockData.ts:39](https://github.com/Orca-0
 
 > **EntityStatus** = `"New"` \| `"Merged"` \| `"Updated"`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:30](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L30)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:30](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L30)
 
 ***
 
@@ -84,7 +84,7 @@ Defined in: [pages/StoryIndexWorkspace/mockData.ts:30](https://github.com/Orca-0
 
 > **ImportBatchData** = `object`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:23](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L23)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:23](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L23)
 
 #### Properties
 
@@ -92,19 +92,19 @@ Defined in: [pages/StoryIndexWorkspace/mockData.ts:23](https://github.com/Orca-0
 
 > **createdAt**: `string`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:26](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L26)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:26](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L26)
 
 ##### id
 
 > **id**: `string`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:24](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L24)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:24](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L24)
 
 ##### items
 
 > **items**: [`ImportItemData`](#importitemdata)[]
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:27](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L27)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:27](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L27)
 
 ***
 
@@ -112,7 +112,7 @@ Defined in: [pages/StoryIndexWorkspace/mockData.ts:27](https://github.com/Orca-0
 
 > **ImportItemData** = `object`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:13](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L13)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:13](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L13)
 
 One file or folder in an import batch. Folders hold their files in children. progress is 0 to 100.
 
@@ -122,31 +122,31 @@ One file or folder in an import batch. Folders hold their files in children. pro
 
 > `optional` **children?**: [`ImportItemData`](#importitemdata)[]
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:18](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L18)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:18](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L18)
 
 ##### id
 
 > **id**: `string`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:14](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L14)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:14](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L14)
 
 ##### kind
 
 > **kind**: `"file"` \| `"folder"`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:16](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L16)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:16](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L16)
 
 ##### name
 
 > **name**: `string`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:15](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L15)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:15](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L15)
 
 ##### progress
 
 > **progress**: `number`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:17](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L17)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:17](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L17)
 
 ***
 
@@ -154,7 +154,7 @@ Defined in: [pages/StoryIndexWorkspace/mockData.ts:17](https://github.com/Orca-0
 
 > **OutputBatchData** = `object`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:41](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L41)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:41](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L41)
 
 #### Properties
 
@@ -162,25 +162,25 @@ Defined in: [pages/StoryIndexWorkspace/mockData.ts:41](https://github.com/Orca-0
 
 > **createdAt**: `string`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:44](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L44)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:44](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L44)
 
 ##### groups
 
 > **groups**: [`EntityGroupData`](#entitygroupdata)[]
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:45](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L45)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:45](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L45)
 
 ##### id
 
 > **id**: `string`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:42](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L42)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:42](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L42)
 
 ##### projectId
 
 > **projectId**: `string`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:43](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L43)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:43](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L43)
 
 ***
 
@@ -188,7 +188,7 @@ Defined in: [pages/StoryIndexWorkspace/mockData.ts:43](https://github.com/Orca-0
 
 > **ProjectData** = `object`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:21](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L21)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:21](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L21)
 
 #### Properties
 
@@ -196,13 +196,13 @@ Defined in: [pages/StoryIndexWorkspace/mockData.ts:21](https://github.com/Orca-0
 
 > **id**: `string`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:21](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L21)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:21](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L21)
 
 ##### name
 
 > **name**: `string`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:21](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L21)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:21](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L21)
 
 ## Variables
 
@@ -210,7 +210,7 @@ Defined in: [pages/StoryIndexWorkspace/mockData.ts:21](https://github.com/Orca-0
 
 > `const` **activeProject**: [`ProjectData`](#projectdata)
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:48](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L48)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:48](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L48)
 
 ***
 
@@ -218,7 +218,7 @@ Defined in: [pages/StoryIndexWorkspace/mockData.ts:48](https://github.com/Orca-0
 
 > `const` **importBatches**: [`ImportBatchData`](#importbatchdata)[]
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:50](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L50)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:50](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L50)
 
 ***
 
@@ -226,7 +226,7 @@ Defined in: [pages/StoryIndexWorkspace/mockData.ts:50](https://github.com/Orca-0
 
 > `const` **outputBatches**: [`OutputBatchData`](#outputbatchdata)[]
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:88](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L88)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:88](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L88)
 
 ***
 
@@ -234,7 +234,7 @@ Defined in: [pages/StoryIndexWorkspace/mockData.ts:88](https://github.com/Orca-0
 
 > `const` **previewEntry**: `object`
 
-Defined in: [pages/StoryIndexWorkspace/mockData.ts:138](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L138)
+Defined in: [pages/StoryIndexWorkspace/mockData.ts:138](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/mockData.ts#L138)
 
 #### Type Declaration
 

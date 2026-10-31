@@ -12,7 +12,7 @@
 
 > **default**(`__namedParameters`): `Element`
 
-Defined in: [pages/ProjectDashboard/projectDashboard.tsx:37](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/ProjectDashboard/projectDashboard.tsx#L37)
+Defined in: [pages/ProjectDashboard/projectDashboard.tsx:37](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/ProjectDashboard/projectDashboard.tsx#L37)
 
 Component (Dashboard, page root). The Projects page: a project list on the left and the selected project's overview on the right.
 

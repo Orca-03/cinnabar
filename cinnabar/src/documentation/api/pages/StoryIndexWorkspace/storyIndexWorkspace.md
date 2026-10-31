@@ -12,7 +12,7 @@
 
 > **default**(): `Element`
 
-Defined in: [pages/StoryIndexWorkspace/storyIndexWorkspace.tsx:70](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/storyIndexWorkspace.tsx#L70)
+Defined in: [pages/StoryIndexWorkspace/storyIndexWorkspace.tsx:70](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/storyIndexWorkspace.tsx#L70)
 
 Component (Shared). Root of the Import page. Lays out the three panels with flexlayout-react.
 
