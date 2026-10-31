@@ -26,13 +26,11 @@
     "src/pages/ProjectDashboard/list/projectListPanel.tsx",
     "src/pages/ProjectDashboard/list/projectListToolbar.tsx",
     "src/pages/ProjectDashboard/list/projectListItem.tsx",
-    "src/pages/ProjectDashboard/list/projectMeta.tsx",
     "src/pages/ProjectDashboard/detail/projectBanner.tsx",
     "src/pages/ProjectDashboard/detail/dashboardTabs.tsx",
     "src/pages/ProjectDashboard/detail/dashboardTab.tsx",
     "src/pages/ProjectDashboard/detail/pendingCard.tsx",
     "src/pages/ProjectDashboard/detail/pendingRow.tsx",
-    "src/pages/ProjectDashboard/detail/indexButton.tsx"
   ],
   "basePath": "src",
   "out": "src/documentation/api",

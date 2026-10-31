@@ -8,8 +8,12 @@ adding a button also creates a folder using tauri make dir method
 Clicking the button selects that folder.
 Complete frontend design in figma
 
-# Fix Project Page
+## Fix Project Page
 Fix the small issues first then we change DropZone to be done natively in Tauri
+
+## UseDropZone
+Make a new branch
+Change to use Tauri's native drop box instead of web native
 
 ## Backend
 have frontend recieve file

@@ -5,7 +5,7 @@ import ProjectListPanel from "./projectList/projectListPanel";
 import ProjectBanner from "./projectDetail/projectBanner";
 import DashboardTabs from "./projectDetail/dashboardTabs";
 import PendingCard from "./projectDetail/pendingCard";
-import IndexButton from "./projectDetail/indexButton";
+
 
 /**
  * Component (Dashboard, page root). The Projects page: a project list on the left and the selected project's overview on the right.
@@ -49,7 +49,15 @@ export default function ProjectDashboard({ onIndex }: { onIndex: () => void }) {
         <ProjectBanner key={selected.path} title={selected.name} />
         <DashboardTabs />
         <PendingCard lastModified={selected.lastModified} pending={selected.pending} />
-        <IndexButton onClick={onIndex} />
+        <div className="flex justify-center py-8">
+        <button
+          type="button"
+          onClick={onIndex}
+          className="text-4xl px-6 py-2 rounded cursor-pointer hover:bg-(--bg-light) hover:text-(color:--primary)"
+        >
+          Index
+        </button>
+      </div>
       </div>
     </div>
   );

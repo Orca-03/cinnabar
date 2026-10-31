@@ -1,6 +1,6 @@
-import { totalPending } from "../shared/projectUtils";
+import { totalPending, formatLastModified } from "../shared/projectUtils";
 import type { ProjectData } from "../shared/projectMockData";
-import ProjectMeta from "./projectMeta";
+
 import IconButton from "../../../components/iconButton";
 
 /**
@@ -50,7 +50,10 @@ export default function ProjectListItem({
         className="flex-1 text-left p-3 cursor-pointer"
       >
         <div className="font-medium">{project.name}</div>
-        <ProjectMeta lastModified={project.lastModified} pendingTotal={pendingTotal} />
+        <div className="text-xs text-(color:--text-muted)">
+          <div>Last Modified {formatLastModified(project.lastModified)}</div>
+          {pendingTotal > 0 && <div>Pending: {pendingTotal}</div>}
+        </div>
       </button>
       <IconButton icon="kebab" label="Project options" />
     </div>

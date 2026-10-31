@@ -16,10 +16,6 @@ Eventually users get to pick what picture to set up in the project banner
 # iconButton
 Should pass a function and an icon
 
-# UseDropZone
-Make a new branch
-Change to use Tauri's native drop box instead of web native
-
 # indexButton
 
 Index button leads to StoryIndexWorkspace
