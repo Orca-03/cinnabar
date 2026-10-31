@@ -12,7 +12,7 @@
 
 > **default**(): `Element`
 
-Defined in: [components/dropBox.tsx:26](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/components/dropBox.tsx#L26)
+Defined in: [components/dropBox.tsx:26](https://github.com/Orca-03/cinnabar/blob/72ffccafef5793ac1db0e5d7e0d3cf1184826f06/cinnabar/src/components/dropBox.tsx#L26)
 
 Component (Import side). Dashed drop zone for dragging files or folders into the Import panel.
 

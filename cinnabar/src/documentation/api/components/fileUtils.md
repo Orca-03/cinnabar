@@ -14,7 +14,7 @@ Utility (Shared). Helpers for recognizing image files by their path.
 
 > **imageMimeType**(`path`): `string`
 
-Defined in: [components/fileUtils.ts:45](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/components/fileUtils.ts#L45)
+Defined in: [components/fileUtils.ts:45](https://github.com/Orca-03/cinnabar/blob/72ffccafef5793ac1db0e5d7e0d3cf1184826f06/cinnabar/src/components/fileUtils.ts#L45)
 
 Utility. Gives the MIME type for an image path.
 
@@ -41,7 +41,7 @@ The MIME type, for example `"image/png"`, or an empty string if the extension is
 
 > **pickImagePath**(`paths`): `string` \| `null`
 
-Defined in: [components/fileUtils.ts:32](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/components/fileUtils.ts#L32)
+Defined in: [components/fileUtils.ts:32](https://github.com/Orca-03/cinnabar/blob/72ffccafef5793ac1db0e5d7e0d3cf1184826f06/cinnabar/src/components/fileUtils.ts#L32)
 
 Utility. Picks the first image path from a list of paths.
 

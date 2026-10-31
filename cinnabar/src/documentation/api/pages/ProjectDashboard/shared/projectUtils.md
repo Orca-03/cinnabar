@@ -14,7 +14,7 @@ Utility (Dashboard). Helpers that turn project data into display values.
 
 > **formatLastModified**(`isoDate`): `string`
 
-Defined in: [pages/ProjectDashboard/shared/projectUtils.ts:37](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/ProjectDashboard/shared/projectUtils.ts#L37)
+Defined in: [pages/ProjectDashboard/shared/projectUtils.ts:37](https://github.com/Orca-03/cinnabar/blob/72ffccafef5793ac1db0e5d7e0d3cf1184826f06/cinnabar/src/pages/ProjectDashboard/shared/projectUtils.ts#L37)
 
 Utility. Formats a date for display.
 
@@ -45,7 +45,7 @@ Works on the text and does not create a `Date`, so the day cannot shift with the
 
 > **formatNamePreview**(`names`): `string`
 
-Defined in: [pages/ProjectDashboard/shared/projectUtils.ts:53](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/ProjectDashboard/shared/projectUtils.ts#L53)
+Defined in: [pages/ProjectDashboard/shared/projectUtils.ts:53](https://github.com/Orca-03/cinnabar/blob/72ffccafef5793ac1db0e5d7e0d3cf1184826f06/cinnabar/src/pages/ProjectDashboard/shared/projectUtils.ts#L53)
 
 Utility. Builds a one-line preview of entry names.
 
@@ -76,7 +76,7 @@ Shows the first 3 names. When there are more, the line ends with an ellipsis.
 
 > **totalPending**(`pending`): `number`
 
-Defined in: [pages/ProjectDashboard/shared/projectUtils.ts:21](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/ProjectDashboard/shared/projectUtils.ts#L21)
+Defined in: [pages/ProjectDashboard/shared/projectUtils.ts:21](https://github.com/Orca-03/cinnabar/blob/72ffccafef5793ac1db0e5d7e0d3cf1184826f06/cinnabar/src/pages/ProjectDashboard/shared/projectUtils.ts#L21)
 
 Utility. Adds up the pending counts of all statuses.
 

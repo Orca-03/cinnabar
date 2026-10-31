@@ -12,7 +12,7 @@
 
 > **loadImageUrl**(`path`): `Promise`\<`string`\>
 
-Defined in: components/loadImageUrl.ts:21
+Defined in: [components/loadImageUrl.ts:21](https://github.com/Orca-03/cinnabar/blob/72ffccafef5793ac1db0e5d7e0d3cf1184826f06/cinnabar/src/components/loadImageUrl.ts#L21)
 
 Utility (Shared). Reads an image file from disk and returns a URL the page can display.
 

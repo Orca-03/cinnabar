@@ -12,7 +12,7 @@
 
 > **default**(): `Element`
 
-Defined in: [pages/StoryIndexWorkspace/previewPanel.tsx:22](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/pages/StoryIndexWorkspace/previewPanel.tsx#L22)
+Defined in: [pages/StoryIndexWorkspace/previewPanel.tsx:22](https://github.com/Orca-03/cinnabar/blob/72ffccafef5793ac1db0e5d7e0d3cf1184826f06/cinnabar/src/pages/StoryIndexWorkspace/previewPanel.tsx#L22)
 
 Component (Preview side). The Preview panel showing one encyclopedia entry: name, summary and mentions.
 

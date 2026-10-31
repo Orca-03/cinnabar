@@ -12,7 +12,7 @@
 
 > **useDropZone**\<`T`\>(`onPaths`): `object`
 
-Defined in: [components/useDropZone.ts:38](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/components/useDropZone.ts#L38)
+Defined in: [components/useDropZone.ts:38](https://github.com/Orca-03/cinnabar/blob/72ffccafef5793ac1db0e5d7e0d3cf1184826f06/cinnabar/src/components/useDropZone.ts#L38)
 
 Hook (Shared). Makes an element accept dropped files and reports when a drag is over it. Uses Tauri's native drag-and-drop event, so it works with absolute file paths.
 

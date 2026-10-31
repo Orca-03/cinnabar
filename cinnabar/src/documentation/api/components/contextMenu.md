@@ -12,7 +12,7 @@
 
 > **default**(`__namedParameters`): `Element` \| `null`
 
-Defined in: [components/contextMenu.tsx:102](https://github.com/Orca-03/cinnabar/blob/d16a086963c97f770422b7cfecbb8c1643c562c4/cinnabar/src/components/contextMenu.tsx#L102)
+Defined in: [components/contextMenu.tsx:102](https://github.com/Orca-03/cinnabar/blob/72ffccafef5793ac1db0e5d7e0d3cf1184826f06/cinnabar/src/components/contextMenu.tsx#L102)
 
 #### Parameters
 
