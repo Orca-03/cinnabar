@@ -1,5 +1,6 @@
 import { useState } from "react";
 import StoryIndexWorkspace from "./pages/StoryIndexWorkspace/storyIndexWorkspace";
+import ProjectDashboard from "./pages/ProjectDashboard/projectDashboard";
 import "./App.css";
 
 const TABS = ["Projects", "Import", "Browse", "Write"] as const;
@@ -17,7 +18,7 @@ function NavTab({ label, active, onSelect }: { label: Tab; active: boolean; onSe
 }
 
 function App() {
-  const [activeTab, setActiveTab] = useState<Tab>("Import");
+  const [activeTab, setActiveTab] = useState<Tab>("Projects");
 
   return (
     <div className="flex flex-col h-screen bg-(--bg) text-(color:--text)">
@@ -28,7 +29,9 @@ function App() {
         ))}
       </nav>
       <div className="relative flex-1 min-h-0">
-        {activeTab === "Import" ? (
+        {activeTab === "Projects" ? (
+          <ProjectDashboard onIndex={() => setActiveTab("Import")} />
+        ) : activeTab === "Import" ? (
           <StoryIndexWorkspace />
         ) : (
           <p className="p-6 text-(color:--text-muted)">{activeTab} is not built yet.</p>

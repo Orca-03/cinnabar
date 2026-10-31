@@ -1,4 +1,3 @@
-import DropBox from "@/components/dropBox";
 import ImportBatch from "./importBatch";
 import { sortNewestFirst } from "../batchUtils";
 import { importBatches } from "../mockData";

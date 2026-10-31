@@ -7,12 +7,7 @@
 
 
 import { formatBatchName } from "../batchUtils";
-import type {
-  EntityData,
-  EntityGroupData,
-  EntityStatus,
-  OutputBatchData,
-} from "../mockData";
+import type { OutputBatchData } from "../mockData";
 import { EntityGroup } from "./entityGroup";
 
 /**

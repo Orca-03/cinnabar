@@ -12,7 +12,7 @@
 
 > **useTruncate**\<`T`\>(`items`, `limit`): `object`
 
-Defined in: [pages/StoryIndexWorkspace/useTruncate.ts:21](https://github.com/Orca-03/cinnabar/blob/24ca4ef9ec10a2e6ff732454a338db1722b72836/cinnabar/src/pages/StoryIndexWorkspace/useTruncate.ts#L21)
+Defined in: [pages/StoryIndexWorkspace/useTruncate.ts:21](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/useTruncate.ts#L21)
 
 Hook (Shared). Limits a list to its first items and lets the caller reveal the rest.
 

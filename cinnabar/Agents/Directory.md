@@ -38,6 +38,9 @@
     │   │       └── 📄 highlight-flow.md
     │   ├── 📁 pages/
     │   │   ├── 📁 ProjectDashboard/
+    │   │   │   ├── 📁 detail/
+    │   │   │   ├── 📁 list/
+    │   │   │   └── 📁 shared/
     │   │   └── 📁 StoryIndexWorkspace/
     │   ├── 🎨 App.css
     │   ├── ⚛️ App.tsx

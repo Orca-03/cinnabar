@@ -1,6 +1,5 @@
 # Do not implement without permission
 
-Tauri File System
 
 ## Project Page
 Create frontend for it.
@@ -9,14 +8,8 @@ adding a button also creates a folder using tauri make dir method
 Clicking the button selects that folder.
 Complete frontend design in figma
 
-## How does Import works
-
-Users import files
-imports don't get saved
-Only paths of the imports are saved
-That means if the user moved the imported files
-The app no longer knows where the imports are
-
+# Fix Project Page
+Fix the small issues first then we change DropZone to be done natively in Tauri
 
 ## Backend
 have frontend recieve file
@@ -27,3 +20,4 @@ Change Create file from summarizer into a py.
 Change
 
 Have to implement spacing systems either LiftKit or Sajid's
+

@@ -15,7 +15,7 @@ Contains `HighlightProvider` and `useHighlight`. See the highlight flow guide fo
 
 > **HighlightProvider**(`__namedParameters`): `Element`
 
-Defined in: [pages/StoryIndexWorkspace/highlightContext.tsx:33](https://github.com/Orca-03/cinnabar/blob/24ca4ef9ec10a2e6ff732454a338db1722b72836/cinnabar/src/pages/StoryIndexWorkspace/highlightContext.tsx#L33)
+Defined in: [pages/StoryIndexWorkspace/highlightContext.tsx:33](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/highlightContext.tsx#L33)
 
 Context (Shared). Provides `highlightedIds` and `setHighlightedIds` to everything inside it.
 
@@ -48,7 +48,7 @@ Keeps `highlightedIds` in state (starts as an empty list) and passes the state a
 
 > **useHighlight**(): `HighlightValue`
 
-Defined in: [pages/StoryIndexWorkspace/highlightContext.tsx:54](https://github.com/Orca-03/cinnabar/blob/24ca4ef9ec10a2e6ff732454a338db1722b72836/cinnabar/src/pages/StoryIndexWorkspace/highlightContext.tsx#L54)
+Defined in: [pages/StoryIndexWorkspace/highlightContext.tsx:54](https://github.com/Orca-03/cinnabar/blob/5cee9b16d4478173045239aea6efd4d6f9fd24b0/cinnabar/src/pages/StoryIndexWorkspace/highlightContext.tsx#L54)
 
 Hook (Shared). Reads the highlight state.
 

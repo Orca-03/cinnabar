@@ -5,6 +5,7 @@ Hand-written guides: this folder.
 
 ## Guides
 - [Highlight flow](./highlight-flow.md)
+- [Dashboard state](./dashboard-state.md)
 
 ## Component tree
 
@@ -45,3 +46,37 @@ App
 - [useTruncate](../api/pages/StoryIndexWorkspace/useTruncate.md)
 - [batchUtils](../api/pages/StoryIndexWorkspace/batchUtils.md)
 - [mockData](../api/pages/StoryIndexWorkspace/mockData.md)
+- [Dashboard state](./dashboard-state.md)
+
+## Project Dashboard
+
+```
+App
+└── ProjectDashboard
+    ├── ProjectListPanel
+    │   ├── ProjectListToolbar → IconButton → Icon
+    │   └── ProjectListItem → ProjectMeta, IconButton
+    ├── ProjectBanner → useDropZone, pickImageFile
+    ├── DashboardTabs → DashboardTab
+    ├── PendingCard → PendingRow
+    └── IndexButton
+```
+
+### Reference (generated)
+- [components/icon](../api/components/icon.md)
+- [components/iconButton](../api/components/iconButton.md)
+- [components/useDropZone](../api/components/useDropZone.md)
+- [components/fileUtils](../api/components/fileUtils.md)
+- [projectDashboard](../api/pages/ProjectDashboard/projectDashboard.md)
+- [projectMockData](../api/pages/ProjectDashboard/shared/projectMockData.md)
+- [projectUtils](../api/pages/ProjectDashboard/shared/projectUtils.md)
+- [projectListPanel](../api/pages/ProjectDashboard/list/projectListPanel.md)
+- [projectListToolbar](../api/pages/ProjectDashboard/list/projectListToolbar.md)
+- [projectListItem](../api/pages/ProjectDashboard/list/projectListItem.md)
+- [projectMeta](../api/pages/ProjectDashboard/list/projectMeta.md)
+- [projectBanner](../api/pages/ProjectDashboard/detail/projectBanner.md)
+- [dashboardTabs](../api/pages/ProjectDashboard/detail/dashboardTabs.md)
+- [dashboardTab](../api/pages/ProjectDashboard/detail/dashboardTab.md)
+- [pendingCard](../api/pages/ProjectDashboard/detail/pendingCard.md)
+- [pendingRow](../api/pages/ProjectDashboard/detail/pendingRow.md)
+- [indexButton](../api/pages/ProjectDashboard/detail/indexButton.md)

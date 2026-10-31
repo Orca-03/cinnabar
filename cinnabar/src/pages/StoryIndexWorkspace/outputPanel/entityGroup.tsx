@@ -6,7 +6,6 @@ import type {
   EntityData,
   EntityGroupData,
   EntityStatus,
-  OutputBatchData,
 } from "../mockData";
 
 const VISIBLE_ENTITIES = 4;
