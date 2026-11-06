@@ -14,7 +14,18 @@ cd engine
 python -m venv .venv
 ```
 
+### Use virtual environment
+
+Run this command so python scripts runs. 
+
+```powershell
+cd \cinnabar\cinnabar\
+.\engine\.venv\Scripts\Activate.ps1
+```
+
 ### Install BookNLP, Spacy, and Gliner
+
+Make sure the virtual environment is activated to install BookNLP and GLiNER within the virtual environment
 
 ```powershell
 python -m pip install booknlp spacy gliner
@@ -32,17 +43,11 @@ npm run tauri dev
 
 ## Python Engine
 
-### Use virtual environment
-
-Run this command so python scripts runs. 
-
-GLiNER and BookNLP 
-
+### Run Virtual Environment First
 ```powershell
 cd \cinnabar\cinnabar\
 .\engine\.venv\Scripts\Activate.ps1
 ```
-
 ### Run extraction 
 ``` python
 C:\cinnabar\cinnabar\engine\extraction.py

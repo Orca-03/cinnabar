@@ -36,7 +36,7 @@ import PendingCard from "./projectDetail/pendingCard";
  */
 export default function ProjectDashboard({ onIndex }: { onIndex: () => void }) {
   const [selectedPath, setSelectedPath] = useState(projects[0].path);
-  const selected = projects.find((p) => p.path === selectedPath) as ProjectData;
+  const selected = projects.find((p) => p.path === selectedPath) as ProjectData; // This is hardcoded must change or drop.
 
   return (
     <div className="absolute inset-0 flex">

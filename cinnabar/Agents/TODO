@@ -2,9 +2,18 @@
 
 ## In Project Page
 
-The button creates a new project
-Button calls tauri command
-Tauri command creates directoris
+After creating the project in the back end 
+now we need a frontend listening to the backend.
+Checking the dir if a project folder exist and it displays it.
+
+So we need another command called from frontend. There should be reload button.
+
+So the project object itself is stored in dashboard.
+But used and the command to call new projects exist in projectList which is a children of project.
+This is weird.
+
+So crawls through 
+C:\Users\<users>\Cinnabar\<project_name>\.cinnabar\project.json
 
 
 

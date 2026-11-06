@@ -19,6 +19,7 @@ export default function ProjectListToolbar() {
   return (
     <div className="flex items-center justify-between p-2">
       <div className="flex gap-1">
+        <IconButton icon="reload" label="Reload projects" onClick={() => { invoke('find_projects'); }} />
         <IconButton icon="filter" label="Filter projects" />
         <IconButton icon="search" label="Search projects" />
       </div>
