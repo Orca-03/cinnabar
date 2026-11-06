@@ -31,6 +31,7 @@ Make sure the virtual environment is activated to install BookNLP and GLiNER wit
 python -m pip install booknlp spacy gliner
 python -m spacy download en_core_web_sm
 ```
+Note: Install them in the virtual environment
 
 
 # Activate Modules
