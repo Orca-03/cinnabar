@@ -1,4 +1,5 @@
 import IconButton from "../../../components/iconButton";
+import { invoke } from '@tauri-apps/api/core';
 
 /**
  * Component (Dashboard, list side). The row of tools above the project list: filter, search and add.
@@ -21,7 +22,7 @@ export default function ProjectListToolbar() {
         <IconButton icon="filter" label="Filter projects" />
         <IconButton icon="search" label="Search projects" />
       </div>
-      <IconButton icon="plus" label="Add project" />
+      <IconButton icon="plus" label="Add project"  onClick={() => { invoke('add_project'); }}/>
     </div>
   );
 }

@@ -1,0 +1,518 @@
+{
+  "metadata": {
+    "source_file": "test_extraction.txt",
+    "engine_version": "1.0"
+  },
+  "entities": [
+    {
+      "label": "PER",
+      "text": "Elias",
+      "source": "booknlp_character",
+      "start": 36,
+      "end": 47
+    },
+    {
+      "label": "PER",
+      "text": "Clara",
+      "source": "booknlp_character",
+      "start": 461,
+      "end": 464
+    },
+    {
+      "label": "PER",
+      "text": "The Clockmaker",
+      "source": "booknlp_mention",
+      "start": 11,
+      "end": 25
+    },
+    {
+      "label": "PER",
+      "text": "Elias Finch",
+      "source": "booknlp_mention",
+      "start": 36,
+      "end": 47
+    },
+    {
+      "label": "PER",
+      "text": "his",
+      "source": "booknlp_mention",
+      "start": 65,
+      "end": 68
+    },
+    {
+      "label": "PER",
+      "text": "his",
+      "source": "booknlp_mention",
+      "start": 84,
+      "end": 87
+    },
+    {
+      "label": "PER",
+      "text": "his",
+      "source": "booknlp_mention",
+      "start": 191,
+      "end": 194
+    },
+    {
+      "label": "PER",
+      "text": "him",
+      "source": "booknlp_mention",
+      "start": 240,
+      "end": 243
+    },
+    {
+      "label": "PER",
+      "text": "those who knew him well recognized his deep - seated anxiety and overwhelming meticulousness",
+      "source": "booknlp_mention",
+      "start": 271,
+      "end": 361
+    },
+    {
+      "label": "PER",
+      "text": "him",
+      "source": "booknlp_mention",
+      "start": 286,
+      "end": 289
+    },
+    {
+      "label": "PER",
+      "text": "his",
+      "source": "booknlp_mention",
+      "start": 306,
+      "end": 309
+    },
+    {
+      "label": "PER",
+      "text": "He",
+      "source": "booknlp_mention",
+      "start": 363,
+      "end": 365
+    },
+    {
+      "label": "PER",
+      "text": "his",
+      "source": "booknlp_mention",
+      "start": 375,
+      "end": 378
+    },
+    {
+      "label": "PER",
+      "text": "his",
+      "source": "booknlp_mention",
+      "start": 437,
+      "end": 440
+    },
+    {
+      "label": "PER",
+      "text": "You",
+      "source": "booknlp_mention",
+      "start": 461,
+      "end": 464
+    },
+    {
+      "label": "PER",
+      "text": "Clara",
+      "source": "booknlp_mention",
+      "start": 474,
+      "end": 479
+    },
+    {
+      "label": "PER",
+      "text": "Elias",
+      "source": "booknlp_mention",
+      "start": 482,
+      "end": 487
+    },
+    {
+      "label": "PER",
+      "text": "Clara Vance",
+      "source": "booknlp_mention",
+      "start": 529,
+      "end": 540
+    },
+    {
+      "label": "PER",
+      "text": "her",
+      "source": "booknlp_mention",
+      "start": 609,
+      "end": 612
+    },
+    {
+      "label": "PER",
+      "text": "She",
+      "source": "booknlp_mention",
+      "start": 637,
+      "end": 640
+    },
+    {
+      "label": "PER",
+      "text": "Clara",
+      "source": "booknlp_mention",
+      "start": 797,
+      "end": 802
+    },
+    {
+      "label": "PER",
+      "text": "The guards",
+      "source": "booknlp_mention",
+      "start": 853,
+      "end": 863
+    },
+    {
+      "label": "FAC",
+      "text": "the Lower Docks",
+      "source": "booknlp_mention",
+      "start": 880,
+      "end": 895
+    },
+    {
+      "label": "PER",
+      "text": "Clara",
+      "source": "booknlp_mention",
+      "start": 898,
+      "end": 903
+    },
+    {
+      "label": "PER",
+      "text": "her",
+      "source": "booknlp_mention",
+      "start": 919,
+      "end": 922
+    },
+    {
+      "label": "PER",
+      "text": "your",
+      "source": "booknlp_mention",
+      "start": 977,
+      "end": 981
+    },
+    {
+      "label": "PER",
+      "text": "you",
+      "source": "booknlp_mention",
+      "start": 1014,
+      "end": 1017
+    },
+    {
+      "label": "PER",
+      "text": "Elias",
+      "source": "booknlp_mention",
+      "start": 1038,
+      "end": 1043
+    },
+    {
+      "label": "PER",
+      "text": "his",
+      "source": "booknlp_mention",
+      "start": 1053,
+      "end": 1056
+    },
+    {
+      "label": "PER",
+      "text": "He",
+      "source": "booknlp_mention",
+      "start": 1101,
+      "end": 1103
+    },
+    {
+      "label": "PER",
+      "text": "his",
+      "source": "booknlp_mention",
+      "start": 1142,
+      "end": 1145
+    },
+    {
+      "label": "PER",
+      "text": "his",
+      "source": "booknlp_mention",
+      "start": 1163,
+      "end": 1166
+    },
+    {
+      "label": "PER",
+      "text": "anyone",
+      "source": "booknlp_mention",
+      "start": 1218,
+      "end": 1224
+    },
+    {
+      "label": "PER",
+      "text": "you",
+      "source": "booknlp_mention",
+      "start": 1232,
+      "end": 1235
+    },
+    {
+      "label": "FAC",
+      "text": "the square",
+      "source": "booknlp_mention",
+      "start": 1241,
+      "end": 1251
+    },
+    {
+      "label": "PER",
+      "text": "Clara",
+      "source": "booknlp_mention",
+      "start": 1261,
+      "end": 1266
+    },
+    {
+      "label": "PER",
+      "text": "I",
+      "source": "booknlp_mention",
+      "start": 1335,
+      "end": 1336
+    },
+    {
+      "label": "FAC",
+      "text": "the weaver 's alley",
+      "source": "booknlp_mention",
+      "start": 1352,
+      "end": 1370
+    },
+    {
+      "label": "PER",
+      "text": "Elias",
+      "source": "booknlp_mention",
+      "start": 1374,
+      "end": 1379
+    },
+    {
+      "label": "PER",
+      "text": "his",
+      "source": "booknlp_mention",
+      "start": 1390,
+      "end": 1393
+    },
+    {
+      "label": "PER",
+      "text": "his",
+      "source": "booknlp_mention",
+      "start": 1401,
+      "end": 1404
+    },
+    {
+      "label": "PER",
+      "text": "he",
+      "source": "booknlp_mention",
+      "start": 1563,
+      "end": 1565
+    },
+    {
+      "label": "PER",
+      "text": "Clara",
+      "source": "booknlp_mention",
+      "start": 1574,
+      "end": 1579
+    },
+    {
+      "label": "PER",
+      "text": "He",
+      "source": "booknlp_mention",
+      "start": 1599,
+      "end": 1601
+    },
+    {
+      "label": "PER",
+      "text": "his",
+      "source": "booknlp_mention",
+      "start": 1615,
+      "end": 1618
+    },
+    {
+      "label": "PER",
+      "text": "the girl",
+      "source": "booknlp_mention",
+      "start": 1675,
+      "end": 1683
+    },
+    {
+      "label": "PER",
+      "text": "Julian",
+      "source": "booknlp_mention",
+      "start": 1700,
+      "end": 1706
+    },
+    {
+      "label": "FAC",
+      "text": "the grand archive",
+      "source": "booknlp_mention",
+      "start": 1710,
+      "end": 1727
+    },
+    {
+      "label": "PER",
+      "text": "Elias",
+      "source": "booknlp_mention",
+      "start": 1730,
+      "end": 1735
+    },
+    {
+      "label": "PER",
+      "text": "him",
+      "source": "booknlp_mention",
+      "start": 1762,
+      "end": 1765
+    },
+    {
+      "label": "QUOTE",
+      "text": "\" You 're late , Clara , \"",
+      "source": "booknlp_quote",
+      "start": 460,
+      "end": 481
+    },
+    {
+      "label": "QUOTE",
+      "text": "\" The guards were patrolling the Lower Docks , \"",
+      "source": "booknlp_quote",
+      "start": 852,
+      "end": 897
+    },
+    {
+      "label": "QUOTE",
+      "text": "\" Besides , your precious blueprint was n't where you said it would be . \"",
+      "source": "booknlp_quote",
+      "start": 967,
+      "end": 1036
+    },
+    {
+      "label": "QUOTE",
+      "text": "\" Did anyone follow you from the square ? \"",
+      "source": "booknlp_quote",
+      "start": 1213,
+      "end": 1253
+    },
+    {
+      "label": "QUOTE",
+      "text": "\" No , \"",
+      "source": "booknlp_quote",
+      "start": 1255,
+      "end": 1260
+    },
+    {
+      "label": "QUOTE",
+      "text": "\" I lost them near the weaver 's alley . \"",
+      "source": "booknlp_quote",
+      "start": 1334,
+      "end": 1372
+    },
+    {
+      "label": "QUOTE",
+      "text": "\" Take this to Julian at the grand archive , \"",
+      "source": "booknlp_quote",
+      "start": 1686,
+      "end": 1729
+    },
+    {
+      "label": "QUOTE",
+      "text": "\" Tell him the clock has stopped . \"",
+      "source": "booknlp_quote",
+      "start": 1756,
+      "end": 1789
+    },
+    {
+      "label": "physical appearance",
+      "text": "sixty-two",
+      "source": "gliner",
+      "start": 180,
+      "end": 189,
+      "confidence": 0.6070647835731506
+    },
+    {
+      "label": "physical appearance",
+      "text": "hawk-like nose",
+      "source": "gliner",
+      "start": 202,
+      "end": 216,
+      "confidence": 0.6317470669746399
+    },
+    {
+      "label": "physical appearance",
+      "text": "icy blue eyes",
+      "source": "gliner",
+      "start": 221,
+      "end": 234,
+      "confidence": 0.7747192978858948
+    },
+    {
+      "label": "personality trait",
+      "text": "wire-rimmed spectacles",
+      "source": "gliner",
+      "start": 379,
+      "end": 401,
+      "confidence": 0.41460952162742615
+    },
+    {
+      "label": "physical appearance",
+      "text": "Clara",
+      "source": "gliner",
+      "start": 474,
+      "end": 479,
+      "confidence": 0.3043241500854492
+    },
+    {
+      "label": "physical appearance",
+      "text": "short",
+      "source": "gliner",
+      "start": 645,
+      "end": 650,
+      "confidence": 0.3418692946434021
+    },
+    {
+      "label": "physical appearance",
+      "text": "oval face frame",
+      "source": "gliner",
+      "start": 659,
+      "end": 674,
+      "confidence": 0.7680178880691528
+    },
+    {
+      "label": "physical appearance",
+      "text": "freckled cheeks",
+      "source": "gliner",
+      "start": 676,
+      "end": 691,
+      "confidence": 0.7460049390792847
+    },
+    {
+      "label": "physical appearance",
+      "text": "Auburn hair",
+      "source": "gliner",
+      "start": 718,
+      "end": 729,
+      "confidence": 0.639255940914154
+    },
+    {
+      "label": "physical appearance",
+      "text": "blue ribbon",
+      "source": "gliner",
+      "start": 748,
+      "end": 759,
+      "confidence": 0.56236732006073
+    },
+    {
+      "label": "personality trait",
+      "text": "Impulsive",
+      "source": "gliner",
+      "start": 761,
+      "end": 770,
+      "confidence": 0.6238141655921936
+    },
+    {
+      "label": "personality trait",
+      "text": "fiercely independent",
+      "source": "gliner",
+      "start": 775,
+      "end": 795,
+      "confidence": 0.6266687512397766
+    },
+    {
+      "label": "personality trait",
+      "text": "paranoia",
+      "source": "gliner",
+      "start": 1553,
+      "end": 1561,
+      "confidence": 0.537118136882782
+    }
+  ]
+}

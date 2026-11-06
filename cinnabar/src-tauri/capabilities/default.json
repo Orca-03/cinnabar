@@ -9,9 +9,15 @@
     "core:default",
     "opener:default",
     "fs:default",
+    "fs:allow-mkdir",
+    "fs:allow-write-text-file",
+    "fs:allow-exists",
   {
-    "identifier": "fs:allow-read-file",
-    "allow": [{ "path": "$HOME/**" }]
+    "identifier": "fs:scope",
+    "allow": [
+      { "path": "$HOME/Cinnabar" },
+      { "path": "$HOME/Cinnabar/**" }
+    ]
   }
   ]
 }
