@@ -1,5 +1,4 @@
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-use std::path::Path;
 
 mod commands;
 
@@ -10,7 +9,9 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![
             commands::images::read_image,
-            commands::project::add_project
+           // Projects commands
+            commands::projects::add_project::add_project,
+            commands::projects::find_project::find_project,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

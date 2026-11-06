@@ -1,79 +1,90 @@
-I agree with the order. Context needs no backend, so it works with your mock data today, and every Tauri command later can take its path from it. I did change one thing from my last message. I said the provider would wrap content in `App.tsx`, but `App` itself has to read the project to gate its tabs, so the provider must sit above it, in `main.tsx`.
+Fix these errors. Not the warning only the errors
+Keep the file hierarchy. Only change rust tauri src not the others.
+I run npm tauri dev. Only say when you are finished fixing. I'll pause the loop and test it myself. Don't test it yourself.
 
-I can't read your files, only their paths, which is why the plan names functions and not edits. The folder `src/context/` below is new, so move it if you have a better home.
+IVITE v7.3.7  ready in 1400 ms
 
-## Step 1: the context (new file, nothing else changes)
-**`src/context/activeProjectContext.tsx`**
+  ➜  Local:   http://localhost:1420/
+     Running DevCommand (`cargo  run --no-default-features --color always --`)
+        Info Watching C:\cinnabar\cinnabar\src-tauri for changes...
+   Compiling cinnabar v0.1.0 (C:\cinnabar\cinnabar\src-tauri)
+error: expected one of `::`, `;`, or `as`, found doc comment `/// The first project name that has no folder yet: "New Project", "New Project 2", and so on.`
+ --> src\commands\projects\add_project.rs:9:1
+  |
+1 | use tauri::AppHandle
+  |                     - expected one of `::`, `;`, or `as`
+...
+9 | /// The first project name that has no folder yet: "New Project", "New Project 2", and so on.
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unexpected token
+  |
+help: add a space before the last `/` to write a regular comment
+  |
+9 | // / The first project name that has no folder yet: "New Project", "New Project 2", and so on.
+  |   +
 
-| Item | Job |
-|---|---|
-| `ActiveProjectContext` (not exported) | The context. Its default is `null`, so a missing provider can be detected |
-| `ActiveProjectProvider({ children })` | Holds the active project's path and provides it |
-| `useActiveProject()` | Reads the context and throws if there is no provider |
+error[E0433]: cannot find `__tauri_command_name_add_project` in `add_project`
+  --> src\lib.rs:11:25
+   |
+11 |           .invoke_handler(tauri::generate_handler![
+   |  _________________________^
+12 | |             commands::images::read_image,
+13 | |            // Projects commands
+14 | |             commands::projects::add_project::add_project,
+15 | |             commands::projects::find_project::find_project,
+16 | |         ])
+   | |_________^ could not find `__tauri_command_name_add_project` in `add_project`
+   |
+   = note: this error originates in the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
 
-The value is `{ activeProjectPath: string | null, selectProject(path), clearProject() }`.
+error[E0433]: cannot find `__cmd__add_project` in `add_project`
+  --> src\lib.rs:14:46
+   |
+14 |             commands::projects::add_project::add_project,
+   |                                              ^^^^^^^^^^^ could not find `__cmd__add_project` in `add_project`
 
-```
-ActiveProjectProvider(children):
-    activeProjectPath = state null
-    selectProject(path): activeProjectPath = path
-    clearProject():      activeProjectPath = null
-    return Provider(value = { activeProjectPath, selectProject, clearProject }, children)
+warning: unused import: `std::path::Path`                   
+ --> src\lib.rs:2:5
+  |
+2 | use std::path::Path;
+  |     ^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
-useActiveProject():
-    value = useContext(ActiveProjectContext)
-    if value is null: throw "useActiveProject must be used inside ActiveProjectProvider"
-    return value
-```
+warning: unused import: `std::fs`                           
+ --> src\commands\projects\mod.rs:1:5
+  |
+1 | use std::fs;
+  |     ^^^^^^^
 
-The context holds only the path, because the path is the project's identity. I don't use `useCallback` or `useMemo`. The value changes only when the selection changes, which is rare.
+warning: unused import: `Path`                              
+ --> src\commands\projects\mod.rs:2:17
+  |
+2 | use std::path::{Path, PathBuf};
+  |                 ^^^^
 
-**`src/main.tsx`:** wrap `<App />` in `<ActiveProjectProvider>`. Nothing visible changes yet, so a clean build is the test.
+warning: unused imports: `Value` and `json`
+ --> src\commands\projects\mod.rs:3:18
+  |
+3 | use serde_json::{json, Value};
+  |                  ^^^^  ^^^^^
 
-## Step 2: the Projects page uses it
-**`projectDashboard.tsx`**
-- Remove the local `selectedPath` state.
-- Read `{ activeProjectPath, selectProject }` from `useActiveProject()`.
-- Look up `selected` from `projects` by that path. It may be undefined.
-- Pass `selectedPath={activeProjectPath}` and `onSelect={selectProject}` to `ProjectListPanel`.
-- If nothing is selected, show a new small component, `NoProjectSelectedMessage` ("Select a project"), in place of the detail side.
+error[E0599]: no method named `path` found for reference `&AppHandle` in the current scope
+  --> src\commands\projects\mod.rs:16:20
+   |
+16 |     let home = app.path().home_dir().map_err(|e| e.to_string())?;
+   |                    ^^^^ method not found in `&AppHandle`
+   |
+   = help: items from traits can only be used if the trait is in scope
+help: trait `Manager` which provides `path` is implemented but not in scope; perhaps you want to import it
+   |
+ 1 + use tauri::Manager;
+   |
 
-**`projectListPanel.tsx`:** change the `selectedPath` type to `string | null`. `ProjectListItem` doesn't change.
+Some errors have detailed explanations: E0433, E0599.       
+For more information about an error, try `rustc --explain E0433`.
+warning: `cinnabar` (lib) generated 4 warnings              
+error: could not compile `cinnabar` (lib) due to 4 previous errors; 4 warnings emitted
 
-Test: selecting a row highlights it, and switching tabs and coming back keeps the selection. That is the improvement over the old local state.
 
-## Step 3: tab gating in `App.tsx`
 
-| Function | Job |
-|---|---|
-| `isTabDisabled(tab, hasProject)` | `false` for Projects. For Import, Browse and Write, `true` when there is no project |
-| `NavTab` | Gets a `disabled` prop, with muted text and no hover |
-| `App` | Reads the context and derives the tab to show |
 
-```
-App():
-    { activeProjectPath } = useActiveProject()
-    activeTab = state "Projects"                  # starts on Projects
-    hasProject = activeProjectPath is not null
-    currentTab = isTabDisabled(activeTab, hasProject) ? "Projects" : activeTab
-    render each tab with active = (tab == currentTab) and disabled = isTabDisabled(tab, hasProject)
-    render the body for currentTab
-    # the Index button still sets activeTab to "Import"
-```
-
-`currentTab` is worked out during rendering, not in an effect. If a project goes away while you're on Import, the page falls back to Projects in the same render, with no flash. I'm assuming you want those tabs disabled until a project is selected, as I proposed last time.
-
-## Step 4: the Import page reads the path
-- **`src/context/projectPath.ts`:** `folderName(path)` takes the last segment of a path, splitting on `/` and `\` and ignoring empty parts. The project's name is its folder name, so the context never needs to store a name.
-- **The Import panel's header line** ("entries merge within this project") shows `folderName(activeProjectPath)`.
-- Optional: `useRequiredProjectPath()` returns the path as a plain `string` and throws if it is null. Components that only render when a project is selected could use it to avoid null checks. I'd add it only when the second Import component needs it.
-
-## Later, not this round
-- **After a reload:** if the active path isn't in the list anymore, call `clearProject()`. This is one effect in the page, and it only matters once the list is real.
-- **Tauri commands** receive the path as an argument, and Rust checks that `.cinnabar/project-settings.json` exists before doing anything.
-- **Remembering the last project** across restarts needs the app config folder.
-
-## Docs to touch when the code lands
-Add `activeProjectContext.tsx` to the TypeDoc entry points. The `ProjectDashboard` comment changes from "holds the selected project" to "reads it from context." The selection flow guide changes too, because the state no longer lives in the page.
-
-Question: should the Projects page start with nothing selected (my default, so nothing opens by accident), or auto-select the first project?

@@ -1,24 +1,14 @@
+use tauri::AppHandle;
+use std::path::Path;
 use std::fs;
-use std::path::{Path, PathBuf};
-
 use serde_json::{json, Value};
-use tauri::Manager;
 
-const PROJECTS_FOLDER: &str = "Cinnabar";
-const SCHEMA_VERSION: u32 = 1;
-const METADATA_DIRS: [&str; 4] = ["versions", "runs", "extractions", "entries"];
-const DEFAULT_PROJECT_NAME: &str = "New Project";
+use super::{DEFAULT_PROJECT_NAME, SCHEMA_VERSION, METADATA_DIRS};
 
 // Multiple questions for this one
 // This should only appear or run once when cinnabar isn't set up yet, but should cinnabar even have a root folder?
 // I guess so,  a projects folder holding all the projects is that what this is?
 
-
-/// The folder that holds all projects: Cinnabar inside the user's home folder.
-fn projects_root(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    let home = app.path().home_dir().map_err(|e| e.to_string())?;
-    Ok(home.join(PROJECTS_FOLDER))
-}
 
 
 /// The first project name that has no folder yet: "New Project", "New Project 2", and so on.
@@ -80,7 +70,7 @@ fn write_seed_files(root: &Path, name: &str) -> Result<(), String> {
         }),
     )?;
     write_json(
-        &metadata.join("project.json"),
+        &metadata.join("project-settings.json"),
         &json!({
             "schemaVersion": SCHEMA_VERSION,
             "name": name,
@@ -100,7 +90,7 @@ fn build_project(root: &Path, name: &str) -> Result<(), String> {
 /// If anything fails, the half-built folder is removed. This is safe because the name was free, so the folder is new.
 #[tauri::command]
 pub async fn add_project(app: tauri::AppHandle) -> Result<String, String> {
-    let parent = projects_root(&app)?;
+    let parent = super::projects_root(&app)?;
     let name = find_free_name(&parent);
     let root = parent.join(&name);
     if let Err(error) = build_project(&root, &name) {
