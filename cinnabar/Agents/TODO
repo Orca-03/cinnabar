@@ -6,14 +6,15 @@ After creating the project in the back end
 now we need a frontend listening to the backend.
 Checking the dir if a project folder exist and it displays it.
 
-So we need another command called from frontend. There should be reload button.
-
-So the project object itself is stored in dashboard.
-But used and the command to call new projects exist in projectList which is a children of project.
-This is weird.
-
-So crawls through 
+Now we need a tauri command that:
+crawls through 
 C:\Users\<users>\Cinnabar\<project_name>\.cinnabar\project.json
+This command gets activated by the reload button.
+It should also get called when add project button is clicked
+
+Now instead of mock data the project page should now use real project files. 
+
+
 
 
 

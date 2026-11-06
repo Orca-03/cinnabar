@@ -1,6 +1,7 @@
 {
   "plugin": ["typedoc-plugin-markdown"],
   "entryPoints": [
+    "src/context/activeProjectContext.tsx",
     "src/components/contextMenu.tsx",
     "src/components/dropBox.tsx",
     "src/components/moreButton.tsx",

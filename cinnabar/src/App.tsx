@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useActiveProject } from "./context/activeProjectContext";
 import StoryIndexWorkspace from "./pages/StoryIndexWorkspace/storyIndexWorkspace";
 import ProjectDashboard from "./pages/ProjectDashboard/projectDashboard";
 import "./App.css";
@@ -6,35 +7,55 @@ import "./App.css";
 const TABS = ["Projects", "Import", "Browse", "Write"] as const;
 type Tab = (typeof TABS)[number];
 
-function NavTab({ label, active, onSelect }: { label: Tab; active: boolean; onSelect: () => void }) {
+function isTabDisabled(tab: Tab, hasProject: boolean): boolean {
+  if (tab === "Projects") return false;
+  return !hasProject;
+}
+
+function NavTab({ label, active, disabled, onSelect }: { label: Tab; active: boolean; disabled: boolean; onSelect: () => void }) {
   const state = active
     ? "border-(color:--primary) text-(color:--primary)"
-    : "border-transparent text-(color:--text-muted)";
+    : disabled
+      ? "border-transparent text-(color:--text-more-muted)"
+      : "border-transparent text-(color:--text-muted)";
   return (
-    <button onClick={onSelect} className={`px-4 py-3 border-b-2 cursor-pointer ${state}`}>
+    <button
+      onClick={disabled ? undefined : onSelect}
+      disabled={disabled}
+      className={`px-4 py-3 border-b-2 ${disabled ? "cursor-not-allowed" : "cursor-pointer"} ${state}`}
+    >
       {label}
     </button>
   );
 }
 
 function App() {
+  const { activeProjectPath } = useActiveProject();
   const [activeTab, setActiveTab] = useState<Tab>("Projects");
+  const hasProject = activeProjectPath !== null;
+  const currentTab = isTabDisabled(activeTab, hasProject) ? "Projects" : activeTab;
 
   return (
     <div className="flex flex-col h-screen bg-(--bg) text-(color:--text)">
       <header className="bg-(--bg-dark) px-4 py-2 text-sm">Cinnabar</header>
       <nav className="bg-(--bg-dark) flex border-t border-(color:--text-more-muted)">
         {TABS.map((tab) => (
-          <NavTab key={tab} label={tab} active={tab === activeTab} onSelect={() => setActiveTab(tab)} />
+          <NavTab
+            key={tab}
+            label={tab}
+            active={tab === currentTab}
+            disabled={isTabDisabled(tab, hasProject)}
+            onSelect={() => setActiveTab(tab)}
+          />
         ))}
       </nav>
       <div className="relative flex-1 min-h-0">
-        {activeTab === "Projects" ? (
+        {currentTab === "Projects" ? (
           <ProjectDashboard onIndex={() => setActiveTab("Import")} />
-        ) : activeTab === "Import" ? (
+        ) : currentTab === "Import" ? (
           <StoryIndexWorkspace />
         ) : (
-          <p className="p-6 text-(color:--text-muted)">{activeTab} is not built yet.</p>
+          <p className="p-6 text-(color:--text-muted)">{currentTab} is not built yet.</p>
         )}
       </div>
     </div>

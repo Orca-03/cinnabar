@@ -33,7 +33,7 @@ export default function ProjectListPanel({
   onSelect,
 }: {
   projects: ProjectData[];
-  selectedPath: string;
+  selectedPath: string | null;
   onSelect: (path: string) => void;
 }) {
   return (

@@ -1,6 +1,8 @@
 import ImportBatch from "./importBatch";
 import { sortNewestFirst } from "../batchUtils";
 import { importBatches } from "../mockData";
+import { useActiveProject } from "../../../context/activeProjectContext";
+import { folderName } from "../../../context/projectPath";
 
 /**
  * Component (Import side). The Import panel: header, drop zone and the list of import batches.
@@ -17,6 +19,7 @@ import { importBatches } from "../mockData";
  * ### Implementation Logic
  * - Sorts the batches with `sortNewestFirst()` before rendering.
  * - The batch list is the only scrolling area, so the header and drop zone stay in view.
+ * - Shows the active project's folder name in the header line.
  *
  * ### Relationships
  * - Used by: `StoryIndexWorkspace`
@@ -28,6 +31,7 @@ import { importBatches } from "../mockData";
  * - Data comes from `mockData`.
  */
 export default function SourcePanel() {
+  const { activeProjectPath } = useActiveProject();
   return (
     <div className="h-full flex flex-col bg-(--bg) text-(color:--text)">
       <header className="flex items-center justify-between p-4">
@@ -40,27 +44,15 @@ export default function SourcePanel() {
         </button>
       </header>
       <div className="px-4 pb-3">
-        {/*<DropBox />
-        
         <p className="px-4 pb-3 text-sm text-(color:--text-muted)">
-          {activeProject.name} · entries merge within this project
+          {activeProjectPath ? folderName(activeProjectPath) : ""} · entries merge within this project
         </p>
-
-        */}
       </div>
       {/* scrolls when batches exceed the viewport */}
       <div className="flex-1 overflow-y-auto px-4">
         {sortNewestFirst(importBatches).map((batch) => (
           <ImportBatch key={batch.id} batch={batch} />
         ))}
-
-        {/* Version if project is implemented
-        
-        {sortNewestFirst(filterByProject(importBatches, activeProject.id)).map((batch) => (
-          <ImportBatch key={batch.id} batch={batch} />
-        ))}
-        
-        */}
       </div>
     </div>
   );
