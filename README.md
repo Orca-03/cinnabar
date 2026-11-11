@@ -90,6 +90,9 @@ C:\Users\<user>\Cinnabar
 
 # Troubleshoot 
 
+### Tauri
+If ```npm run tauri dev``` is not working, go to the command palette (if using Visual Studio Code), select ```Tauri: Init``` and follow the prompts.
+
 ### BookNLP error in Windows
 
 Go to virtual environment
