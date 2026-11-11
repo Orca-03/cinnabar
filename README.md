@@ -110,3 +110,5 @@ to:
 self.model.load_state_dict(torch.load(model_file, map_location=device), strict=False)
 
 ```
+
+If you get an issue while installing BookNLP, Spacy, and Gliner, you might want to disable the character limit.
