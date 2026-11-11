@@ -3,6 +3,7 @@ use std::path::PathBuf;
 
 pub mod add_project;
 pub mod find_project;
+pub mod list_projects;
 
 const PROJECTS_FOLDER: &str = "Cinnabar";
 pub const SCHEMA_VERSION: u32 = 1;

@@ -80,6 +80,14 @@ specific file
 pytest <file>
 ```
 
+
+# Project Path
+
+```
+C:\Users\<user>\Cinnabar
+```
+
+
 # Troubleshoot 
 
 ### BookNLP error in Windows

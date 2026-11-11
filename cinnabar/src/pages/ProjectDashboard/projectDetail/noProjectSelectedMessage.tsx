@@ -11,7 +11,7 @@
 export default function NoProjectSelectedMessage() {
   return (
     <div className="flex-1 flex items-center justify-center text-(color:--text-muted)">
-      Select a project
+      Select a project, or click + to create one.
     </div>
   );
 }

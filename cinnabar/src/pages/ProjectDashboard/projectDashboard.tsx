@@ -1,5 +1,8 @@
+import { useEffect, useState } from "react";
 import { useActiveProject } from "../../context/activeProjectContext";
-import { projects } from "./shared/projectMockData";
+import useProjects from "./useProjects";
+import { createProject } from "./shared/projectCommands";
+import { emptyPending } from "./shared/projectTypes";
 import ProjectListPanel from "./projectList/projectListPanel";
 import ProjectBanner from "./projectDetail/projectBanner";
 import DashboardTabs from "./projectDetail/dashboardTabs";
@@ -7,34 +10,65 @@ import PendingCard from "./projectDetail/pendingCard";
 import NoProjectSelectedMessage from "./projectDetail/noProjectSelectedMessage";
 
 /**
- * Component (Dashboard, page root). The Projects page: a project list on the left and the selected project's overview on the right.
+ * Component (Projects, page root). The Projects page: a project list on the left and the selected project's overview on the right.
  *
  * @remarks
  * ### Description
- * - Left: `ProjectListPanel`.
- * - Right: `ProjectBanner`, `DashboardTabs`, `PendingCard` and `IndexButton`, stacked, or `NoProjectSelectedMessage` when nothing is selected.
- * - Reads the selected project from context, because both sides need it.
+ * - Left: `ProjectListPanel`, listing the projects found on disk.
+ * - Right: `ProjectBanner`, `DashboardTabs`, `PendingCard` and the Index button for the selected project, or a message when none is selected.
  *
  * ### Props
  * - `onIndex`: function called when the Index button is clicked. The parent decides where it leads.
  *
  * ### Implementation Logic
- * - `activeProjectPath` comes from context. The selected project is looked up from it on each render, so there is one source of truth. It may be undefined.
+ * - `useProjects()` supplies the list, its loading state and `refresh()`.
+ * - The selected project comes from the active project context. Only a readable project can be selected.
+ * - `creating` state: true while a project is being created.
+ * - `handleAddProject()`: creates a project, reloads the list, then selects the new project.
+ * - An effect clears the selection when the list has loaded and the active project is not in it anymore.
  * - `ProjectBanner` receives `key={selected.path}`, so its cover image resets when another project is selected.
- * - `onIndex` goes straight to `IndexButton`, because this page renders the button itself and no other component needs to forward it.
+ * - `onIndex` goes straight to the Index button, because this page renders it itself.
  *
  * ### Relationships
  * - Used by: `App` (when the Projects tab is active)
- * - Uses: `ProjectListPanel`, `ProjectBanner`, `DashboardTabs`, `PendingCard`, `IndexButton`, `projects`
+ * - Uses: `ProjectListPanel`, `ProjectBanner`, `DashboardTabs`, `PendingCard`, `useProjects`, `useActiveProject`, `createProject`
  *
  * ### Current limitations
- * - Data comes from `projectMockData`.
- * - The selection and the cover image reset when the user leaves the Projects tab, because `App` unmounts the page.
- * - The selected project is not passed to the Import page yet.
+ * - The Pending card shows zeros, because nothing produces pending counts yet.
+ * - The cover image is not saved and resets when the page unmounts.
+ * - Errors are only logged to the console.
  */
 export default function ProjectDashboard({ onIndex }: { onIndex: () => void }) {
-  const { activeProjectPath, selectProject } = useActiveProject();
-  const selected = projects.find((p) => p.path === activeProjectPath);
+  const { activeProjectPath, selectProject, clearProject } = useActiveProject();
+  const { projects, loading, loaded, refresh } = useProjects();
+  const [creating, setCreating] = useState(false);
+
+  const busy = loading || creating;
+  const selected = projects.find(
+    (p) => p.path === activeProjectPath && p.readable,
+  );
+
+  const handleAddProject = async () => {
+    setCreating(true);
+    try {
+      const path = await createProject();
+      await refresh();
+      selectProject(path);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setCreating(false);
+    }
+  };
+
+  useEffect(() => {
+    if (loaded && activeProjectPath !== null) {
+      const exists = projects.some(
+        (p) => p.path === activeProjectPath && p.readable,
+      );
+      if (!exists) clearProject();
+    }
+  }, [loaded, projects, activeProjectPath, clearProject]);
 
   return (
     <div className="absolute inset-0 flex">
@@ -42,13 +76,16 @@ export default function ProjectDashboard({ onIndex }: { onIndex: () => void }) {
         projects={projects}
         selectedPath={activeProjectPath}
         onSelect={selectProject}
+        onAdd={handleAddProject}
+        onReload={refresh}
+        busy={busy}
       />
       <div className="flex-1 overflow-y-auto">
         {selected ? (
           <>
             <ProjectBanner key={selected.path} title={selected.name} />
             <DashboardTabs />
-            <PendingCard lastModified={selected.lastModified} pending={selected.pending} />
+            <PendingCard lastModified={selected.lastModified} pending={emptyPending} />
             <div className="flex justify-center py-8">
               <button
                 type="button"

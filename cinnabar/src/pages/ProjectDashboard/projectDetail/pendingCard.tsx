@@ -1,5 +1,5 @@
 import type { EntityStatus } from "../../StoryIndexWorkspace/mockData";
-import type { PendingSummary } from "../shared/projectMockData";
+import type { PendingSummary } from "../shared/projectTypes";
 import { formatLastModified } from "../shared/projectUtils";
 import PendingRow from "./pendingRow";
 
@@ -30,7 +30,7 @@ export default function PendingCard({
   lastModified,
   pending,
 }: {
-  lastModified: string;
+  lastModified: number | null;
   pending: PendingSummary;
 }) {
   return (

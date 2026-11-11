@@ -1,5 +1,5 @@
-import { totalPending, formatLastModified } from "../shared/projectUtils";
-import type { ProjectData } from "../shared/projectMockData";
+import { formatLastModified } from "../shared/projectUtils";
+import type { ProjectData } from "../shared/projectTypes";
 
 import IconButton from "../../../components/iconButton";
 
@@ -36,23 +36,30 @@ export default function ProjectListItem({
   selected: boolean;
   onSelect: () => void;
 }) {
-  const pendingTotal = totalPending(project.pending);
   return (
     <div
       className={`flex items-center border-l-2 ${
-        selected ? "bg-(--bg-light) border-(color:--primary)" : "border-transparent hover:bg-(--bg-light)"
+        selected
+          ? "bg-(--bg-light) border-(color:--primary)"
+          : project.readable
+          ? "border-transparent hover:bg-(--bg-light)"
+          : "border-transparent"
       }`}
     >
       <button
         type="button"
         onClick={onSelect}
+        disabled={!project.readable}
         aria-current={selected ? "true" : undefined}
-        className="flex-1 text-left p-3 cursor-pointer"
+        className={`flex-1 text-left p-3 ${project.readable ? "cursor-pointer" : "cursor-not-allowed opacity-60"}`}
       >
         <div className="font-medium">{project.name}</div>
         <div className="text-xs text-(color:--text-muted)">
-          <div>Last Modified {formatLastModified(project.lastModified)}</div>
-          {pendingTotal > 0 && <div>Pending: {pendingTotal}</div>}
+          {project.readable ? (
+            <div>Last Modified {formatLastModified(project.lastModified)}</div>
+          ) : (
+            <div className="text-(color:--error-color)">Could not read project settings</div>
+          )}
         </div>
       </button>
       <IconButton icon="kebab" label="Project options" />

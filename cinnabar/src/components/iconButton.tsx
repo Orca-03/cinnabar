@@ -11,6 +11,7 @@ import Icon, { type IconName } from "./icon";
  * - `icon`: which icon to draw (`IconName`).
  * - `label`: accessible name of the button.
  * - `onClick`: optional function called on click.
+ * - `disabled`: whether the button is greyed out and cannot be clicked.
  *
  * ### Relationships
  * - Used by: `ProjectListToolbar`, `ProjectListItem`
@@ -23,17 +24,24 @@ export default function IconButton({
   icon,
   label,
   onClick,
+  disabled,
 }: {
   icon: IconName;
   label: string;
   onClick?: () => void;
+  disabled?: boolean;
 }) {
   return (
     <button
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="p-2 rounded cursor-pointer text-(color:--text-muted) hover:text-(color:--primary) hover:bg-(--bg-light)"
+      disabled={disabled}
+      className={`p-2 rounded text-(color:--text-muted) ${
+        disabled
+          ? "opacity-50 cursor-not-allowed"
+          : "cursor-pointer hover:text-(color:--primary) hover:bg-(--bg-light)"
+      }`}
     >
       <Icon name={icon} />
     </button>

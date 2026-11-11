@@ -12,6 +12,7 @@ pub fn run() {
            // Projects commands
             commands::projects::add_project::add_project,
             commands::projects::find_project::find_project,
+            commands::projects::list_projects::list_projects,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

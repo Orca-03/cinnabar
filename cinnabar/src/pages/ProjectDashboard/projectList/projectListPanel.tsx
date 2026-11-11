@@ -1,4 +1,4 @@
-import type { ProjectData } from "../shared/projectMockData";
+import type { ProjectData } from "../shared/projectTypes";
 import ProjectListToolbar from "./projectListToolbar";
 import ProjectListItem from "./projectListItem";
 
@@ -31,14 +31,20 @@ export default function ProjectListPanel({
   projects,
   selectedPath,
   onSelect,
+  onAdd,
+  onReload,
+  busy,
 }: {
   projects: ProjectData[];
   selectedPath: string | null;
   onSelect: (path: string) => void;
+  onAdd: () => void;
+  onReload: () => void;
+  busy: boolean;
 }) {
   return (
     <aside className="w-72 shrink-0 bg-(--bg-dark) flex flex-col">
-      <ProjectListToolbar />
+      <ProjectListToolbar onAdd={onAdd} onReload={onReload} busy={busy} />
       <ul className="flex-1 overflow-y-auto">
         {projects.map((project) => (
           <li key={project.path}>

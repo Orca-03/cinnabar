@@ -6,6 +6,7 @@ Hand-written guides: this folder.
 ## Guides
 - [Highlight flow](./highlight-flow.md)
 - [Dashboard state](./dashboard-state.md)
+- [Project list flow](./project-list-flow.md)
 
 ## Component tree
 

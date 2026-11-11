@@ -10,7 +10,7 @@ pub async fn find_project(app: AppHandle, project_name: String) -> Result<PathBu
     let project_json_path = parent
         .join(project_name)
         .join(".cinnabar")
-        .join("project.json");
+        .join("project-settings.json");
 
     if project_json_path.exists() {
         Ok(project_json_path)

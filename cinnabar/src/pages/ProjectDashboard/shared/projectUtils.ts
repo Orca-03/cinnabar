@@ -3,7 +3,7 @@
  *
  * @packageDocumentation
  */
-import type { PendingSummary } from "./projectMockData";
+import type { PendingSummary } from "./projectTypes";
 
 
 
@@ -23,19 +23,21 @@ export function totalPending(pending: PendingSummary): number {
 }
 
 /**
- * Utility. Formats a date for display.
- *
- * @remarks
- * Works on the text and does not create a `Date`, so the day cannot shift with the time zone. This assumes the backend sends a local `YYYY-MM-DD` date.
+ * Utility. Formats a modified time for display.
  *
  * ### Relationships
- * - Used by: `ProjectMeta`, `PendingCard`
+ * - Used by: `ProjectListItem`, `PendingCard`
  *
- * @param isoDate - A date in `YYYY-MM-DD` form.
- * @returns The date in `YYYY/MM/DD` form, for example `"2020/12/12"`.
+ * @param timestamp - Milliseconds since 1970, or null if unknown.
+ * @returns The local date as `YYYY/MM/DD`, for example `"2026/11/05"`, or `"—"` when the time is unknown.
  */
-export function formatLastModified(isoDate: string): string {
-  return isoDate.slice(0, 10).replace(/-/g, "/");
+export function formatLastModified(timestamp: number | null): string {
+  if (timestamp === null) return "—";
+  const date = new Date(timestamp);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}/${month}/${day}`;
 }
 
 /**
