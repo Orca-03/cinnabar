@@ -1,3 +1,4 @@
+import { type MouseEvent } from "react";
 import Icon, { type IconName } from "./icon";
 /**
  * Component (Shared). A button that shows only an icon.
@@ -10,7 +11,7 @@ import Icon, { type IconName } from "./icon";
  * ### Props
  * - `icon`: which icon to draw (`IconName`).
  * - `label`: accessible name of the button.
- * - `onClick`: optional function called on click.
+ * - `onClick`: optional function called on click. It receives the click event, so callers can read the button's position.
  * - `disabled`: whether the button is greyed out and cannot be clicked.
  *
  * ### Relationships
@@ -28,7 +29,7 @@ export default function IconButton({
 }: {
   icon: IconName;
   label: string;
-  onClick?: () => void;
+  onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   disabled?: boolean;
 }) {
   return (

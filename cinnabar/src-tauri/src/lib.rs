@@ -11,6 +11,7 @@ pub fn run() {
             commands::images::read_image,
            // Projects commands
             commands::projects::add_project::add_project,
+            commands::projects::delete_project::delete_project,
             commands::projects::find_project::find_project,
             commands::projects::list_projects::list_projects,
         ])

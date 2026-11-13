@@ -2,6 +2,7 @@ use tauri::Manager;
 use std::path::PathBuf;
 
 pub mod add_project;
+pub mod delete_project;
 pub mod find_project;
 pub mod list_projects;
 

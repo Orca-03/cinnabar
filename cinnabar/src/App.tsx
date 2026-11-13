@@ -37,18 +37,19 @@ function App() {
 
   return (
     <div className="flex flex-col h-screen bg-(--bg) text-(color:--text)">
-      <header className="bg-(--bg-dark) px-4 py-2 text-sm">Cinnabar</header>
       <nav className="bg-(--bg-dark) flex border-t border-(color:--text-more-muted)">
         {TABS.map((tab) => (
           <NavTab
-            key={tab}
-            label={tab}
-            active={tab === currentTab}
-            disabled={isTabDisabled(tab, hasProject)}
-            onSelect={() => setActiveTab(tab)}
+          key={tab}
+          label={tab}
+          active={tab === currentTab}
+          disabled={isTabDisabled(tab, hasProject)}
+          onSelect={() => setActiveTab(tab)}
           />
         ))}
       </nav>
+      {/* instead of a header bar the project name would be in the title bar */}
+      {/* <header className="bg-(--bg-dark) px-4 py-2 text-sm">Cinnabar</header>   */}
       <div className="relative flex-1 min-h-0">
         {currentTab === "Projects" ? (
           <ProjectDashboard onIndex={() => setActiveTab("Import")} />
@@ -58,6 +59,7 @@ function App() {
           <p className="p-6 text-(color:--text-muted)">{currentTab} is not built yet.</p>
         )}
       </div>
+      <header className="bg-(--bg-dark) px-4 py-2 text-sm">Tips bar</header> 
     </div>
   );
 }

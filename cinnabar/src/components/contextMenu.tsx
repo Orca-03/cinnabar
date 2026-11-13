@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
   * 
   * - ContextMenu receives its position through the *x* and *y* props and displays its children inside the menu container.
   * 
-  * - ContextMenu automatically closes when the user clicks outside the menu or presses the Escape key.
+  * - ContextMenu automatically closes when the user presses the mouse button outside the menu or presses the Escape key.
   * 
   * ----
   * 
@@ -38,18 +38,20 @@ import { useEffect, type ReactNode } from "react";
   * 
   * - useEffect watches the *visible* state of the menu.
   * 
-  * - When ContextMenu becomes visible, it adds event listeners to detect outside clicks and Escape key presses.
+  * - When ContextMenu becomes visible, it adds event listeners to detect outside mouse presses and Escape key presses.
   * 
   * - When either event occurs, it calls the *onClose()* function.
   * 
   * - When ContextMenu becomes hidden or is removed, the event listeners are cleaned up.
   * 
   * 
-  * **handleOutsideClick()**
+  * **handleOutsidePress()**
   * 
-  * - handleOutsideClick is a helper function.
+  * - handleOutsidePress is a helper function.
   * 
-  * - Closes the menu when the user clicks anywhere outside of ContextMenu.
+  * - Closes the menu when the user presses a mouse button anywhere outside of ContextMenu.
+
+  * - It listens for mousedown and not click, so pressing another menu's button closes this menu first, and only one menu is open at a time.
   * 
   * 
   * **handleEscape()**
@@ -77,7 +79,7 @@ import { useEffect, type ReactNode } from "react";
   * This allows the menu to appear where the user interacted with the screen.
   * 
   * 
-  * The menu uses *stopPropagation()* to prevent clicks inside the menu from triggering the outside click listener.
+  * The menu stops *mousedown* inside it from reaching the outside-press listener. Without this, pressing an option would close the menu before the option's click happens. It also stops *click*, so clicks inside the menu do not reach parent click handlers.
   * 
   * ----
   * 
@@ -102,7 +104,7 @@ export default function ContextMenu({ x, y, visible, onClose, children }: Contex
   useEffect(() => {
     if (!visible) return;
 
-    function handleOutsideClick() {
+    function handleOutsidePress() {
       onClose();
     }
 
@@ -112,11 +114,11 @@ export default function ContextMenu({ x, y, visible, onClose, children }: Contex
       }
     }
 
-    window.addEventListener("click", handleOutsideClick);
+    window.addEventListener("mousedown", handleOutsidePress);
     window.addEventListener("keydown", handleEscape);
 
     return () => {
-      window.removeEventListener("click", handleOutsideClick);
+      window.removeEventListener("mousedown", handleOutsidePress);
       window.removeEventListener("keydown", handleEscape);
     };
   }, [visible, onClose]);
@@ -128,6 +130,7 @@ export default function ContextMenu({ x, y, visible, onClose, children }: Contex
       className="fixed border bg-(--bg) text-(color:--text) border-(color:--text-muted) rounded-lg min-w-52 z-50 overflow-hidden"
       style={{ left: x, top: y }}
       onClick={(e) => e.stopPropagation()}
+      onMouseDown={(e) => e.stopPropagation()}
     >
       {children}
     </div>

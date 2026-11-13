@@ -7,6 +7,7 @@ Hand-written guides: this folder.
 - [Highlight flow](./highlight-flow.md)
 - [Dashboard state](./dashboard-state.md)
 - [Project list flow](./project-list-flow.md)
+- [Project delete flow](./project-delete-flow.md)
 
 ## Component tree
 
@@ -56,7 +57,7 @@ App
 └── ProjectDashboard
     ├── ProjectListPanel
     │   ├── ProjectListToolbar → IconButton → Icon
-    │   └── ProjectListItem → ProjectMeta, IconButton
+    │   └── ProjectListItem → ProjectMeta, IconButton, ProjectContextMenu
     ├── ProjectBanner → useDropZone, pickImagePath, loadImageUrl
     ├── DashboardTabs → DashboardTab
     ├── PendingCard → PendingRow
@@ -70,6 +71,8 @@ App
 - [components/fileUtils](../api/components/fileUtils.md)
 - [components/loadImageUrl](../api/components/loadImageUrl.md)
 - [projectDashboard](../api/pages/ProjectDashboard/projectDashboard.md)
+- [confirmDialog](../api/components/confirmDialog.md)
+- [useDeleteProject](../api/pages/ProjectDashboard/useDeleteProject.md)
 - [useProjectsFromDisk](../api/pages/ProjectDashboard/useProjectsFromDisk.md)
 - [useProjectDashboard](../api/pages/ProjectDashboard/useProjectDashboard.md)
 - [projectMockData](../api/pages/ProjectDashboard/shared/projectMockData.md)
@@ -77,7 +80,9 @@ App
 - [projectData](../api/pages/ProjectDashboard/shared/projectData.md)
 - [pending](../api/pages/ProjectDashboard/shared/pending.md)
 - [entityStatus](../api/shared/entityStatus.md)
+- [useContextMenuState](../api/shared/useContextMenuState.md)
 - [projectListPanel](../api/pages/ProjectDashboard/list/projectListPanel.md)
+- [projectContextMenu](../api/pages/ProjectDashboard/projectList/projectContextMenu.md)
 - [projectListToolbar](../api/pages/ProjectDashboard/list/projectListToolbar.md)
 - [projectListItem](../api/pages/ProjectDashboard/list/projectListItem.md)
 - [projectMeta](../api/pages/ProjectDashboard/list/projectMeta.md)

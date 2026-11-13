@@ -13,6 +13,7 @@ import ProjectListItem from "./projectListItem";
  * - `projects`: the projects to list (`ProjectData[]`).
  * - `selectedPath`: the path of the selected project.
  * - `onSelect`: function called with a project's path when it is clicked.
+ * - `onDeleteProject`: function called with a project when its "Delete project" option is chosen.
  *
  * ### Implementation Logic
  * - A row is marked selected when its path equals `selectedPath`.
@@ -34,6 +35,7 @@ export default function ProjectListPanel({
   onAdd,
   onReload,
   isBusy,
+  onDeleteProject,
 }: {
   projects: ProjectData[];
   selectedPath: string | null;
@@ -41,6 +43,7 @@ export default function ProjectListPanel({
   onAdd: () => void;
   onReload: () => void;
   isBusy: boolean;
+  onDeleteProject: (project: ProjectData) => void;
 }) {
   return (
     <aside className="w-72 shrink-0 bg-(--bg-dark) flex flex-col">
@@ -52,6 +55,7 @@ export default function ProjectListPanel({
               project={project}
               selected={project.path === selectedPath}
               onSelect={() => onSelect(project.path)}
+              onDelete={() => onDeleteProject(project)}
             />
           </li>
         ))}

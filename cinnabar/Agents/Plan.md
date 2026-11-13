@@ -1,278 +1,324 @@
-This is the rewritten Step C with the new names and last time's patch list built in. It assumes Steps A and B are finished. Only the identifiers in the list below were renamed, and everything else keeps its name.
+This is the Step D3 plan for your agent. It assumes D1 and D2 are finished. I chose these details, so change any you disagree with:
+- The dialog message is `Are you sure you want to delete "NAME" ? You can recover the file in the Recycle Bin`.
+- The confirm button says "Delete".
+- A failed delete keeps the dialog open and shows the error text inside it.
+- Escape cancels, and clicking the backdrop does nothing.
+- Focus starts on Cancel, so a stray Enter can't delete anything.
 
 ---
 
-# Plan: Step C, move logic out of `ProjectDashboard`
+# Plan: Step D3, confirm dialog and real delete
 
 ## Goal
-Move the add action and the stale-selection effect out of `projectDashboard.tsx` into a new hook, so the page contains only hook calls and markup. Along the way, give the hooks and their values explicit names. **No behavior change.** Follow `Agents.md`: edit files directly, add no color values, and run no diagnostic commands.
-
-## Renames (apply everywhere in the Projects page)
-
-| Old | New |
-|---|---|
-| `useProjects` (file and hook) | `useProjectsFromDisk` |
-| `loading` | `isLoading` |
-| `loaded` | `hasLoaded` |
-| `refresh` and `reload` (functions) | `reloadProjects` |
-| `creating` | `isCreating` |
-| `busy` (including the toolbar and panel props) | `isBusy` |
-| New hook | `useProjectDashboard` |
-
-Unchanged names: `onReload` and `onAdd` (event props), `addProject`, `selectProject`, `useClearStaleSelection`, `emptyPendingSummary`, `listProjects`, `createProject`.
+Make "Delete project" in the kebab menu open an in-app confirmation. On confirm, call the Rust `delete_project` command, then reload the list. Follow the `Agents.md` rules: components render, hooks hold behavior, components and hooks use default exports, and colors come only from App.css variables. No Rust changes.
 
 ## Out of scope
-- Project deletion, and the kebab menu.
-- Changing the active project context.
-- Editing `Agents.md`.
-- Editing Rust.
+- Rust, and the context menu code.
+- A focus trap in the dialog, an undo button, and toast notifications.
+- Using the dialog anywhere except project delete.
 
 ## Step 0: Read first
-Read `projectDashboard.tsx`, `useProjects.ts`, `projectListPanel.tsx`, `projectListToolbar.tsx` and `activeProjectContext.tsx`. Note how `useActiveProject` is exported (named or default) and where `pending.ts` ended up (probably `./shared/`). Use the real names and paths wherever they differ from the code below.
+Read `useProjectDashboard.ts`, `projectDashboard.tsx`, `shared/projectCommands.ts` and `shared/projectData.ts`. Use real paths and names wherever they differ from the code below.
 
-## Step 1: Rename `useProjects.ts` to `useProjectsFromDisk.ts`
-Rename the file, and replace its contents with the code below. It is the existing hook with only the identifiers and the comment changed.
+## Step 1: Create `components/confirmDialog.tsx`
 
-```ts
-import { useCallback, useEffect, useRef, useState } from "react";
-import { listProjects } from "./shared/projectCommands";
-import type { ProjectData } from "./shared/projectData";
+```tsx
+import { useId, type KeyboardEvent } from "react";
 
-/**
- * Hook (Projects). Loads the projects found on disk and lets callers reload them.
- *
- * @remarks
- * ### Implementation Logic
- * - `projects` state: the latest list from the backend, empty until the first load finishes.
- * - `isLoading` state: true while a load is running.
- * - `hasLoaded` state: true once a load has finished successfully, so callers can tell "still loading" from "no projects".
- * - `latestRequest` ref: numbers each load. A result is applied only if it belongs to the most recent load, so a slow older load cannot overwrite a newer one.
- * - `reloadProjects()`: asks `listProjects()` for the list. Errors are logged to the console and the previous list is kept.
- * - An effect calls `reloadProjects()` once when the page opens.
- *
- * ### Relationships
- * - Used by: `useProjectDashboard`
- * - Uses: `listProjects`
- *
- * ### Current limitations
- * - Errors are only logged to the console.
- * - If the first load fails, `hasLoaded` stays false, so callers cannot tell a failed load from one that is still running.
- * - There is no automatic reload when the window regains focus or when folders change on disk.
- *
- * @returns `projects` (the list), `isLoading` (whether a load is running), `hasLoaded` (whether a load has finished) and `reloadProjects` (loads the list again).
- */
-export default function useProjectsFromDisk() {
-  const [projects, setProjects] = useState<ProjectData[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [hasLoaded, setHasLoaded] = useState(false);
-  const latestRequest = useRef(0);
+type ConfirmDialogProps = {
+  title: string;
+  message: string;
+  confirmLabel: string;
+  isBusy: boolean;
+  errorMessage: string | null;
+  onConfirm: () => void;
+  onCancel: () => void;
+};
 
-  const reloadProjects = useCallback(async () => {
-    const id = latestRequest.current + 1;
-    latestRequest.current = id;
-    setIsLoading(true);
-    try {
-      const list = await listProjects();
-      if (id === latestRequest.current) {
-        setProjects(list);
-        setHasLoaded(true);
-      }
-    } catch (error) {
-      console.error(error);
-    } finally {
-      if (id === latestRequest.current) {
-        setIsLoading(false);
-      }
-    }
-  }, []);
-
-  useEffect(() => {
-    reloadProjects();
-  }, [reloadProjects]);
-
-  return { projects, isLoading, hasLoaded, reloadProjects };
-}
-```
-
-Keep it a **default export**, as in the existing file.
-
-## Step 2: Rename the `busy` prop
-- `projectListToolbar.tsx` and `projectListPanel.tsx`: rename the prop `busy` to `isBusy`, in the type, in the destructuring, in every place it is passed on, and in the Props line of each comment.
-- If a function there is called `reload`, rename it to `reloadProjects`. The prop name `onReload` stays.
-
-## Step 3: Create `useProjectDashboard.ts` (next to `useProjectsFromDisk.ts`)
-
-Move the existing logic from the page. The code below shows the expected result. If the page's current logic differs, keep the existing behavior and tell the user. Match the real export style of `useActiveProject` and the real path of `pending.ts`.
-
-```ts
-import { useEffect, useState } from "react";
-import { useActiveProject } from "../../context/activeProjectContext";
-import { emptyPendingSummary } from "./shared/pending";
-import { createProject } from "./shared/projectCommands";
-import type { ProjectData } from "./shared/projectData";
-import useProjectsFromDisk from "./useProjectsFromDisk";
-
-/** Clears the active project when the list has loaded and the project is no longer in it. */
-function useClearStaleSelection(projects: ProjectData[], hasLoaded: boolean) {
-  const { activeProjectPath, clearProject } = useActiveProject();
-
-  useEffect(() => {
-    if (!hasLoaded || activeProjectPath === null) return;
-    const stillListed = projects.some(
-      (project) => project.path === activeProjectPath && project.readable,
-    );
-    if (!stillListed) clearProject();
-  }, [hasLoaded, projects, activeProjectPath, clearProject]);
-}
+const BUTTON_BASE = "cursor-pointer rounded-md px-4 py-2 disabled:cursor-not-allowed disabled:opacity-50";
 
 /**
- * Hook (Projects). The controller of the Projects page: combines the project list with the active project and the add action.
+ * Component (Shared). A modal that asks the user to confirm or cancel an action.
  *
  * @remarks
+ * ### Description
+ * Covers the window with a dim backdrop and shows a title, a message and two buttons. An error message can be shown inside it, so a failed action does not close the dialog silently.
+ *
+ * ### Props
+ * - `title`: the heading of the dialog.
+ * - `message`: the question being asked.
+ * - `confirmLabel`: the text of the confirm button.
+ * - `isBusy`: true while the confirmed action is running. Both buttons are disabled and Escape does nothing.
+ * - `errorMessage`: an error to show above the buttons, or null.
+ * - `onConfirm`: function called when the confirm button is clicked.
+ * - `onCancel`: function called when Cancel is clicked or Escape is pressed.
+ *
  * ### Implementation Logic
- * - `useProjectsFromDisk()` supplies the list from disk, its loading state and `reloadProjects()`.
- * - `useActiveProject()` supplies the active project's path and the function that changes it.
- * - `isCreating` state: true while a project is being created.
- * - `selectedProject`: the readable project whose path is the active path, or undefined. An unreadable project cannot be selected.
- * - `addProject()`: creates a project, reloads the list, then selects the new project. Errors are logged to the console.
- * - `useClearStaleSelection()` (internal): clears the active project when the list has loaded and the project is no longer in it. It waits for `hasLoaded`, so the selection is not cleared before the first list arrives.
- * - `pendingSummary`: a placeholder from `emptyPendingSummary()` until the backend sends real counts.
- * - `isBusy`: true while loading or creating, so the toolbar can disable its buttons.
+ * - The dialog has `role="alertdialog"`, with its title and message linked through ids from `useId()`.
+ * - The Cancel button has `autoFocus`, so the safe choice is focused first.
+ * - The backdrop is focusable (`tabIndex={-1}`). Clicking anywhere in the dialog keeps focus inside the backdrop, so the Escape handler on the backdrop keeps working.
+ * - `handleKeyDown()`: cancels on Escape unless `isBusy` is true.
+ * - While `isBusy` is true, the confirm button shows its label followed by an ellipsis.
+ * - Clicking the backdrop does nothing, so the dialog cannot be dismissed by accident.
  *
  * ### Relationships
  * - Used by: `ProjectDashboard`
- * - Uses: `useProjectsFromDisk`, `useActiveProject`, `createProject`, `emptyPendingSummary`
  *
  * ### Current limitations
- * - Errors are only logged to the console.
- * - A second `addProject()` call is only prevented by the disabled button.
- *
- * @returns `projects`, `selectedPath`, `selectedProject`, `pendingSummary`, `isBusy`, `selectProject`, `addProject` and `reloadProjects`.
+ * - There is no focus trap, so Tab can move focus to the page behind the backdrop.
  */
-export default function useProjectDashboard() {
-  const { projects, isLoading, hasLoaded, reloadProjects } = useProjectsFromDisk();
-  const { activeProjectPath, selectProject } = useActiveProject();
-  const [isCreating, setIsCreating] = useState(false);
+export default function ConfirmDialog({
+  title,
+  message,
+  confirmLabel,
+  isBusy,
+  errorMessage,
+  onConfirm,
+  onCancel,
+}: ConfirmDialogProps) {
+  const titleId = useId();
+  const messageId = useId();
 
-  useClearStaleSelection(projects, hasLoaded);
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "Escape" && !isBusy) onCancel();
+  }
 
-  const selectedProject = projects.find(
-    (project) => project.path === activeProjectPath && project.readable,
+  return (
+    <div
+      tabIndex={-1}
+      onKeyDown={handleKeyDown}
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-(--bg-dark)/60 outline-none"
+    >
+      <div
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={messageId}
+        className="w-96 max-w-[90vw] rounded-xl border border-(color:--text-more-muted) bg-(--bg) p-6 text-(color:--text)"
+      >
+        <h2 id={titleId} className="mb-2 text-xl">
+          {title}
+        </h2>
+        <p id={messageId} className="mb-4 text-(color:--text-muted)">
+          {message}
+        </p>
+        {errorMessage && (
+          <p role="alert" className="mb-4 text-(color:--error-color)">
+            {errorMessage}
+          </p>
+        )}
+        <div className="flex justify-end gap-3">
+          <button
+            type="button"
+            autoFocus
+            disabled={isBusy}
+            onClick={onCancel}
+            className={`${BUTTON_BASE} border border-(color:--text-more-muted) hover:bg-(--bg-light)`}
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            disabled={isBusy}
+            onClick={onConfirm}
+            className={`${BUTTON_BASE} bg-(--error-color) text-(color:--bg-dark)`}
+          >
+            {isBusy ? `${confirmLabel}…` : confirmLabel}
+          </button>
+        </div>
+      </div>
+    </div>
   );
+}
+```
+Per `Agents.md`, constants go at the top, so keep `BUTTON_BASE` where it is, directly after the type.
 
-  async function addProject() {
-    setIsCreating(true);
+## Step 2: Add `deleteProject` to `shared/projectCommands.ts`
+Add it next to the existing wrappers. It's a named export, like the others.
+
+```ts
+/**
+ * Utility (Projects). Asks the backend to move a project folder to the Recycle Bin.
+ *
+ * @remarks
+ * Calls the Rust command `delete_project`, which refuses anything that is not a project folder directly inside the Cinnabar folder. The promise rejects with the command's error text, for example when a file in the project is open in another program.
+ *
+ * ### Relationships
+ * - Used by: `useDeleteProject`
+ *
+ * @param path - The absolute path of the project folder.
+ */
+export async function deleteProject(path: string): Promise<void> {
+  await invoke("delete_project", { path });
+}
+```
+
+## Step 3: Create `useDeleteProject.ts` (next to `useProjectDashboard.ts`)
+
+```ts
+import { useState } from "react";
+import { deleteProject } from "./shared/projectCommands";
+import type { ProjectData } from "./shared/projectData";
+
+/** Turns whatever was thrown into text for the dialog. */
+function errorText(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+/**
+ * Hook (Projects). Holds the state of the delete confirmation and runs the delete.
+ *
+ * @remarks
+ * ### Implementation Logic
+ * - `projectToDelete` state: the project the dialog is asking about, or null when no dialog is open.
+ * - `isDeleting` state: true while the delete is running.
+ * - `deleteErrorMessage` state: the text of the last failed delete, or null.
+ * - `requestDelete()`: opens the dialog for a project and clears any earlier error.
+ * - `cancelDelete()`: closes the dialog and clears the error. It does nothing while a delete is running.
+ * - `confirmDelete()`: calls `deleteProject()`. On success it closes the dialog. On failure it keeps the dialog open and stores the error text. In both cases it then reloads the list, so the page shows what is really on disk. If the deleted project was the active one, the stale-selection check in `useProjectDashboard` clears the selection after the reload.
+ * - `errorText()` (internal): turns a thrown value into text.
+ *
+ * ### Relationships
+ * - Used by: `useProjectDashboard`
+ * - Uses: `deleteProject`
+ *
+ * ### Current limitations
+ * - If a delete fails halfway (for example a file is open in another program), the folder may be left in either state. The reload shows which.
+ *
+ * @param reloadProjects - Reloads the project list. Called after every delete attempt.
+ * @returns `projectToDelete`, `isDeleting`, `deleteErrorMessage`, `requestDelete`, `confirmDelete` and `cancelDelete`.
+ */
+export default function useDeleteProject(reloadProjects: () => Promise<void>) {
+  const [projectToDelete, setProjectToDelete] = useState<ProjectData | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteErrorMessage, setDeleteErrorMessage] = useState<string | null>(null);
+
+  function requestDelete(project: ProjectData) {
+    setDeleteErrorMessage(null);
+    setProjectToDelete(project);
+  }
+
+  function cancelDelete() {
+    if (isDeleting) return;
+    setProjectToDelete(null);
+    setDeleteErrorMessage(null);
+  }
+
+  async function confirmDelete() {
+    if (projectToDelete === null || isDeleting) return;
+    setIsDeleting(true);
+    setDeleteErrorMessage(null);
     try {
-      const path = await createProject();
-      await reloadProjects();
-      selectProject(path);
+      await deleteProject(projectToDelete.path);
+      setProjectToDelete(null);
     } catch (error) {
-      console.error(error);
+      setDeleteErrorMessage(errorText(error));
     } finally {
-      setIsCreating(false);
+      setIsDeleting(false);
     }
+    await reloadProjects();
   }
 
   return {
-    projects,
-    selectedPath: activeProjectPath,
-    selectedProject,
-    pendingSummary: emptyPendingSummary(),
-    isBusy: isLoading || isCreating,
-    selectProject,
-    addProject,
-    reloadProjects,
+    projectToDelete,
+    isDeleting,
+    deleteErrorMessage,
+    requestDelete,
+    confirmDelete,
+    cancelDelete,
   };
 }
 ```
 
-`clearProject` is in the effect's dependency list for the linter. The context doesn't memoize it, so the effect re-runs on each provider render. That is harmless, because the check does nothing unless the selection is stale.
+## Step 4: Update `useProjectDashboard.ts`
+- Delete the temporary `requestDelete` function from D2.
+- Call `useDeleteProject(reloadProjects)` right after `useProjectsFromDisk()`, and destructure `projectToDelete`, `isDeleting`, `deleteErrorMessage`, `requestDelete`, `confirmDelete` and `cancelDelete` from it.
+- `isBusy` becomes `isLoading || isCreating || isDeleting`.
+- Return those six values too. The default export stays.
+- Comment changes:
+  - Replace the temporary `requestDelete()` bullet with: `- useDeleteProject(reloadProjects) supplies the state and actions of the delete dialog. It receives the reload function, so the list is reloaded after every delete attempt.`
+  - Change the `isBusy` bullet to: `- isBusy: true while loading, creating or deleting, so the toolbar can disable its buttons.`
+  - Relationships, Uses: add `useDeleteProject`.
+  - `@returns`: replace `requestDelete` with `projectToDelete`, `isDeleting`, `deleteErrorMessage`, `requestDelete`, `confirmDelete` and `cancelDelete`.
 
-## Step 4: Slim down `projectDashboard.tsx`
-- Remove from the page: `useState`, `useEffect`, the add handler, the creating state, the `selected` lookup, the `emptyPendingSummary()` call, and the imports that only they used (`useProjects`, `useActiveProject`, `createProject`, `clearProject`).
-- Add one call at the top: `const { projects, selectedPath, selectedProject, pendingSummary, isBusy, selectProject, addProject, reloadProjects } = useProjectDashboard();` The hook is a default export, so import it that way.
-- Pass the values to the existing markup:
-  - `ProjectListPanel`: `projects`, `selectedPath`, `onSelect={selectProject}`, `onAdd={addProject}`, `onReload={reloadProjects}`, `isBusy`.
-  - Everything that used `selected` now uses `selectedProject`.
-  - `PendingCard`: `pending={pendingSummary}`, with `lastModified` from `selectedProject`.
-  - Keep `key={selectedProject.path}` on `ProjectBanner`.
-- **Inline the message.** Where `NoProjectSelectedMessage` is rendered, put its existing element and classes directly in the page, with the text "Select a project, or click + to create one." Then delete `noProjectSelectedMessage.tsx`. If anything else imports it, stop and report.
-- Keep all existing markup and classes. Do not restyle.
+## Step 5: Update `projectDashboard.tsx`
+- Destructure the six values from `useProjectDashboard()` (`requestDelete` is already there).
+- Keep `onDeleteProject={requestDelete}` on `ProjectListPanel`.
+- Render the dialog as the last child of the page's outermost element. It is `fixed`, so its position in the tree doesn't matter.
 
-Replace the comment above the page component with:
-```ts
-/**
- * Component (Projects, page root). The Projects page: a project list on the left and the selected project's overview on the right.
- *
- * @remarks
- * ### Description
- * - Left: `ProjectListPanel`, listing the projects found on disk.
- * - Right: `ProjectBanner`, `ProjectSectionBar`, `PendingCard` and the Index button for the selected project, or a message when none is selected.
- *
- * ### Props
- * - `onIndex`: function called when the Index button is clicked. The parent decides where it leads.
- *
- * ### Implementation Logic
- * - All behavior comes from `useProjectDashboard()`. The page only passes its values to the components.
- * - `ProjectBanner` receives `key={selectedProject.path}`, so its cover image resets when another project is selected.
- * - `onIndex` goes straight to the Index button, because this page renders it itself.
- *
- * ### Relationships
- * - Used by: `App` (when the Projects tab is active)
- * - Uses: `ProjectListPanel`, `ProjectBanner`, `ProjectSectionBar`, `PendingCard`, `useProjectDashboard`
- *
- * ### Current limitations
- * - The Pending card shows zeros, because nothing produces pending counts yet.
- * - The cover image is not saved and resets when the page unmounts.
- */
+```tsx
+{projectToDelete && (
+  <ConfirmDialog
+    title="Delete project"
+    message={`Move "${projectToDelete.name}" and every file in it to the Recycle Bin?`}
+    confirmLabel="Delete"
+    isBusy={isDeleting}
+    errorMessage={deleteErrorMessage}
+    onConfirm={confirmDelete}
+    onCancel={cancelDelete}
+  />
+)}
 ```
-If a component name in it differs from your real names, use the real ones.
+- Import `ConfirmDialog` as a default import from `components/confirmDialog`.
+- Comment changes: in Description, append `A confirmation dialog appears when a project's "Delete project" option is chosen.` In Relationships, Uses: add `ConfirmDialog`.
 
-## Step 5: Housekeeping
-- `typedoc.json`: replace `useProjects.ts` with `useProjectsFromDisk.ts`, add `useProjectDashboard.ts`, and remove `noProjectSelectedMessage.tsx` if it was an entry.
-- `guides/index.md`: replace the `useProjects` link with `useProjectsFromDisk`, add `useProjectDashboard`, and remove the `NoProjectSelectedMessage` link.
-- Replace the diagram in `guides/project-list-flow.md` with:
+## Step 6: Housekeeping
+- `typedoc.json`: add `src/components/confirmDialog.tsx` and `useDeleteProject.ts` (full paths).
+- `guides/index.md`: add links to the two generated docs, and add `ConfirmDialog` and `useDeleteProject` to the tree under `ProjectDashboard`.
+- Create `guides/project-delete-flow.md`, and add it to the index:
 
 ````markdown
+# Project Delete Flow
+
+Deleting a project takes a menu choice, a confirmation, and a Rust command that moves the folder to the Recycle Bin.
+
 ```mermaid
 sequenceDiagram
-    participant UI as Toolbar buttons
+    participant LI as ProjectListItem menu
+    participant UD as useDeleteProject
     participant PD as ProjectDashboard
-    participant UD as useProjectDashboard
-    participant UF as useProjectsFromDisk
-    participant RS as Rust commands
+    participant CD as ConfirmDialog
+    participant RS as Rust delete_project
 
-    UI->>PD: onReload() or onAdd()
-    PD->>UD: reloadProjects() or addProject()
-    UD->>RS: create_project (add only)
-    UD->>UF: reloadProjects()
-    UF->>RS: list the Cinnabar folder
-    RS-->>UF: projects (path, name, lastModified, readable)
-    UF-->>UD: projects and hasLoaded
-    UD->>UD: selects the new project (add) or clears a stale selection
-    UD-->>PD: values to render
+    LI->>UD: requestDelete(project)
+    UD-->>PD: projectToDelete is set
+    PD->>CD: shows the dialog
+    CD->>UD: onConfirm: confirmDelete()
+    UD->>RS: delete_project(path)
+    RS-->>UD: ok, or an error text
+    UD->>UD: ok closes the dialog, an error keeps it open with the text
+    UD->>PD: reloadProjects()
+    Note over PD: a deleted active project is cleared by the stale-selection check
 ```
-````
-- `Directory.md`: replace `useProjects.ts` with `useProjectsFromDisk.ts`, add `useProjectDashboard.ts`, and remove the message component.
 
-## Step 6: Verify
+## Notes
+- Rust checks the path again and refuses anything that is not a project folder directly inside the Cinnabar folder, so the dialog is a convenience for the user, not the safety check.
+- The folder goes to the Recycle Bin, so a mistaken delete can be restored by hand. After restoring, reload the list.
+````
+- `Directory.md`: add the three new files and the guide.
+
+## Step 7: Verify
 1. Run the build script from `package.json` (one-line explanation first). No type errors.
-2. Run `npm run docs`. `useProjectsFromDisk` and `useProjectDashboard` each have one `.md`, and none exists for `useProjects` or the removed message component. If TypeDoc flattens the output, stop and report.
-3. Search `projectDashboard.tsx` for `useState`, `useEffect`, `async` and `try`. There should be none.
-4. Search the Projects page files for the old names: `useProjects` (not followed by `FromDisk`), `loading`, `loaded`, `creating`, `busy`, `refresh` and `noProjectSelectedMessage`. None should remain, except words inside unrelated text.
+2. Run `npm run docs`. Each new entry point has exactly one `.md`. If TypeDoc flattens the output, stop and report.
+3. Search the new files for hex, hsl or rgb values. There should be none.
+4. Search `projectDashboard.tsx` for `useState`, `useEffect`, `async` and `try`. There should be none.
+5. Search for `requestDelete` and confirm the temporary `console.log` version is gone.
 
 ## User test (in `tauri dev`)
-1. With no projects, the detail side shows "Select a project, or click + to create one."
-2. Click +. The project appears, is selected, and the Pending card shows zeros.
-3. Click + twice quickly. Only one project is created, and the buttons are disabled while it runs.
-4. Select a project, delete its folder in Explorer, then click reload. The row disappears and the selection clears.
-5. Select a project, switch to Import and back. The selection is still there.
-6. Break a project's `project-settings.json` and reload. The row shows as unreadable and can't be selected.
+Use throwaway projects.
+
+1. Kebab, then "Delete project". A dialog shows the project's name, and Cancel is focused. Cancel closes it. Escape closes it. Clicking the backdrop does nothing.
+2. Delete a project. It disappears from the list and appears in the Recycle Bin, and the dialog closes.
+3. Delete the **selected** project. The selection clears and the Import tab disables.
+4. Delete an unreadable project. It works.
+5. While the delete runs, the buttons are disabled. The + and reload buttons are disabled too.
+6. **Failure case:** open a file from a project in another program, then try to delete it. The dialog stays open and shows an error in the error color. Report the text, and what state the folder is left in.
+7. Restore a deleted project from the Recycle Bin and click reload. It reappears.
+8. Check that Tab can leave the dialog (known limitation).
 
 ## Done when
-- `projectDashboard.tsx` contains only a `useProjectDashboard()` call and markup.
-- Both hooks exist under their new names with the comments above, and the app behaves exactly as before.
+- Confirming deletes the project through Rust, and the list updates.
+- A failed delete shows its error and keeps the dialog open.
+- The files above have their comments, and no `Agents.md` rule is broken.
 
 ---
-
-Next I can draft the `Agents.md` wording for the hooks-and-markup guideline, with a naming rule for booleans and hooks. Want that?

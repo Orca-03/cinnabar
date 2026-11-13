@@ -3,6 +3,7 @@ import ProjectListPanel from "./projectList/projectListPanel";
 import ProjectBanner from "./projectDetail/projectBanner";
 import DashboardTabs from "./projectDetail/dashboardTabs";
 import PendingCard from "./projectDetail/pendingCard";
+import ConfirmDialog from "../../components/confirmDialog";
 
 /**
  * Component (Projects, page root). The Projects page: a project list on the left and the selected project's overview on the right.
@@ -10,7 +11,7 @@ import PendingCard from "./projectDetail/pendingCard";
  * @remarks
  * ### Description
  * - Left: `ProjectListPanel`, listing the projects found on disk.
- * - Right: `ProjectBanner`, `ProjectSectionBar`, `PendingCard` and the Index button for the selected project, or a message when none is selected.
+ * - Right: `ProjectBanner`, `ProjectSectionBar`, `PendingCard` and the Index button for the selected project, or a message when none is selected. A confirmation dialog appears when a project's "Delete project" option is chosen.
  *
  * ### Props
  * - `onIndex`: function called when the Index button is clicked. The parent decides where it leads.
@@ -22,14 +23,14 @@ import PendingCard from "./projectDetail/pendingCard";
  *
  * ### Relationships
  * - Used by: `App` (when the Projects tab is active)
- * - Uses: `ProjectListPanel`, `ProjectBanner`, `ProjectSectionBar`, `PendingCard`, `useProjectDashboard`
+ * - Uses: `ProjectListPanel`, `ProjectBanner`, `ProjectSectionBar`, `PendingCard`, `useProjectDashboard`, `ConfirmDialog`
  *
  * ### Current limitations
  * - The Pending card shows zeros, because nothing produces pending counts yet.
  * - The cover image is not saved and resets when the page unmounts.
  */
 export default function ProjectDashboard({ onIndex }: { onIndex: () => void }) {
-  const { projects, selectedPath, selectedProject, pendingSummary, isBusy, selectProject, addProject, reloadProjects } = useProjectDashboard();
+  const { projects, selectedPath, selectedProject, pendingSummary, isBusy, selectProject, addProject, requestDelete, projectToDelete, isDeleting, deleteErrorMessage, confirmDelete, cancelDelete, reloadProjects } = useProjectDashboard();
 
   return (
     <div className="absolute inset-0 flex">
@@ -40,6 +41,7 @@ export default function ProjectDashboard({ onIndex }: { onIndex: () => void }) {
         onAdd={addProject}
         onReload={reloadProjects}
         isBusy={isBusy}
+        onDeleteProject={requestDelete}
       />
       <div className="flex-1 overflow-y-auto">
         {selectedProject ? (
@@ -51,9 +53,9 @@ export default function ProjectDashboard({ onIndex }: { onIndex: () => void }) {
               <button
                 type="button"
                 onClick={onIndex}
-                className="text-4xl px-6 py-2 rounded cursor-pointer hover:bg-(--bg-light) hover:text-(color:--primary)"
+                className="text-4xl px-6 py-2 rounded cursor-pointer card hover:bg-(--bg-light) hover:text-(color:--primary)"
               >
-                Index
+                Index Files ➤
               </button>
             </div>
           </>
@@ -63,6 +65,17 @@ export default function ProjectDashboard({ onIndex }: { onIndex: () => void }) {
           </div>
         )}
       </div>
+      {projectToDelete && (
+        <ConfirmDialog
+          title="Delete project"
+          message={`Are you sure you want to delete "${projectToDelete.name}" ?`}
+          confirmLabel="Delete"
+          isBusy={isDeleting}
+          errorMessage={deleteErrorMessage}
+          onConfirm={confirmDelete}
+          onCancel={cancelDelete}
+        />
+      )}
     </div>
   );
 }
