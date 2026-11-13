@@ -1,9 +1,7 @@
-import type { EntityStatus } from "../../StoryIndexWorkspace/mockData";
-import type { PendingSummary } from "../shared/projectTypes";
+import { ENTITY_STATUSES } from "../../../shared/entityStatus";
+import type { PendingSummary } from "../shared/pending";
 import { formatLastModified } from "../shared/projectUtils";
 import PendingRow from "./pendingRow";
-
-const STATUS_ORDER: EntityStatus[] = ["New", "Updated", "Merged"];
 
 /**
  * Component (Dashboard, detail side). Card summarizing what is waiting to be accepted into the project.
@@ -17,7 +15,7 @@ const STATUS_ORDER: EntityStatus[] = ["New", "Updated", "Merged"];
  * - `pending`: the pending summary of the project (`PendingSummary`).
  *
  * ### Implementation Logic
- * - `STATUS_ORDER` fixes the order of the rows, so the order does not depend on how the data was built.
+ * - Rows follow ENTITY_STATUSES, so the order does not depend on how the data was built, and a new status only needs to be added in one place.
  *
  * ### Relationships
  * - Used by: `ProjectDashboard`
@@ -39,7 +37,7 @@ export default function PendingCard({
         Last Modified {formatLastModified(lastModified)}
       </div>
       <h2 className="text-center text-xl mb-3">Pending</h2>
-      {STATUS_ORDER.map((status) => (
+      {ENTITY_STATUSES.map((status) => (
         <PendingRow key={status} status={status} group={pending[status]} />
       ))}
     </div>

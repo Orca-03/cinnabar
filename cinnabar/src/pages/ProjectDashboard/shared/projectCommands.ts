@@ -1,5 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
-import type { ProjectData } from "./projectTypes";
+import type { ProjectData } from "./projectData";
 
 /**
  * Utility (Projects). Asks the backend for the projects found in the Cinnabar folder.

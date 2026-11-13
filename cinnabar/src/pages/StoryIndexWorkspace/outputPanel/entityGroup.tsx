@@ -2,10 +2,11 @@ import { EntityRow } from "./entityRow";
 import { useTruncate } from "../useTruncate";
 import MoreButton from "@/components/moreButton";
 
+import type { EntityStatus } from "../../../shared/entityStatus";
+
 import type {
   EntityData,
   EntityGroupData,
-  EntityStatus,
 } from "../mockData";
 
 const VISIBLE_ENTITIES = 4;

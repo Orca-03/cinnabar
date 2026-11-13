@@ -1,5 +1,5 @@
 import { formatLastModified } from "../shared/projectUtils";
-import type { ProjectData } from "../shared/projectTypes";
+import type { ProjectData } from "../shared/projectData";
 
 import IconButton from "../../../components/iconButton";
 

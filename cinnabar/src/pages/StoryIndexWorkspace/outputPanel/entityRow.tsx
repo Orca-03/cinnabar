@@ -1,5 +1,6 @@
 import { useHighlight } from "../highlightContext";
-import type { EntityData, EntityStatus } from "../mockData";
+import type { EntityStatus } from "../../../shared/entityStatus";
+import type { EntityData } from "../mockData";
 
 /**
  * Component (Output side, internal). One entity with its status tag and name or names.

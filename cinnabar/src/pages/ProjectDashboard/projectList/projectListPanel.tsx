@@ -1,4 +1,4 @@
-import type { ProjectData } from "../shared/projectTypes";
+import type { ProjectData } from "../shared/projectData";
 import ProjectListToolbar from "./projectListToolbar";
 import ProjectListItem from "./projectListItem";
 

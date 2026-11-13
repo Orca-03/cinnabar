@@ -1,6 +1,6 @@
-import type { EntityStatus } from "../../StoryIndexWorkspace/mockData";
-import type { PendingGroup } from "../shared/projectMockData";
-import { formatNamePreview } from "../shared/projectUtils";
+import type { EntityStatus } from "../../../shared/entityStatus";
+import type { PendingGroup } from "../shared/pending";
+import { formatNamePreview } from "../shared/pending";
 
 /**
  * Component (Dashboard, detail side). One line of the Pending card: a status, its count and a preview of names.
