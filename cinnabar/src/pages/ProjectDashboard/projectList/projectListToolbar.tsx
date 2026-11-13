@@ -7,7 +7,7 @@ import IconButton from "../../../components/iconButton";
  * ### Props
  * - `onAdd`: called when the add button is clicked.
  * - `onReload`: called when the reload button is clicked.
- * - `busy`: whether the buttons are disabled.
+ * - `isBusy`: whether the buttons are disabled.
  *
  * ### Relationships
  * - Used by: `ProjectListPanel`
@@ -19,20 +19,20 @@ import IconButton from "../../../components/iconButton";
 export default function ProjectListToolbar({
   onAdd,
   onReload,
-  busy,
+  isBusy,
 }: {
   onAdd: () => void;
   onReload: () => void;
-  busy: boolean;
+  isBusy: boolean;
 }) {
   return (
     <div className="flex items-center justify-between p-2">
       <div className="flex gap-1">
-        <IconButton icon="reload" label="Reload projects" onClick={onReload} disabled={busy} />
+        <IconButton icon="reload" label="Reload projects" onClick={onReload} disabled={isBusy} />
         <IconButton icon="filter" label="Filter projects" />
         <IconButton icon="search" label="Search projects" />
       </div>
-      <IconButton icon="plus" label="Add project" onClick={onAdd} disabled={busy} />
+      <IconButton icon="plus" label="Add project" onClick={onAdd} disabled={isBusy} />
     </div>
   );
 }

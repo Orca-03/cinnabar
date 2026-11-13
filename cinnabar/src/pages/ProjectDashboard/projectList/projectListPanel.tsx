@@ -33,18 +33,18 @@ export default function ProjectListPanel({
   onSelect,
   onAdd,
   onReload,
-  busy,
+  isBusy,
 }: {
   projects: ProjectData[];
   selectedPath: string | null;
   onSelect: (path: string) => void;
   onAdd: () => void;
   onReload: () => void;
-  busy: boolean;
+  isBusy: boolean;
 }) {
   return (
     <aside className="w-72 shrink-0 bg-(--bg-dark) flex flex-col">
-      <ProjectListToolbar onAdd={onAdd} onReload={onReload} busy={busy} />
+      <ProjectListToolbar onAdd={onAdd} onReload={onReload} isBusy={isBusy} />
       <ul className="flex-1 overflow-y-auto">
         {projects.map((project) => (
           <li key={project.path}>

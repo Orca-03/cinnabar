@@ -6,15 +6,19 @@ The project list comes from folders on disk. Reload, add and opening the page al
 sequenceDiagram
     participant UI as Toolbar buttons
     participant PD as ProjectDashboard
-    participant UP as useProjects
-    participant RS as Rust list command
+    participant UD as useProjectDashboard
+    participant UF as useProjectsFromDisk
+    participant RS as Rust commands
 
     UI->>PD: onReload() or onAdd()
-    PD->>UP: refresh() (after create_project for onAdd)
-    UP->>RS: list the Cinnabar folder
-    RS-->>UP: projects (path, name, lastModified, readable)
-    UP-->>PD: projects and loaded
-    PD->>PD: clears the selection if the active project is gone
+    PD->>UD: reloadProjects() or addProject()
+    UD->>RS: create_project (add only)
+    UD->>UF: reloadProjects()
+    UF->>RS: list the Cinnabar folder
+    RS-->>UF: projects (path, name, lastModified, readable)
+    UF-->>UD: projects and hasLoaded
+    UD->>UD: selects the new project (add) or clears a stale selection
+    UD-->>PD: values to render
 ```
 
 ## Notes

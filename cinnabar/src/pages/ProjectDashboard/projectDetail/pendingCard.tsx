@@ -1,6 +1,6 @@
 import { ENTITY_STATUSES } from "../../../shared/entityStatus";
 import type { PendingSummary } from "../shared/pending";
-import { formatLastModified } from "../shared/projectUtils";
+import { formatLocalDate } from "../../../shared/formatLocalDate";
 import PendingRow from "./pendingRow";
 
 /**
@@ -19,7 +19,7 @@ import PendingRow from "./pendingRow";
  *
  * ### Relationships
  * - Used by: `ProjectDashboard`
- * - Uses: `PendingRow`, `formatLastModified`
+ * - Uses: `PendingRow`, `formatLocalDate`
  *
  * ### Current limitations
  * - The rows are not clickable.
@@ -34,7 +34,7 @@ export default function PendingCard({
   return (
     <div className="rounded-xl border border-(color:--text-more-muted) bg-(--bg-light) p-6">
       <div className="text-center text-(color:--text-muted) mb-2">
-        Last Modified {formatLastModified(lastModified)}
+        Last Modified {formatLocalDate(lastModified)}
       </div>
       <h2 className="text-center text-xl mb-3">Pending</h2>
       {ENTITY_STATUSES.map((status) => (

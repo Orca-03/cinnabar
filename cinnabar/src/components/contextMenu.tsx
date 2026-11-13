@@ -88,7 +88,6 @@ import { useEffect, type ReactNode } from "react";
   * @param {ReactNode} children - The content displayed inside the context menu
   */
 
-// TODO: convert to TypeScript
 
 
 type ContextMenuProps = {

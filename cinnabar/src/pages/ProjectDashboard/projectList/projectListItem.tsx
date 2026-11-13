@@ -1,4 +1,4 @@
-import { formatLastModified } from "../shared/projectUtils";
+import { formatLocalDate } from "../../../shared/formatLocalDate";
 import type { ProjectData } from "../shared/projectData";
 
 import IconButton from "../../../components/iconButton";
@@ -17,12 +17,11 @@ import IconButton from "../../../components/iconButton";
  *
  * ### Implementation Logic
  * - The select button and the kebab button are siblings, because a button cannot contain another button.
- * - `totalPending()` computes the pending number shown in `ProjectMeta`.
  * - The selected row has a lighter background and a primary-colored left border, so it stays distinct from a hovered row.
  *
  * ### Relationships
  * - Used by: `ProjectListPanel`
- * - Uses: `ProjectMeta`, `IconButton`, `totalPending`
+ * - Uses: `ProjectMeta`, `IconButton`
  *
  * ### Current limitations
  * - The kebab button does nothing.
@@ -56,7 +55,7 @@ export default function ProjectListItem({
         <div className="font-medium">{project.name}</div>
         <div className="text-xs text-(color:--text-muted)">
           {project.readable ? (
-            <div>Last Modified {formatLastModified(project.lastModified)}</div>
+            <div>Last Modified {formatLocalDate(project.lastModified)}</div>
           ) : (
             <div className="text-(color:--error-color)">Could not read project settings</div>
           )}

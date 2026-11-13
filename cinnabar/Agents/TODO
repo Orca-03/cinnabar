@@ -2,29 +2,34 @@
 
 ## In Project Page
 
-After creating the project in the back end 
-now we need a frontend listening to the backend.
-Checking the dir if a project folder exist and it displays it.
+Implement user's ability to Delete projects. 
 
-Now we need a tauri command that:
-crawls through 
-C:\Users\<users>\Cinnabar\<project_name>\.cinnabar\project.json
-This command gets activated by the reload button.
-It should also get called when add project button is clicked
+## Import Page
 
-Now instead of mock data the project page should now use real project files. 
+have frontend's StoryIndexWorkspace recieve imported files
+
+    Have not decided how imports would be organized yet. (date or extraction runs?)
+
+    Python uses extraction.py to each imported file.
+    This creates multiple JSONs of all extracted terms one for each file.
+
+    summarizer.py would be a Tauri rust file instead of a python file.
+    https://github.com/orgs/tauri-apps/discussions/1645
+
+
+    (Now we need a python sidecar)
+    If we decouple and have the user install the model separately from huggingFace instead of having a big 6gb install file we need another tauri plugin.
+
+Anyways reworked summarizer calls Tauri command to read files from the "entries directory" and see duplicates. If not then create new entry/ file using Tauri command. Then paste organized JSON results into their respective entries.
+
+The Extracted.json would be sent to tauri. Now I don't need to make a complicated python rust bridge.
+
+Will use serde library again then to read JSON.
+
+--
 
 
 
-
-
-## Backend
-have frontend recieve file
-send it to python
-then python send it to rust
-
-Change Create file from summarizer into a py.
-Change
-
+# CSS
 Have to implement spacing systems either LiftKit or Sajid's
-
+Also make it red to fit the Cinnabar theme.

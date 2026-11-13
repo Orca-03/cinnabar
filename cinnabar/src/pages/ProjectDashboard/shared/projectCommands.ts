@@ -8,7 +8,7 @@ import type { ProjectData } from "./projectData";
  * Calls the Rust list command, which looks one level down in the Cinnabar folder in the home directory. A folder counts as a project when it has `.cinnabar/project-settings.json`. If that file cannot be read, the project is still listed with `readable` set to false.
  *
  * ### Relationships
- * - Used by: `useProjects`
+ * - Used by: `useProjectsFromDisk`
  *
  * @returns The projects, sorted by name.
  */
