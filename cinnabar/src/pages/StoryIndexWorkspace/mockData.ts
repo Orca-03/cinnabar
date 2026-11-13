@@ -1,6 +1,8 @@
+import type { EntityStatus } from "../../shared/entityStatus";
+
 /**
  * Data (Shared). Placeholder data and the types that describe it.
- *
+
  * @remarks
  * These types are the contract the Python engine output must match once the frontend is connected to real data. Changing a type here means changing the engine output (and the other way round).
  *
@@ -27,9 +29,8 @@ export type ImportBatchData = {
   items: ImportItemData[];
 };
 
-export type EntityStatus = "New" | "Merged" | "Updated";
-
 export type EntityData = {
+
   id: string;
   names: string[];
   status: EntityStatus;

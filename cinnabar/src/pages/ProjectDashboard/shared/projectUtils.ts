@@ -3,11 +3,9 @@
  *
  * @packageDocumentation
  */
-import type { PendingSummary } from "./projectTypes";
+import type { PendingSummary } from "./pending";
 
 
-
-const PREVIEW_NAME_LIMIT = 3;
 
 /**
  * Utility. Adds up the pending counts of all statuses.
@@ -38,21 +36,4 @@ export function formatLastModified(timestamp: number | null): string {
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   return `${year}/${month}/${day}`;
-}
-
-/**
- * Utility. Builds a one-line preview of entry names.
- *
- * @remarks
- * Shows the first 3 names. When there are more, the line ends with an ellipsis.
- *
- * ### Relationships
- * - Used by: `PendingRow`
- *
- * @param names - The names to preview.
- * @returns The names joined with commas, for example `"Harry Potter, Dumbledore, Voldemort"`.
- */
-export function formatNamePreview(names: string[]): string {
-  const preview = names.slice(0, PREVIEW_NAME_LIMIT).join(", ");
-  return names.length > PREVIEW_NAME_LIMIT ? `${preview}, …` : preview;
 }

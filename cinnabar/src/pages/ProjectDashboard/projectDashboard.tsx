@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useActiveProject } from "../../context/activeProjectContext";
 import useProjects from "./useProjects";
 import { createProject } from "./shared/projectCommands";
-import { emptyPending } from "./shared/projectTypes";
+import { emptyPendingSummary } from "./shared/pending";
 import ProjectListPanel from "./projectList/projectListPanel";
 import ProjectBanner from "./projectDetail/projectBanner";
 import DashboardTabs from "./projectDetail/dashboardTabs";
@@ -85,7 +85,7 @@ export default function ProjectDashboard({ onIndex }: { onIndex: () => void }) {
           <>
             <ProjectBanner key={selected.path} title={selected.name} />
             <DashboardTabs />
-            <PendingCard lastModified={selected.lastModified} pending={emptyPending} />
+            <PendingCard lastModified={selected.lastModified} pending={emptyPendingSummary()} />
             <div className="flex justify-center py-8">
               <button
                 type="button"
