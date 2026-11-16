@@ -1,0 +1,888 @@
+Here is the rename map, then the full renamed files. Two changes go beyond cosmetics:
+- **The JSON that `plan_import` returns changes.** Field names and the `kind` values are more explicit now, and the command's `paths` argument is `droppedPaths`. Nothing uses the old names yet, so it's free to change now. The E4 TypeScript types will mirror the new names.
+- **`project_path.rs` is renamed,** so `delete_project.rs` needs two small import edits, listed at the end.
+
+## Rename map
+
+**Files**
+
+| Old | New |
+|---|---|
+| `projects/project_path.rs` | `projects/project_path_check.rs` |
+| `story_index/classify.rs` | `story_index/classify_dropped_file.rs` |
+| `story_index/hashing.rs` | `story_index/content_hash.rs` |
+| `story_index/planned_file.rs` | `story_index/planned_import_file.rs` |
+| `story_index/walk.rs` | `story_index/list_dropped_files.rs` |
+| `story_index/version_store.rs` | `story_index/file_version_index.rs` |
+
+**Types and fields**
+
+| Old | New |
+|---|---|
+| `FileStats` (`size_bytes`, `modified_ms`) | `FileSizeAndTime` (`size_in_bytes`, `modified_at_unix_ms`) |
+| `PlannedKind` | `PlannedFileKind` |
+| `New` / `AlreadyInProject` / `Conflict` / `Unsupported` | `NewFile` / `AlreadyInProject` / `PathConflict` / `NotImportable` |
+| `PlannedFile` | `PlannedImportFile` |
+| `relative_path` / `reason` / `incoming` / `existing` | `relative_path_in_files` / `skip_reason` / `incoming_file` / `existing_file` |
+| `CollectedFile` | `DroppedFile` |
+| `PlanContext` | `DropPlanningState` |
+| its fields `canonical_project`, `files_root`, `known_hashes`, `planned_hashes`, `planned_destinations` | `resolved_project_folder`, `project_files_folder`, `hashes_already_in_project`, `hashes_planned_in_this_drop`, `destinations_planned_in_this_drop` |
+| `SUPPORTED_EXTENSIONS` | `SUPPORTED_FILE_EXTENSIONS` |
+
+**Functions**
+
+| Old | New |
+|---|---|
+| `is_link` (project check) | `is_symbolic_link` |
+| `is_link` (folder walk) | `is_symbolic_link_ignoring_errors` |
+| `has_settings_file` | `has_project_settings_file` |
+| `hash_file` | `hash_file_content` |
+| `stats_of` | `read_file_size_and_time` |
+| `is_hidden` | `is_hidden_name` |
+| `walk_folder` | `add_files_in_folder` |
+| `collect_files` | `list_files_in_dropped_path` |
+| `read_known_hashes` | `read_recorded_content_hashes` |
+| `has_supported_extension` | `has_supported_file_extension` |
+| `is_inside_project` | `is_file_inside_project_folder` |
+| `planned` / `skipped` | `build_planned_file` / `build_skipped_file` |
+| `existing_at_destination` | `find_file_at_destination` |
+| `classify_destination` | `classify_by_destination` |
+| `classify` | `classify_dropped_file` |
+| `plan_files` | `plan_dropped_paths` |
+
+`validate_project_path`, `plan_import` and the command's other argument names stay, since they were already explicit.
+
+## `commands/projects/project_path_check.rs`
+
+```rust
+//! Checks that a path really is a Cinnabar project folder.
+//!
+//! The project path always arrives from the webview, which cannot be trusted to send a safe value.
+//! Every command that reads or changes a project calls [`validate_project_path`] first, so a wrong
+//! or hostile path is refused before any file is touched.
+
+use std::fs;
+use std::path::Path;
+
+/// Tells whether a path is a symbolic link.
+///
+/// The path itself is examined and never followed. Rust may not report Windows junctions as links,
+/// so [`validate_project_path`] also compares the parent folder, which catches them.
+///
+/// # Arguments
+/// * `path` - The path to examine.
+///
+/// # Returns
+/// `true` if the path is a symbolic link, `false` if it is a normal file or folder.
+///
+/// # Errors
+/// The system's error text if the path cannot be read, for example because it does not exist.
+///
+/// Used by: [`validate_project_path`]
+fn is_symbolic_link(path: &Path) -> Result<bool, String> {
+    fs::symlink_metadata(path)
+        .map(|meta| meta.file_type().is_symlink())
+        .map_err(|e| e.to_string())
+}
+
+/// Tells whether a folder holds a project settings file (`.cinnabar/project-settings.json`).
+///
+/// Only the file's existence is checked, not its content. A project whose settings file is damaged
+/// still counts as a project, so it can still be listed as unreadable and deleted.
+///
+/// # Arguments
+/// * `path` - The folder to look inside.
+///
+/// # Returns
+/// `true` if `.cinnabar/project-settings.json` exists inside the folder.
+///
+/// Used by: [`validate_project_path`]
+fn has_project_settings_file(path: &Path) -> bool {
+    path.join(".cinnabar").join("project-settings.json").is_file()
+}
+
+/// Refuses any path that is not a real project folder directly inside the Cinnabar folder.
+///
+/// The checks run in this order, and the first failure is returned:
+///
+/// ```text
+/// 1. The path is a folder                        -> "Project folder not found"
+/// 2. The path is not a symbolic link             -> "Project folder is a link"
+/// 3. Its parent is the Cinnabar folder           -> "Not inside the Cinnabar folder"
+/// 4. It contains .cinnabar/project-settings.json -> "Not a Cinnabar project"
+/// ```
+///
+/// Both paths are resolved first (links, `..` parts and letter case are normalised), so none of
+/// them can be used to get around check 3. On Windows the resolved paths start with `\\?\`, which
+/// is fine because both sides have it. Check 3 also rejects the Cinnabar folder itself and any
+/// folder deeper than one level, such as a project's `files` folder.
+///
+/// # Arguments
+/// * `root` - The Cinnabar folder that holds all projects.
+/// * `path` - The project folder to check, as sent by the webview.
+///
+/// # Returns
+/// `Ok(())` if the path is a real project folder.
+///
+/// # Errors
+/// One of the messages above, or the system's error text if a path cannot be resolved.
+///
+/// Used by: `delete_project`, `plan_import`
+pub fn validate_project_path(root: &Path, path: &Path) -> Result<(), String> {
+    if !path.is_dir() {
+        return Err("Project folder not found".into());
+    }
+    if is_symbolic_link(path)? {
+        return Err("Project folder is a link".into());
+    }
+    let canonical_root = fs::canonicalize(root).map_err(|e| e.to_string())?;
+    let canonical_path = fs::canonicalize(path).map_err(|e| e.to_string())?;
+    if canonical_path.parent() != Some(canonical_root.as_path()) {
+        return Err("Not inside the Cinnabar folder".into());
+    }
+    if !has_project_settings_file(&canonical_path) {
+        return Err("Not a Cinnabar project".into());
+    }
+    Ok(())
+}
+```
+
+## `commands/story_index/mod.rs`
+
+```rust
+//! The commands behind the Import page.
+//!
+//! Importing happens in phases so that nothing is half-written:
+//!
+//! ```text
+//! 1. plan_import    examines the dropped files and writes nothing
+//! 2. (frontend)     asks the user about conflicts
+//! 3. commit_import  copies the files and records the batch          (step E2)
+//! ```
+
+/// The command that reports what an import would do. It writes nothing.
+pub mod plan_import;
+
+/// Decides what an import would do with each dropped file.
+mod classify_dropped_file;
+/// Fingerprints a file's content.
+mod content_hash;
+/// Reads the project's record of every version of every file.
+mod file_version_index;
+/// Finds every file inside a dropped file or folder.
+mod list_dropped_files;
+/// The data shapes sent to the frontend by the planning command.
+mod planned_import_file;
+
+/// The file types that can be imported, as lowercase extensions without the dot.
+///
+/// A file's extension is lowercased before it is compared, so `Chapter.TXT` is accepted. Anything not
+/// in this list is reported as not importable and skipped. This list is the only place that decides
+/// which types are accepted.
+///
+/// Used by: `classify_dropped_file`
+const SUPPORTED_FILE_EXTENSIONS: [&str; 4] = ["txt", "md", "epub", "pdf"];
+```
+
+## `commands/story_index/content_hash.rs`
+
+```rust
+//! Fingerprints file content.
+//!
+//! The same bytes always give the same fingerprint, and any change to the bytes gives a different
+//! one. Cinnabar uses it to spot duplicates and to name saved versions of a file.
+
+use sha2::{Digest, Sha256};
+use std::fs::File;
+use std::io;
+use std::path::Path;
+
+/// Computes the SHA-256 fingerprint of a file's bytes.
+///
+/// The file is read in chunks while it is hashed, so a large file (a big pdf, for example) is never
+/// loaded into memory all at once. Only the bytes count: the file's name, folder and dates do not
+/// affect the result.
+///
+/// # Arguments
+/// * `path` - The file to fingerprint.
+///
+/// # Returns
+/// 64 lowercase hexadecimal characters.
+///
+/// # Errors
+/// The system's error text if the file cannot be opened or read, for example because another
+/// program has locked it.
+///
+/// Used by: `classify_dropped_file`
+pub fn hash_file_content(path: &Path) -> Result<String, String> {
+    let mut file = File::open(path).map_err(|e| e.to_string())?;
+    let mut hasher = Sha256::new();
+    io::copy(&mut file, &mut hasher).map_err(|e| e.to_string())?;
+    Ok(format!("{:x}", hasher.finalize()))
+}
+```
+
+## `commands/story_index/planned_import_file.rs`
+
+```rust
+//! The data shapes that `plan_import` sends back to the frontend.
+//!
+//! Every struct is converted to JSON with camelCase field names. The frontend has a TypeScript type
+//! of the same shape (added in step E4), so a change here needs the same change there.
+
+use serde::Serialize;
+use std::fs;
+use std::path::Path;
+use std::time::UNIX_EPOCH;
+
+/// The size and modified time of a file, shown to the user when two files conflict so they can
+/// tell which one is newer or larger.
+#[derive(Serialize, Clone, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct FileSizeAndTime {
+    /// The file's size in bytes. Zero if the size could not be read.
+    pub size_in_bytes: u64,
+    /// When the file was last modified, in milliseconds since 1 January 1970 (UTC), or `None` if the
+    /// system could not say.
+    pub modified_at_unix_ms: Option<u64>,
+}
+
+/// What an import would do with one file.
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub enum PlannedFileKind {
+    /// The file's path and content are both new to the project. It would be copied in.
+    NewFile,
+    /// The same content is already in the project, in a saved version or earlier in this drop, or the
+    /// file at this path is identical. It would be skipped. `skip_reason` says where the copy is.
+    AlreadyInProject,
+    /// A different file already sits at the same path inside the project. The user must choose to
+    /// replace it or keep both. `existing_file` describes the file that is already there.
+    PathConflict,
+    /// The file cannot be imported (unsupported type, unreadable, or already inside the project).
+    /// It would be skipped. `skip_reason` says why.
+    NotImportable,
+}
+
+/// One dropped file and what an import would do with it.
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PlannedImportFile {
+    /// The file's absolute path where the user dropped it from, exactly as the system gave it.
+    pub source_path: String,
+    /// Where the file would sit inside the project's `files` folder. A dropped folder keeps its own
+    /// name at the start (`Harry Potter/Chapter 1.txt`), and a single dropped file is just its name.
+    /// Always uses `/` as the separator, even on Windows.
+    pub relative_path_in_files: String,
+    /// What the import would do with the file.
+    pub kind: PlannedFileKind,
+    /// Why the file is skipped. `Some` for `AlreadyInProject` and `NotImportable`, `None` otherwise.
+    pub skip_reason: Option<String>,
+    /// Size and modified time of the dropped file.
+    pub incoming_file: FileSizeAndTime,
+    /// Size and modified time of the file already at the destination. `Some` only for `PathConflict`.
+    pub existing_file: Option<FileSizeAndTime>,
+}
+
+/// Reads the size and modified time of a file.
+///
+/// The numbers are only shown to the user, so a failure to read them gives zero and `None` instead
+/// of an error. The file may still be imported.
+///
+/// # Arguments
+/// * `path` - The file to describe.
+///
+/// # Returns
+/// The file's size in bytes and its modified time in milliseconds since 1970.
+///
+/// Used by: `classify_dropped_file`
+pub fn read_file_size_and_time(path: &Path) -> FileSizeAndTime {
+    let Ok(metadata) = fs::metadata(path) else {
+        return FileSizeAndTime::default();
+    };
+    let modified_at_unix_ms = metadata
+        .modified()
+        .ok()
+        .and_then(|time| time.duration_since(UNIX_EPOCH).ok())
+        .map(|duration| duration.as_millis() as u64);
+    FileSizeAndTime { size_in_bytes: metadata.len(), modified_at_unix_ms }
+}
+```
+
+## `commands/story_index/list_dropped_files.rs`
+
+```rust
+//! Finds every file inside the files and folders the user dropped.
+//!
+//! A dropped folder is searched through all its subfolders. Hidden entries and links are skipped, and
+//! the results come back in the same order every time, so a plan is repeatable.
+
+use std::fs;
+use std::path::{Path, PathBuf};
+
+/// One file found inside a dropped file or folder.
+pub struct DroppedFile {
+    /// The file's absolute path where it was dropped from.
+    pub source_path: PathBuf,
+    /// Where the file would sit inside the project's `files` folder, starting with the dropped
+    /// folder's own name. Always uses `/` as the separator, even on Windows.
+    pub relative_path_in_files: String,
+}
+
+/// Tells whether a file or folder name marks a hidden entry.
+///
+/// A name is hidden if it starts with a dot (`.git`, `.hidden.txt`). The Windows "hidden" file
+/// attribute is not checked.
+///
+/// # Arguments
+/// * `name` - The name of the file or folder, without its path.
+///
+/// Used by: `add_files_in_folder`, `list_files_in_dropped_path`
+fn is_hidden_name(name: &str) -> bool {
+    name.starts_with('.')
+}
+
+/// Tells whether a path is a symbolic link. A path that cannot be read counts as not a link.
+///
+/// Links are skipped so a link can never lead the walk outside the dropped folder or into a loop.
+///
+/// # Arguments
+/// * `path` - The path to examine.
+///
+/// Used by: `add_files_in_folder`, `list_files_in_dropped_path`
+fn is_symbolic_link_ignoring_errors(path: &Path) -> bool {
+    fs::symlink_metadata(path)
+        .map(|metadata| metadata.file_type().is_symlink())
+        .unwrap_or(false)
+}
+
+/// Adds every file under a folder to a list, going through subfolders one after another.
+///
+/// Entries are sorted by name before they are visited, so the order does not depend on the file
+/// system. Hidden entries and links are skipped. Folders are entered, and their files get a
+/// relative path that continues the prefix.
+///
+/// # Arguments
+/// * `folder` - The folder to read.
+/// * `relative_prefix` - The relative path of this folder, such as `Harry Potter/Sub`. Each file's
+///   relative path is this prefix, a `/`, and the file's name.
+/// * `found_files` - The list that found files are added to.
+///
+/// # Errors
+/// The system's error text if the folder cannot be read. One unreadable folder stops the whole walk,
+/// so a plan is never based on half a folder.
+///
+/// Used by: `list_files_in_dropped_path`
+fn add_files_in_folder(
+    folder: &Path,
+    relative_prefix: &str,
+    found_files: &mut Vec<DroppedFile>,
+) -> Result<(), String> {
+    let mut entries = fs::read_dir(folder)
+        .map_err(|e| e.to_string())?
+        .collect::<Result<Vec<_>, _>>()
+        .map_err(|e| e.to_string())?;
+    entries.sort_by_key(|entry| entry.file_name());
+    for entry in entries {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        let path = entry.path();
+        if is_hidden_name(&name) || is_symbolic_link_ignoring_errors(&path) {
+            continue;
+        }
+        let relative_path = format!("{relative_prefix}/{name}");
+        if path.is_dir() {
+            add_files_in_folder(&path, &relative_path, found_files)?;
+        } else if path.is_file() {
+            found_files.push(DroppedFile { source_path: path, relative_path_in_files: relative_path });
+        }
+    }
+    Ok(())
+}
+
+/// Lists the files inside one dropped file or folder.
+///
+/// ```text
+/// dropped folder "Harry Potter"   -> "Harry Potter/Chapter 1.txt", "Harry Potter/Sub/Chapter 3.txt"
+/// dropped file   "notes.md"       -> "notes.md"
+/// dropped hidden or linked path   -> nothing
+/// ```
+///
+/// # Arguments
+/// * `dropped_path` - One path from the drop, either a file or a folder.
+///
+/// # Returns
+/// The files found, with their absolute source paths and their relative paths.
+///
+/// # Errors
+/// "Dropped path has no name" for a path such as a drive root, "Not found: ..." if the path does not
+/// exist, or the error from `add_files_in_folder` if a folder cannot be read.
+///
+/// Used by: `plan_dropped_paths`
+pub fn list_files_in_dropped_path(dropped_path: &Path) -> Result<Vec<DroppedFile>, String> {
+    let name = dropped_path
+        .file_name()
+        .ok_or_else(|| "Dropped path has no name".to_string())?
+        .to_string_lossy()
+        .into_owned();
+    if is_hidden_name(&name) || is_symbolic_link_ignoring_errors(dropped_path) {
+        return Ok(Vec::new());
+    }
+    let mut found_files = Vec::new();
+    if dropped_path.is_dir() {
+        add_files_in_folder(dropped_path, &name, &mut found_files)?;
+    } else if dropped_path.is_file() {
+        found_files.push(DroppedFile {
+            source_path: dropped_path.to_path_buf(),
+            relative_path_in_files: name,
+        });
+    } else {
+        return Err(format!("Not found: {}", dropped_path.display()));
+    }
+    Ok(found_files)
+}
+```
+
+## `commands/story_index/file_version_index.rs`
+
+```rust
+//! Reads the project's record of every version of every file (`.cinnabar/file-version-index.json`).
+//!
+//! In step E1 this file only reads the record. The functions that write it arrive with step E3.
+//!
+//! The record has this shape, with one entry per file path and one item per saved version:
+//!
+//! ```text
+//! {
+//!   "schemaVersion": 1,
+//!   "files": {
+//!     "Harry Potter/Chapter 1.txt": { "versions": [ { "hash": "a1b2..." }, { "hash": "c3d4..." } ] }
+//!   }
+//! }
+//! ```
+
+use serde_json::Value;
+use std::collections::HashMap;
+use std::fs;
+use std::path::Path;
+
+/// Collects the fingerprint of every version of every file the project has recorded.
+///
+/// The result answers "is this exact content already in the project?" for a file that is about to be
+/// imported. Old versions count too, so re-dropping a file that was once replaced is still
+/// recognised as already in the project.
+///
+/// This function never fails. A missing file, unreadable text, damaged JSON, or an old record whose
+/// `files` is a list instead of an object all give an empty result, so a damaged record can never
+/// block planning an import.
+///
+/// # Arguments
+/// * `project_folder` - The project folder.
+///
+/// # Returns
+/// A map from each fingerprint to the path of the first file it was recorded for. When the same
+/// content is recorded for several paths, the first one found is kept.
+///
+/// Used by: `plan_dropped_paths`
+pub fn read_recorded_content_hashes(project_folder: &Path) -> HashMap<String, String> {
+    let mut recorded_hashes = HashMap::new();
+    let index_path = project_folder.join(".cinnabar").join("file-version-index.json");
+    let Ok(text) = fs::read_to_string(index_path) else {
+        return recorded_hashes;
+    };
+    let Ok(index) = serde_json::from_str::<Value>(&text) else {
+        return recorded_hashes;
+    };
+    let Some(files) = index.get("files").and_then(Value::as_object) else {
+        return recorded_hashes;
+    };
+    for (file_path, file_entry) in files {
+        let versions = file_entry.get("versions").and_then(Value::as_array);
+        for version in versions.into_iter().flatten() {
+            if let Some(hash) = version.get("hash").and_then(Value::as_str) {
+                recorded_hashes
+                    .entry(hash.to_string())
+                    .or_insert_with(|| file_path.clone());
+            }
+        }
+    }
+    recorded_hashes
+}
+```
+
+## `commands/story_index/classify_dropped_file.rs`
+
+```rust
+//! Decides what an import would do with each dropped file.
+//!
+//! `classify_dropped_file` looks at one file at a time and follows a fixed order of checks. A
+//! [`DropPlanningState`] remembers what earlier files in the same drop were planned to do, so
+//! duplicates and path clashes inside one drop are caught as well. Nothing is written to disk here.
+
+use std::collections::HashMap;
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use super::content_hash::hash_file_content;
+use super::list_dropped_files::DroppedFile;
+use super::planned_import_file::{
+    read_file_size_and_time, FileSizeAndTime, PlannedFileKind, PlannedImportFile,
+};
+use super::SUPPORTED_FILE_EXTENSIONS;
+
+/// Everything `classify_dropped_file` needs to remember while it plans one drop.
+pub struct DropPlanningState {
+    /// The project folder with links and `..` parts resolved. Used to recognise files that were
+    /// dropped from inside the project.
+    resolved_project_folder: PathBuf,
+    /// The project's `files` folder, where imported files are placed.
+    project_files_folder: PathBuf,
+    /// Fingerprint to path, for content the project already has (from the saved version record).
+    hashes_already_in_project: HashMap<String, String>,
+    /// Fingerprint to relative path, for files planned earlier in this drop. Catches the same
+    /// content dropped twice.
+    hashes_planned_in_this_drop: HashMap<String, String>,
+    /// Lowercase relative path to the fingerprint and size and time of the file planned there earlier
+    /// in this drop. Catches two files that would land on the same path. The key is lowercase because
+    /// Windows treats `Chapter.txt` and `chapter.txt` as the same path.
+    destinations_planned_in_this_drop: HashMap<String, (String, FileSizeAndTime)>,
+}
+
+impl DropPlanningState {
+    /// Starts planning a new drop.
+    ///
+    /// # Arguments
+    /// * `project_folder` - The project folder.
+    /// * `hashes_already_in_project` - The fingerprints the project already has, from
+    ///   `read_recorded_content_hashes`.
+    ///
+    /// # Errors
+    /// The system's error text if the project folder cannot be resolved.
+    pub fn new(
+        project_folder: &Path,
+        hashes_already_in_project: HashMap<String, String>,
+    ) -> Result<Self, String> {
+        Ok(Self {
+            resolved_project_folder: fs::canonicalize(project_folder).map_err(|e| e.to_string())?,
+            project_files_folder: project_folder.join("files"),
+            hashes_already_in_project,
+            hashes_planned_in_this_drop: HashMap::new(),
+            destinations_planned_in_this_drop: HashMap::new(),
+        })
+    }
+}
+
+/// Tells whether a file's extension is in the list of importable types, ignoring letter case.
+///
+/// A file with no extension is not supported.
+///
+/// # Arguments
+/// * `path` - The file to check.
+///
+/// Used by: `classify_dropped_file`
+fn has_supported_file_extension(path: &Path) -> bool {
+    path.extension()
+        .and_then(|extension| extension.to_str())
+        .map(|extension| SUPPORTED_FILE_EXTENSIONS.contains(&extension.to_lowercase().as_str()))
+        .unwrap_or(false)
+}
+
+/// Tells whether a file lies inside the project folder.
+///
+/// Dropping a project's own files back onto the project would copy them onto themselves, so they are
+/// refused. A file whose path cannot be resolved counts as not inside the project.
+///
+/// # Arguments
+/// * `state` - The plan, which holds the resolved project folder.
+/// * `source_path` - The dropped file.
+///
+/// Used by: `classify_dropped_file`
+fn is_file_inside_project_folder(state: &DropPlanningState, source_path: &Path) -> bool {
+    fs::canonicalize(source_path)
+        .map(|resolved| resolved.starts_with(&state.resolved_project_folder))
+        .unwrap_or(false)
+}
+
+/// Builds the result for one file.
+///
+/// # Arguments
+/// * `file` - The dropped file.
+/// * `kind` - What the import would do with it.
+/// * `skip_reason` - Why it is skipped, or `None`.
+/// * `existing_file` - The size and time of the file already at the destination, for a path
+///   conflict, or `None`.
+///
+/// # Returns
+/// A `PlannedImportFile` with the dropped file's own size and time filled in.
+///
+/// Used by: `build_skipped_file`, `classify_by_destination`
+fn build_planned_file(
+    file: &DroppedFile,
+    kind: PlannedFileKind,
+    skip_reason: Option<String>,
+    existing_file: Option<FileSizeAndTime>,
+) -> PlannedImportFile {
+    PlannedImportFile {
+        source_path: file.source_path.to_string_lossy().into_owned(),
+        relative_path_in_files: file.relative_path_in_files.clone(),
+        kind,
+        skip_reason,
+        incoming_file: read_file_size_and_time(&file.source_path),
+        existing_file,
+    }
+}
+
+/// Builds the result for a file that would be skipped.
+///
+/// # Arguments
+/// * `file` - The dropped file.
+/// * `kind` - `AlreadyInProject` or `NotImportable`.
+/// * `skip_reason` - The sentence shown to the user, such as "Unsupported file type".
+///
+/// Used by: `classify_dropped_file`, `classify_by_destination`
+fn build_skipped_file(file: &DroppedFile, kind: PlannedFileKind, skip_reason: String) -> PlannedImportFile {
+    build_planned_file(file, kind, Some(skip_reason), None)
+}
+
+/// Finds what already sits at a file's destination, on disk or earlier in this drop.
+///
+/// The disk is checked first. If the destination is free on disk, files planned earlier in the same
+/// drop are checked, ignoring letter case.
+///
+/// # Arguments
+/// * `state` - The plan so far.
+/// * `file` - The dropped file whose destination is examined.
+///
+/// # Returns
+/// The fingerprint and size and time of the file there, or `None` if the destination is free. If a
+/// file on disk cannot be read, its fingerprint is empty, so it is treated as different content.
+///
+/// Used by: `classify_by_destination`
+fn find_file_at_destination(
+    state: &DropPlanningState,
+    file: &DroppedFile,
+) -> Option<(String, FileSizeAndTime)> {
+    let destination = state.project_files_folder.join(&file.relative_path_in_files);
+    if destination.is_file() {
+        let hash = hash_file_content(&destination).unwrap_or_default();
+        return Some((hash, read_file_size_and_time(&destination)));
+    }
+    state
+        .destinations_planned_in_this_drop
+        .get(&file.relative_path_in_files.to_lowercase())
+        .cloned()
+}
+
+/// Decides between new, already there and path conflict, for a file whose content is new to the project.
+///
+/// ```text
+/// destination is free                    -> NewFile (remembered, so later files in this drop see it)
+/// destination holds the same content     -> AlreadyInProject
+/// destination holds different content    -> PathConflict
+/// ```
+///
+/// # Arguments
+/// * `file` - The dropped file.
+/// * `hash` - The file's fingerprint.
+/// * `state` - The plan, updated with what this file is planned to do.
+///
+/// Used by: `classify_dropped_file`
+fn classify_by_destination(
+    file: &DroppedFile,
+    hash: String,
+    state: &mut DropPlanningState,
+) -> PlannedImportFile {
+    match find_file_at_destination(state, file) {
+        None => {
+            state
+                .hashes_planned_in_this_drop
+                .insert(hash.clone(), file.relative_path_in_files.clone());
+            state.destinations_planned_in_this_drop.insert(
+                file.relative_path_in_files.to_lowercase(),
+                (hash, read_file_size_and_time(&file.source_path)),
+            );
+            build_planned_file(file, PlannedFileKind::NewFile, None, None)
+        }
+        Some((existing_hash, _)) if existing_hash == hash => build_skipped_file(
+            file,
+            PlannedFileKind::AlreadyInProject,
+            format!("Already in project at {}", file.relative_path_in_files),
+        ),
+        Some((_, existing_file)) => {
+            state
+                .hashes_planned_in_this_drop
+                .insert(hash, file.relative_path_in_files.clone());
+            build_planned_file(file, PlannedFileKind::PathConflict, None, Some(existing_file))
+        }
+    }
+}
+
+/// Decides what an import would do with one file, and remembers it for the rest of the drop.
+///
+/// The checks run in this order, and the first one that applies decides:
+///
+/// ```text
+/// 1. The file is inside the project folder           -> NotImportable "Already inside the project"
+/// 2. The extension is not supported                  -> NotImportable "Unsupported file type"
+/// 3. The file cannot be read to fingerprint it       -> NotImportable "Could not read file: ..."
+/// 4. The project already has this content            -> AlreadyInProject "Already in project at <path>"
+/// 5. An earlier file in this drop has this content   -> AlreadyInProject "Already in this drop at <path>"
+/// 6. Otherwise the destination decides               -> NewFile, AlreadyInProject or PathConflict
+/// ```
+///
+/// Checks 4 and 5 look at content alone, so a file with the same content under a different name is
+/// not imported twice.
+///
+/// # Arguments
+/// * `file` - The dropped file.
+/// * `state` - The plan so far. It is updated, so the order of calls matters.
+///
+/// # Returns
+/// What the import would do with the file, and why if it is skipped.
+///
+/// Used by: `plan_dropped_paths`
+pub fn classify_dropped_file(file: &DroppedFile, state: &mut DropPlanningState) -> PlannedImportFile {
+    let source_path = file.source_path.as_path();
+    if is_file_inside_project_folder(state, source_path) {
+        return build_skipped_file(
+            file,
+            PlannedFileKind::NotImportable,
+            "Already inside the project".into(),
+        );
+    }
+    if !has_supported_file_extension(source_path) {
+        return build_skipped_file(file, PlannedFileKind::NotImportable, "Unsupported file type".into());
+    }
+    let hash = match hash_file_content(source_path) {
+        Ok(hash) => hash,
+        Err(error) => {
+            return build_skipped_file(
+                file,
+                PlannedFileKind::NotImportable,
+                format!("Could not read file: {error}"),
+            )
+        }
+    };
+    if let Some(path) = state.hashes_already_in_project.get(&hash) {
+        return build_skipped_file(
+            file,
+            PlannedFileKind::AlreadyInProject,
+            format!("Already in project at {path}"),
+        );
+    }
+    if let Some(path) = state.hashes_planned_in_this_drop.get(&hash) {
+        return build_skipped_file(
+            file,
+            PlannedFileKind::AlreadyInProject,
+            format!("Already in this drop at {path}"),
+        );
+    }
+    classify_by_destination(file, hash, state)
+}
+```
+
+## `commands/story_index/plan_import.rs`
+
+```rust
+//! The `plan_import` command: reports what an import would do, without doing it.
+//!
+//! This is the first phase of an import. The frontend shows the result to the user (and asks about
+//! any conflicts) before anything is copied, so cancelling at this point leaves the project untouched.
+
+use std::path::Path;
+use tauri::AppHandle;
+
+use super::classify_dropped_file::{classify_dropped_file, DropPlanningState};
+use super::file_version_index::read_recorded_content_hashes;
+use super::list_dropped_files::list_files_in_dropped_path;
+use super::planned_import_file::PlannedImportFile;
+use crate::commands::projects::project_path_check::validate_project_path;
+use crate::commands::projects::projects_root;
+
+/// Walks the dropped paths and classifies every file found. Writes nothing.
+///
+/// The results follow the order of the drop, and files inside a folder follow their name order.
+/// Files are classified one after another, because each decision depends on the files before it.
+/// Every file that is not skipped as unsupported is read in full to fingerprint it, so a large drop
+/// takes a while.
+///
+/// # Arguments
+/// * `project_folder` - The project folder, already validated.
+/// * `dropped_paths` - The dropped files and folders.
+///
+/// # Returns
+/// One `PlannedImportFile` for each file found.
+///
+/// # Errors
+/// The first error from listing the files: a dropped path that does not exist, or a folder that
+/// cannot be read. No partial plan is returned.
+///
+/// Used by: `plan_import`
+fn plan_dropped_paths(
+    project_folder: &Path,
+    dropped_paths: &[String],
+) -> Result<Vec<PlannedImportFile>, String> {
+    let mut state = DropPlanningState::new(
+        project_folder,
+        read_recorded_content_hashes(project_folder),
+    )?;
+    let mut planned_files = Vec::new();
+    for dropped_path in dropped_paths {
+        for file in list_files_in_dropped_path(Path::new(dropped_path))? {
+            planned_files.push(classify_dropped_file(&file, &mut state));
+        }
+    }
+    Ok(planned_files)
+}
+
+/// Reports what an import of the dropped files and folders would do, without changing anything.
+///
+/// Each file comes back as a new file, already in the project, a path conflict (same path, different
+/// content) or not importable. See `PlannedImportFile` for the fields. Nothing is created, copied or
+/// deleted.
+///
+/// The project path comes from the webview, so it is checked first. It must be a real project folder
+/// directly inside the Cinnabar folder. The planning itself runs on a separate thread, because
+/// reading and fingerprinting many large files would otherwise block the app's other commands.
+///
+/// From JavaScript it is called as `invoke("plan_import", { projectPath, droppedPaths })`.
+///
+/// # Arguments
+/// * `app` - The app handle, used to find the Cinnabar folder.
+/// * `project_path` - The absolute path of the project folder.
+/// * `dropped_paths` - The absolute paths of the dropped files and folders.
+///
+/// # Returns
+/// One `PlannedImportFile` for each file found in the dropped paths.
+///
+/// # Errors
+/// The messages from `validate_project_path` for a bad project path, or the error from
+/// `plan_dropped_paths` for a dropped path that cannot be read.
+#[tauri::command]
+pub async fn plan_import(
+    app: AppHandle,
+    project_path: String,
+    dropped_paths: Vec<String>,
+) -> Result<Vec<PlannedImportFile>, String> {
+    let root = projects_root(&app)?;
+    validate_project_path(&root, Path::new(&project_path))?;
+    tauri::async_runtime::spawn_blocking(move || {
+        plan_dropped_paths(Path::new(&project_path), &dropped_paths)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+```
+
+## The two edits in existing files
+
+**`commands/projects/mod.rs`:** replace `pub mod project_path;` with `pub mod project_path_check;`.
+
+**`commands/projects/delete_project.rs`:** change `use super::project_path::validate_project_path;` to `use super::project_path_check::validate_project_path;`.
+
+## Test table changes
+The tests are the same, but they use the new names:
+- The dev console call is `invoke("plan_import", { projectPath: "...", droppedPaths: ["..."] })`.
+- The `kind` values are `newFile`, `alreadyInProject`, `pathConflict` and `notImportable`.
+- The other fields are `relativePathInFiles`, `skipReason`, `incomingFile` and `existingFile`. `existingFile` carries `sizeInBytes` and `modifiedAtUnixMs`.
+
+I haven't compiled any of this. `cargo check` will catch a missed rename, and the usual culprit is the `use super::...` lines at the top of each file. Once E1 passes, want me to write E2?

@@ -68,7 +68,7 @@ export default function ProjectDashboard({ onIndex }: { onIndex: () => void }) {
       {projectToDelete && (
         <ConfirmDialog
           title="Delete project"
-          message={`Are you sure you want to delete "${projectToDelete.name}" ?`}
+          message={`Are you sure you want to delete "${projectToDelete.name}" ?`} 
           confirmLabel="Delete"
           isBusy={isDeleting}
           errorMessage={deleteErrorMessage}

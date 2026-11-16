@@ -1,324 +1,436 @@
-This is the Step D3 plan for your agent. It assumes D1 and D2 are finished. I chose these details, so change any you disagree with:
-- The dialog message is `Are you sure you want to delete "NAME" ? You can recover the file in the Recycle Bin`.
-- The confirm button says "Delete".
-- A failed delete keeps the dialog open and shows the error text inside it.
-- Escape cancels, and clicking the backdrop does nothing.
-- Focus starts on Cancel, so a stray Enter can't delete anything.
+The plan is below. Your real code changed a few things:
+- **`file-version-index.json` is seeded with `"files": []`** (a list), but the design keys it by path (an object). E1 reads both shapes, and a one-line change makes new projects seed `{}`.
+- **`METADATA_DIRS` still says `runs`.** It becomes `batches`. Existing projects keep their old `runs/` folder, which is harmless.
+- **`validate_project_path` is private in `delete_project.rs`.** It moves to `projects/project_path.rs` so both commands share it, and `delete_project` behaves the same.
+- **`relativePath` always uses `/`,** whatever the OS, so it matches the keys in the version index and the batch records.
+- **Hidden means a name starting with a dot.** I'm not detecting the Windows "hidden" attribute.
+- **Case-insensitive matching** is applied everywhere. That's right on Windows and over-cautious on Linux.
+- **Nothing is written.** E1 only adds `sha2`. `chrono` arrives with E2.
+- **Hashing runs off the async thread** with `spawn_blocking`. I haven't confirmed the exact API name, so the agent verifies it at compile time.
 
 ---
 
-# Plan: Step D3, confirm dialog and real delete
+# Plan: Step E1, Rust command `plan_import`
 
 ## Goal
-Make "Delete project" in the kebab menu open an in-app confirmation. On confirm, call the Rust `delete_project` command, then reload the list. Follow the `Agents.md` rules: components render, hooks hold behavior, components and hooks use default exports, and colors come only from App.css variables. No Rust changes.
+Add a Rust command that examines dropped files and folders and reports what an import would do with each, **without writing anything**. Also make a few small fixes to existing Rust code that later steps rely on. Follow `Agents.md`: small single-purpose functions, only the parameters needed, and a one-line explanation before any terminal command.
+
+## Prerequisite (done by the user)
+`sha2` is in `src-tauri/Cargo.toml` (`cargo add sha2` in `src-tauri`). If it isn't, stop and tell the user. Don't pick a version.
 
 ## Out of scope
-- Rust, and the context menu code.
-- A focus trap in the dialog, an undo button, and toast notifications.
-- Using the dialog anywhere except project delete.
+- Any frontend file, and any write to a project folder (those arrive in E2 and E3).
+- `chrono` and `trash` usage, and the dialog plugin.
+- Removing `tauri-plugin-fs` from `Cargo.toml` or `lib.rs`.
+- Changing what `list_projects`, `find_project` or `delete_project` do.
 
 ## Step 0: Read first
-Read `useProjectDashboard.ts`, `projectDashboard.tsx`, `shared/projectCommands.ts` and `shared/projectData.ts`. Use real paths and names wherever they differ from the code below.
+Read `commands/mod.rs`, `commands/projects/mod.rs`, `add_project.rs`, `delete_project.rs` and `lib.rs`. Use the real names below, and don't copy `projects_root`.
 
-## Step 1: Create `components/confirmDialog.tsx`
+## Step 1: Small fixes to existing code
 
-```tsx
-import { useId, type KeyboardEvent } from "react";
+**`commands/projects/mod.rs`**
+- Change `METADATA_DIRS` to `["versions", "extractions", "batches", "entries"]`.
+- Add `pub mod project_path;` beside the other `pub mod` lines.
 
-type ConfirmDialogProps = {
-  title: string;
-  message: string;
-  confirmLabel: string;
-  isBusy: boolean;
-  errorMessage: string | null;
-  onConfirm: () => void;
-  onCancel: () => void;
-};
+**`commands/projects/add_project.rs`**
+- In `write_seed_files`, change the `file-version-index.json` seed from `"files": []` to `"files": {}`. Change nothing else in the file.
 
-const BUTTON_BASE = "cursor-pointer rounded-md px-4 py-2 disabled:cursor-not-allowed disabled:opacity-50";
+## Step 2: Move the project path check
+Create `commands/projects/project_path.rs`, and move these three functions into it exactly as they are in `delete_project.rs`: `is_link`, `has_settings_file` and `validate_project_path`. Make only `validate_project_path` `pub`. In `delete_project.rs`, delete the three functions and the imports they alone used (`std::fs` if nothing else uses it), and add `use super::project_path::validate_project_path;`. The command's behavior must not change.
 
-/**
- * Component (Shared). A modal that asks the user to confirm or cancel an action.
- *
- * @remarks
- * ### Description
- * Covers the window with a dim backdrop and shows a title, a message and two buttons. An error message can be shown inside it, so a failed action does not close the dialog silently.
- *
- * ### Props
- * - `title`: the heading of the dialog.
- * - `message`: the question being asked.
- * - `confirmLabel`: the text of the confirm button.
- * - `isBusy`: true while the confirmed action is running. Both buttons are disabled and Escape does nothing.
- * - `errorMessage`: an error to show above the buttons, or null.
- * - `onConfirm`: function called when the confirm button is clicked.
- * - `onCancel`: function called when Cancel is clicked or Escape is pressed.
- *
- * ### Implementation Logic
- * - The dialog has `role="alertdialog"`, with its title and message linked through ids from `useId()`.
- * - The Cancel button has `autoFocus`, so the safe choice is focused first.
- * - The backdrop is focusable (`tabIndex={-1}`). Clicking anywhere in the dialog keeps focus inside the backdrop, so the Escape handler on the backdrop keeps working.
- * - `handleKeyDown()`: cancels on Escape unless `isBusy` is true.
- * - While `isBusy` is true, the confirm button shows its label followed by an ellipsis.
- * - Clicking the backdrop does nothing, so the dialog cannot be dismissed by accident.
- *
- * ### Relationships
- * - Used by: `ProjectDashboard`
- *
- * ### Current limitations
- * - There is no focus trap, so Tab can move focus to the page behind the backdrop.
- */
-export default function ConfirmDialog({
-  title,
-  message,
-  confirmLabel,
-  isBusy,
-  errorMessage,
-  onConfirm,
-  onCancel,
-}: ConfirmDialogProps) {
-  const titleId = useId();
-  const messageId = useId();
+## Step 3: Create `commands/story_index/`
 
-  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.key === "Escape" && !isBusy) onCancel();
-  }
+### `mod.rs`
+```rust
+pub mod plan_import;
 
-  return (
-    <div
-      tabIndex={-1}
-      onKeyDown={handleKeyDown}
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-(--bg-dark)/60 outline-none"
-    >
-      <div
-        role="alertdialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        aria-describedby={messageId}
-        className="w-96 max-w-[90vw] rounded-xl border border-(color:--text-more-muted) bg-(--bg) p-6 text-(color:--text)"
-      >
-        <h2 id={titleId} className="mb-2 text-xl">
-          {title}
-        </h2>
-        <p id={messageId} className="mb-4 text-(color:--text-muted)">
-          {message}
-        </p>
-        {errorMessage && (
-          <p role="alert" className="mb-4 text-(color:--error-color)">
-            {errorMessage}
-          </p>
-        )}
-        <div className="flex justify-end gap-3">
-          <button
-            type="button"
-            autoFocus
-            disabled={isBusy}
-            onClick={onCancel}
-            className={`${BUTTON_BASE} border border-(color:--text-more-muted) hover:bg-(--bg-light)`}
-          >
-            Cancel
-          </button>
-          <button
-            type="button"
-            disabled={isBusy}
-            onClick={onConfirm}
-            className={`${BUTTON_BASE} bg-(--error-color) text-(color:--bg-dark)`}
-          >
-            {isBusy ? `${confirmLabel}…` : confirmLabel}
-          </button>
-        </div>
-      </div>
-    </div>
-  );
+mod classify;
+mod hashing;
+mod planned_file;
+mod version_store;
+mod walk;
+
+/// File types that can be imported. Compared without regard to letter case.
+const SUPPORTED_EXTENSIONS: [&str; 4] = ["txt", "md", "epub", "pdf"];
+```
+
+### `hashing.rs`
+```rust
+use sha2::{Digest, Sha256};
+use std::fs::File;
+use std::io;
+use std::path::Path;
+
+/// The SHA-256 fingerprint of a file's bytes, as lowercase hex text.
+pub fn hash_file(path: &Path) -> Result<String, String> {
+    let mut file = File::open(path).map_err(|e| e.to_string())?;
+    let mut hasher = Sha256::new();
+    io::copy(&mut file, &mut hasher).map_err(|e| e.to_string())?;
+    Ok(format!("{:x}", hasher.finalize()))
 }
 ```
-Per `Agents.md`, constants go at the top, so keep `BUTTON_BASE` where it is, directly after the type.
+If `format!("{:x}", ...)` does not compile with the installed `sha2` version, build the hex text from the digest bytes in this same function.
 
-## Step 2: Add `deleteProject` to `shared/projectCommands.ts`
-Add it next to the existing wrappers. It's a named export, like the others.
+### `planned_file.rs`
+```rust
+use serde::Serialize;
+use std::fs;
+use std::path::Path;
+use std::time::UNIX_EPOCH;
 
-```ts
-/**
- * Utility (Projects). Asks the backend to move a project folder to the Recycle Bin.
- *
- * @remarks
- * Calls the Rust command `delete_project`, which refuses anything that is not a project folder directly inside the Cinnabar folder. The promise rejects with the command's error text, for example when a file in the project is open in another program.
- *
- * ### Relationships
- * - Used by: `useDeleteProject`
- *
- * @param path - The absolute path of the project folder.
- */
-export async function deleteProject(path: string): Promise<void> {
-  await invoke("delete_project", { path });
+/// Size and modified time of a file, shown to the user when two files conflict.
+#[derive(Serialize, Clone, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct FileStats {
+    pub size_bytes: u64,
+    pub modified_ms: Option<u64>,
+}
+
+/// What an import would do with one file.
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub enum PlannedKind {
+    New,
+    AlreadyInProject,
+    Conflict,
+    Unsupported,
+}
+
+/// One dropped file and what an import would do with it. `relative_path` is the path inside the project's files folder, always with `/` separators.
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PlannedFile {
+    pub source_path: String,
+    pub relative_path: String,
+    pub kind: PlannedKind,
+    pub reason: Option<String>,
+    pub incoming: FileStats,
+    pub existing: Option<FileStats>,
+}
+
+/// Size and modified time of a file. Zero and none if they cannot be read.
+pub fn stats_of(path: &Path) -> FileStats {
+    let Ok(meta) = fs::metadata(path) else {
+        return FileStats::default();
+    };
+    let modified_ms = meta
+        .modified()
+        .ok()
+        .and_then(|time| time.duration_since(UNIX_EPOCH).ok())
+        .map(|duration| duration.as_millis() as u64);
+    FileStats { size_bytes: meta.len(), modified_ms }
 }
 ```
 
-## Step 3: Create `useDeleteProject.ts` (next to `useProjectDashboard.ts`)
+### `walk.rs`
+```rust
+use std::fs;
+use std::path::{Path, PathBuf};
 
-```ts
-import { useState } from "react";
-import { deleteProject } from "./shared/projectCommands";
-import type { ProjectData } from "./shared/projectData";
-
-/** Turns whatever was thrown into text for the dialog. */
-function errorText(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
+/// One file found in a dropped file or folder.
+pub struct CollectedFile {
+    pub source_path: PathBuf,
+    pub relative_path: String,
 }
 
-/**
- * Hook (Projects). Holds the state of the delete confirmation and runs the delete.
- *
- * @remarks
- * ### Implementation Logic
- * - `projectToDelete` state: the project the dialog is asking about, or null when no dialog is open.
- * - `isDeleting` state: true while the delete is running.
- * - `deleteErrorMessage` state: the text of the last failed delete, or null.
- * - `requestDelete()`: opens the dialog for a project and clears any earlier error.
- * - `cancelDelete()`: closes the dialog and clears the error. It does nothing while a delete is running.
- * - `confirmDelete()`: calls `deleteProject()`. On success it closes the dialog. On failure it keeps the dialog open and stores the error text. In both cases it then reloads the list, so the page shows what is really on disk. If the deleted project was the active one, the stale-selection check in `useProjectDashboard` clears the selection after the reload.
- * - `errorText()` (internal): turns a thrown value into text.
- *
- * ### Relationships
- * - Used by: `useProjectDashboard`
- * - Uses: `deleteProject`
- *
- * ### Current limitations
- * - If a delete fails halfway (for example a file is open in another program), the folder may be left in either state. The reload shows which.
- *
- * @param reloadProjects - Reloads the project list. Called after every delete attempt.
- * @returns `projectToDelete`, `isDeleting`, `deleteErrorMessage`, `requestDelete`, `confirmDelete` and `cancelDelete`.
- */
-export default function useDeleteProject(reloadProjects: () => Promise<void>) {
-  const [projectToDelete, setProjectToDelete] = useState<ProjectData | null>(null);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [deleteErrorMessage, setDeleteErrorMessage] = useState<string | null>(null);
+fn is_hidden(name: &str) -> bool {
+    name.starts_with('.')
+}
 
-  function requestDelete(project: ProjectData) {
-    setDeleteErrorMessage(null);
-    setProjectToDelete(project);
-  }
+fn is_link(path: &Path) -> bool {
+    fs::symlink_metadata(path)
+        .map(|meta| meta.file_type().is_symlink())
+        .unwrap_or(false)
+}
 
-  function cancelDelete() {
-    if (isDeleting) return;
-    setProjectToDelete(null);
-    setDeleteErrorMessage(null);
-  }
-
-  async function confirmDelete() {
-    if (projectToDelete === null || isDeleting) return;
-    setIsDeleting(true);
-    setDeleteErrorMessage(null);
-    try {
-      await deleteProject(projectToDelete.path);
-      setProjectToDelete(null);
-    } catch (error) {
-      setDeleteErrorMessage(errorText(error));
-    } finally {
-      setIsDeleting(false);
+/// Adds every file under a folder, skipping hidden entries and links. Entries are sorted by name, so the order is the same every time.
+fn walk_folder(folder: &Path, relative_prefix: &str, out: &mut Vec<CollectedFile>) -> Result<(), String> {
+    let mut entries = fs::read_dir(folder)
+        .map_err(|e| e.to_string())?
+        .collect::<Result<Vec<_>, _>>()
+        .map_err(|e| e.to_string())?;
+    entries.sort_by_key(|entry| entry.file_name());
+    for entry in entries {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        let path = entry.path();
+        if is_hidden(&name) || is_link(&path) {
+            continue;
+        }
+        let relative = format!("{relative_prefix}/{name}");
+        if path.is_dir() {
+            walk_folder(&path, &relative, out)?;
+        } else if path.is_file() {
+            out.push(CollectedFile { source_path: path, relative_path: relative });
+        }
     }
-    await reloadProjects();
-  }
+    Ok(())
+}
 
-  return {
-    projectToDelete,
-    isDeleting,
-    deleteErrorMessage,
-    requestDelete,
-    confirmDelete,
-    cancelDelete,
-  };
+/// The files in one dropped file or folder. A dropped folder keeps its own name at the start of each relative path, and a dropped file's relative path is its name.
+/// A hidden or linked path gives nothing. A path that does not exist is an error.
+pub fn collect_files(dropped: &Path) -> Result<Vec<CollectedFile>, String> {
+    let name = dropped
+        .file_name()
+        .ok_or_else(|| "Dropped path has no name".to_string())?
+        .to_string_lossy()
+        .into_owned();
+    if is_hidden(&name) || is_link(dropped) {
+        return Ok(Vec::new());
+    }
+    let mut files = Vec::new();
+    if dropped.is_dir() {
+        walk_folder(dropped, &name, &mut files)?;
+    } else if dropped.is_file() {
+        files.push(CollectedFile { source_path: dropped.to_path_buf(), relative_path: name });
+    } else {
+        return Err(format!("Not found: {}", dropped.display()));
+    }
+    Ok(files)
 }
 ```
 
-## Step 4: Update `useProjectDashboard.ts`
-- Delete the temporary `requestDelete` function from D2.
-- Call `useDeleteProject(reloadProjects)` right after `useProjectsFromDisk()`, and destructure `projectToDelete`, `isDeleting`, `deleteErrorMessage`, `requestDelete`, `confirmDelete` and `cancelDelete` from it.
-- `isBusy` becomes `isLoading || isCreating || isDeleting`.
-- Return those six values too. The default export stays.
-- Comment changes:
-  - Replace the temporary `requestDelete()` bullet with: `- useDeleteProject(reloadProjects) supplies the state and actions of the delete dialog. It receives the reload function, so the list is reloaded after every delete attempt.`
-  - Change the `isBusy` bullet to: `- isBusy: true while loading, creating or deleting, so the toolbar can disable its buttons.`
-  - Relationships, Uses: add `useDeleteProject`.
-  - `@returns`: replace `requestDelete` with `projectToDelete`, `isDeleting`, `deleteErrorMessage`, `requestDelete`, `confirmDelete` and `cancelDelete`.
+### `version_store.rs`
+```rust
+use serde_json::Value;
+use std::collections::HashMap;
+use std::fs;
+use std::path::Path;
 
-## Step 5: Update `projectDashboard.tsx`
-- Destructure the six values from `useProjectDashboard()` (`requestDelete` is already there).
-- Keep `onDeleteProject={requestDelete}` on `ProjectListPanel`.
-- Render the dialog as the last child of the page's outermost element. It is `fixed`, so its position in the tree doesn't matter.
-
-```tsx
-{projectToDelete && (
-  <ConfirmDialog
-    title="Delete project"
-    message={`Move "${projectToDelete.name}" and every file in it to the Recycle Bin?`}
-    confirmLabel="Delete"
-    isBusy={isDeleting}
-    errorMessage={deleteErrorMessage}
-    onConfirm={confirmDelete}
-    onCancel={cancelDelete}
-  />
-)}
-```
-- Import `ConfirmDialog` as a default import from `components/confirmDialog`.
-- Comment changes: in Description, append `A confirmation dialog appears when a project's "Delete project" option is chosen.` In Relationships, Uses: add `ConfirmDialog`.
-
-## Step 6: Housekeeping
-- `typedoc.json`: add `src/components/confirmDialog.tsx` and `useDeleteProject.ts` (full paths).
-- `guides/index.md`: add links to the two generated docs, and add `ConfirmDialog` and `useDeleteProject` to the tree under `ProjectDashboard`.
-- Create `guides/project-delete-flow.md`, and add it to the index:
-
-````markdown
-# Project Delete Flow
-
-Deleting a project takes a menu choice, a confirmation, and a Rust command that moves the folder to the Recycle Bin.
-
-```mermaid
-sequenceDiagram
-    participant LI as ProjectListItem menu
-    participant UD as useDeleteProject
-    participant PD as ProjectDashboard
-    participant CD as ConfirmDialog
-    participant RS as Rust delete_project
-
-    LI->>UD: requestDelete(project)
-    UD-->>PD: projectToDelete is set
-    PD->>CD: shows the dialog
-    CD->>UD: onConfirm: confirmDelete()
-    UD->>RS: delete_project(path)
-    RS-->>UD: ok, or an error text
-    UD->>UD: ok closes the dialog, an error keeps it open with the text
-    UD->>PD: reloadProjects()
-    Note over PD: a deleted active project is cleared by the stale-selection check
+/// Every content hash recorded for any file in the project, with the path of the file it belongs to.
+/// A missing or unreadable index counts as empty. An old index whose `files` is a list (the earlier seed) counts as empty too.
+pub fn read_known_hashes(project: &Path) -> HashMap<String, String> {
+    let mut known = HashMap::new();
+    let path = project.join(".cinnabar").join("file-version-index.json");
+    let Ok(text) = fs::read_to_string(path) else {
+        return known;
+    };
+    let Ok(index) = serde_json::from_str::<Value>(&text) else {
+        return known;
+    };
+    let Some(files) = index.get("files").and_then(Value::as_object) else {
+        return known;
+    };
+    for (file_path, entry) in files {
+        let versions = entry.get("versions").and_then(Value::as_array);
+        for version in versions.into_iter().flatten() {
+            if let Some(hash) = version.get("hash").and_then(Value::as_str) {
+                known.entry(hash.to_string()).or_insert_with(|| file_path.clone());
+            }
+        }
+    }
+    known
+}
 ```
 
-## Notes
-- Rust checks the path again and refuses anything that is not a project folder directly inside the Cinnabar folder, so the dialog is a convenience for the user, not the safety check.
-- The folder goes to the Recycle Bin, so a mistaken delete can be restored by hand. After restoring, reload the list.
-````
-- `Directory.md`: add the three new files and the guide.
+### `classify.rs`
+```rust
+use std::collections::HashMap;
+use std::fs;
+use std::path::{Path, PathBuf};
 
-## Step 7: Verify
-1. Run the build script from `package.json` (one-line explanation first). No type errors.
-2. Run `npm run docs`. Each new entry point has exactly one `.md`. If TypeDoc flattens the output, stop and report.
-3. Search the new files for hex, hsl or rgb values. There should be none.
-4. Search `projectDashboard.tsx` for `useState`, `useEffect`, `async` and `try`. There should be none.
-5. Search for `requestDelete` and confirm the temporary `console.log` version is gone.
+use super::hashing::hash_file;
+use super::planned_file::{stats_of, FileStats, PlannedFile, PlannedKind};
+use super::walk::CollectedFile;
+use super::SUPPORTED_EXTENSIONS;
+
+/// What has been seen so far while planning one drop.
+pub struct PlanContext {
+    canonical_project: PathBuf,
+    files_root: PathBuf,
+    known_hashes: HashMap<String, String>,
+    planned_hashes: HashMap<String, String>,
+    planned_destinations: HashMap<String, (String, FileStats)>,
+}
+
+impl PlanContext {
+    pub fn new(project: &Path, known_hashes: HashMap<String, String>) -> Result<Self, String> {
+        Ok(Self {
+            canonical_project: fs::canonicalize(project).map_err(|e| e.to_string())?,
+            files_root: project.join("files"),
+            known_hashes,
+            planned_hashes: HashMap::new(),
+            planned_destinations: HashMap::new(),
+        })
+    }
+}
+
+fn has_supported_extension(path: &Path) -> bool {
+    path.extension()
+        .and_then(|ext| ext.to_str())
+        .map(|ext| SUPPORTED_EXTENSIONS.contains(&ext.to_lowercase().as_str()))
+        .unwrap_or(false)
+}
+
+fn is_inside_project(context: &PlanContext, source: &Path) -> bool {
+    fs::canonicalize(source)
+        .map(|path| path.starts_with(&context.canonical_project))
+        .unwrap_or(false)
+}
+
+fn planned(
+    file: &CollectedFile,
+    kind: PlannedKind,
+    reason: Option<String>,
+    existing: Option<FileStats>,
+) -> PlannedFile {
+    PlannedFile {
+        source_path: file.source_path.to_string_lossy().into_owned(),
+        relative_path: file.relative_path.clone(),
+        kind,
+        reason,
+        incoming: stats_of(&file.source_path),
+        existing,
+    }
+}
+
+fn skipped(file: &CollectedFile, kind: PlannedKind, reason: String) -> PlannedFile {
+    planned(file, kind, Some(reason), None)
+}
+
+/// The hash and stats of what already sits at the destination, in the project or earlier in this drop.
+fn existing_at_destination(context: &PlanContext, file: &CollectedFile) -> Option<(String, FileStats)> {
+    let destination = context.files_root.join(&file.relative_path);
+    if destination.is_file() {
+        let hash = hash_file(&destination).unwrap_or_default();
+        return Some((hash, stats_of(&destination)));
+    }
+    context
+        .planned_destinations
+        .get(&file.relative_path.to_lowercase())
+        .cloned()
+}
+
+/// Decides between new, already there and conflict, once the file's content is known to be new to the project.
+fn classify_destination(file: &CollectedFile, hash: String, context: &mut PlanContext) -> PlannedFile {
+    match existing_at_destination(context, file) {
+        None => {
+            context.planned_hashes.insert(hash.clone(), file.relative_path.clone());
+            context.planned_destinations.insert(
+                file.relative_path.to_lowercase(),
+                (hash, stats_of(&file.source_path)),
+            );
+            planned(file, PlannedKind::New, None, None)
+        }
+        Some((existing_hash, _)) if existing_hash == hash => skipped(
+            file,
+            PlannedKind::AlreadyInProject,
+            format!("Already in project at {}", file.relative_path),
+        ),
+        Some((_, stats)) => {
+            context.planned_hashes.insert(hash, file.relative_path.clone());
+            planned(file, PlannedKind::Conflict, None, Some(stats))
+        }
+    }
+}
+
+/// Decides what an import would do with one file, and remembers it for the rest of the drop.
+pub fn classify(file: &CollectedFile, context: &mut PlanContext) -> PlannedFile {
+    let source = file.source_path.as_path();
+    if is_inside_project(context, source) {
+        return skipped(file, PlannedKind::Unsupported, "Already inside the project".into());
+    }
+    if !has_supported_extension(source) {
+        return skipped(file, PlannedKind::Unsupported, "Unsupported file type".into());
+    }
+    let hash = match hash_file(source) {
+        Ok(hash) => hash,
+        Err(error) => {
+            return skipped(file, PlannedKind::Unsupported, format!("Could not read file: {error}"))
+        }
+    };
+    if let Some(path) = context.known_hashes.get(&hash) {
+        return skipped(file, PlannedKind::AlreadyInProject, format!("Already in project at {path}"));
+    }
+    if let Some(path) = context.planned_hashes.get(&hash) {
+        return skipped(file, PlannedKind::AlreadyInProject, format!("Already in this drop at {path}"));
+    }
+    classify_destination(file, hash, context)
+}
+```
+
+### `plan_import.rs`
+```rust
+use std::path::Path;
+use tauri::AppHandle;
+
+use super::classify::{classify, PlanContext};
+use super::planned_file::PlannedFile;
+use super::version_store::read_known_hashes;
+use super::walk::collect_files;
+use crate::commands::projects::project_path::validate_project_path;
+use crate::commands::projects::projects_root;
+
+/// Walks the dropped paths and classifies every file found. Writes nothing.
+fn plan_files(project: &Path, paths: &[String]) -> Result<Vec<PlannedFile>, String> {
+    let mut context = PlanContext::new(project, read_known_hashes(project))?;
+    let mut planned = Vec::new();
+    for dropped in paths {
+        for file in collect_files(Path::new(dropped))? {
+            planned.push(classify(&file, &mut context));
+        }
+    }
+    Ok(planned)
+}
+
+/// Reports what an import of the dropped files and folders would do, without changing anything.
+/// Each file comes back as new, already in the project, a conflict (same path, different content) or unsupported.
+/// The project path is checked first, because it comes from the webview.
+#[tauri::command]
+pub async fn plan_import(
+    app: AppHandle,
+    project_path: String,
+    paths: Vec<String>,
+) -> Result<Vec<PlannedFile>, String> {
+    let root = projects_root(&app)?;
+    validate_project_path(&root, Path::new(&project_path))?;
+    tauri::async_runtime::spawn_blocking(move || plan_files(Path::new(&project_path), &paths))
+        .await
+        .map_err(|e| e.to_string())?
+}
+```
+
+## Step 4: Register
+- `commands/mod.rs`: add `pub mod story_index;`.
+- `lib.rs`: add `commands::story_index::plan_import::plan_import,` to the `generate_handler!` list, keeping the others.
+
+## Step 5: Housekeeping
+`Directory.md`: add `commands/story_index/` with its files, and `commands/projects/project_path.rs`. There are no TypeDoc entries for Rust.
+
+## Step 6: Verify (agent)
+1. Run `cargo check` in `src-tauri` (one-line explanation before running). It must compile. Report warnings about unused code.
+2. Confirm that `delete_project.rs` has no leftover copies of the moved functions, and that nothing outside the files listed above changed.
 
 ## User test (in `tauri dev`)
-Use throwaway projects.
+Make a folder `Test Folder` on your Desktop with: `Chapter 1.txt`, `Chapter 2.txt` (same text as chapter 1), `notes.md`, `cover.jpg`, `.hidden.txt` and `Sub/Chapter 3.txt`. Then call the command from the dev console, with your real project path:
 
-1. Kebab, then "Delete project". A dialog shows the project's name, and Cancel is focused. Cancel closes it. Escape closes it. Clicking the backdrop does nothing.
-2. Delete a project. It disappears from the list and appears in the Recycle Bin, and the dialog closes.
-3. Delete the **selected** project. The selection clears and the Import tab disables.
-4. Delete an unreadable project. It works.
-5. While the delete runs, the buttons are disabled. The + and reload buttons are disabled too.
-6. **Failure case:** open a file from a project in another program, then try to delete it. The dialog stays open and shows an error in the error color. Report the text, and what state the folder is left in.
-7. Restore a deleted project from the Recycle Bin and click reload. It reappears.
-8. Check that Tab can leave the dialog (known limitation).
+```js
+await window.__TAURI_INTERNALS__.invoke("plan_import", {
+  projectPath: "C:\\Users\\<you>\\Cinnabar\\New Project",
+  paths: ["C:\\Users\\<you>\\Desktop\\Test Folder"],
+})
+```
+
+| Case | Expected |
+|---|---|
+| The folder above | `Test Folder/Chapter 1.txt`, `Test Folder/Notes.md`, `Test Folder/Sub/Chapter 3.txt` are `new`. `Chapter 2.txt` is `alreadyInProject` with reason `Already in this drop at Test Folder/Chapter 1.txt`. `cover.jpg` is `unsupported`. `.hidden.txt` doesn't appear |
+| Copy `Test Folder/Chapter 1.txt` into `<project>\files\Test Folder\` unchanged, then run again | It is `alreadyInProject`: `Already in project at Test Folder/Chapter 1.txt` |
+| Change that copy's text, then run again | It is a `conflict`, with `existing` holding the copy's size and date |
+| Drop a file from inside the project's `files\` folder | `unsupported`: `Already inside the project` |
+| A single dropped file | `relativePath` is just its name |
+| A path that doesn't exist | Error `Not found: ...` |
+| A `projectPath` outside `~\Cinnabar` | Error `Not inside the Cinnabar folder`, and nothing is read |
+| Two single files named `a.txt` from different folders, different text | The first is `new` and the second is a `conflict` |
+| Nothing is written | `files\` and `.cinnabar\` are unchanged after every call |
 
 ## Done when
-- Confirming deletes the project through Rust, and the list updates.
-- A failed delete shows its error and keeps the dialog open.
-- The files above have their comments, and no `Agents.md` rule is broken.
+- `cargo check` passes and every row above behaves as expected.
+- `delete_project` still works (delete a throwaway project).
 
 ---
+
+## Your questions in `add_project.rs`
+- **Yes, `~/Cinnabar` is the folder holding all projects.** It is not created once. `create_dir_all` makes it the first time a project is added, and every later add reuses it.
+- **`write_json` is the helper that writes a JSON file:** it writes a temporary file and then renames it, so a crash can't leave half a file. The seed files are the first JSON files a project gets. E2 and E3 will reuse it, so it will move out of `add_project.rs` at that point.
+
+Once E1 passes, E2 is `commit_import` for new files, Keep both and the batch record, plus `list_batches`. Want me to write it after you've tested E1?

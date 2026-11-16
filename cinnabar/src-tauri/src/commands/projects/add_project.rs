@@ -50,7 +50,7 @@ fn write_seed_files(root: &Path, name: &str) -> Result<(), String> {
     let metadata = root.join(".cinnabar");
     write_json(
         &metadata.join("file-version-index.json"),
-        &json!({ "schemaVersion": SCHEMA_VERSION, "files": [] }),
+        &json!({ "schemaVersion": SCHEMA_VERSION, "files": {} }),
     )?;
     write_json(
         &metadata.join("entries").join("index.json"),

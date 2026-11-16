@@ -5,10 +5,11 @@ pub mod add_project;
 pub mod delete_project;
 pub mod find_project;
 pub mod list_projects;
+pub mod validate_project_path;
 
 const PROJECTS_FOLDER: &str = "Cinnabar";
 pub const SCHEMA_VERSION: u32 = 1;
-pub const METADATA_DIRS: [&str; 4] = ["versions", "runs", "extractions", "entries"];
+pub const METADATA_DIRS: [&str; 4] = ["versions", "extractions", "batches", "entries"];
 pub const DEFAULT_PROJECT_NAME: &str = "New Project";
 
 /// The folder that holds all projects: Cinnabar inside the user's home folder.
