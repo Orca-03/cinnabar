@@ -2,6 +2,10 @@
 
 ## In Project Page
 
+- implement import functionality (read data from text files and convert it to usable data)
+- implement output (results from importing the data)
+- implement preview data
+- remove placeholder data
 
 ## Import Page
 
