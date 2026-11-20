@@ -1,5 +1,5 @@
 /**
- * Component (Shared). The "..." button that expands a truncated list.
+ * Component (Shared). The "V" button that expands a truncated list.
  *
  * @remarks
  * ### Description
@@ -19,7 +19,7 @@ export default function MoreButton({ onClick }: { onClick: () => void }) {
       aria-label="Show more"
       className="px-2 text-(color:--text-muted) hover:text-(color:--primary) cursor-pointer"
     >
-      ...
+      V
     </button>
   );
 }
