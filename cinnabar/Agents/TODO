@@ -3,8 +3,26 @@
 
 ## Import Page
 
-have frontend's StoryIndexWorkspace recieve imported files
-Need units test.
+Need units test on the import handling.
+
+Functions to do unit testing on
+
+classify_import_file
+actually screw this, just test plan_import and if it handles the input of different types of file then it works.
+
+NewFile
+AlreadyInProject
+PathConflict
+NotImportable
+
+---
+
+Make it so it drops mockdata and let it use real imported data  
+Need to map classifiedImportFile struct from rust side into ImportBatches. use mockData as a guide to 
+Actually just forget about batches for now.
+
+----
+
 
 
     Python uses extraction.py to each imported file.

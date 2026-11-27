@@ -59,7 +59,7 @@ fn plan_files_to_import(
 /// directly inside the Cinnabar folder. The planning itself runs on a separate thread, because
 /// reading and fingerprinting many large files would otherwise block the app's other commands.
 ///
-/// From JavaScript it is called as `invoke("plan_import", { paths_to_import, dropped})`.
+/// From JavaScript it is called as `invoke("plan_import", { paths_to_import})`.
 ///
 /// # Arguments
 /// * `app` - The app handle, used to find the Cinnabar folder.

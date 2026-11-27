@@ -1,7 +1,7 @@
 //! Decides what an import would do with each dropped file.
 //!
 //! `classify_import_file` looks at one file at a time and follows a fixed order of checks. A
-//! [`ImportContext `] remembers what earlier files in the same drop were planned to do, so
+//! [`ImportContext`] remembers what earlier files in the same drop were planned to do, so
 //! duplicates and path clashes inside one drop are caught as well. Nothing is written to disk here.
 
 
@@ -34,7 +34,7 @@ use super::SUPPORTED_FILE_EXTENSIONS;
 // THis is about preparing the import file. I don't like how they share too similar names though.
 // Maybe change it to something about this being in the import/drop phase?
 // Change name to ImportBatchState
-/// Everything `classify_imported_candidate` needs to remember while it plans one drop.
+/// Everything `classify_import_file` needs to remember while it plans one drop.
 pub struct ImportContext  {
     /// The project folder with links and `..` parts resolved. Used to recognise files that were
     /// dropped from inside the project.
@@ -144,7 +144,7 @@ fn build_planned_file(
 ///
 /// # Arguments
 /// * `file` - The dropped file.
-/// * `context_result` - `AlreadyInProject` or `NotImportable`.
+/// * `context_result` - `NewFile` , `AlreadyInProject` ,  `PathConflict` , `NotImportable`.
 /// * `skip_reason` - The sentence shown to the user, such as "Unsupported file type".
 ///
 /// Used by: `classify_import_file`, `classify_by_destination`
@@ -194,8 +194,6 @@ fn find_file_at_destination(
 /// * `state` - The plan, updated with what this file is planned to do.
 ///
 /// Used by: `classify_import_file`
-
-// ClassifiedImportFile
 fn classify_by_destination(
     file: &ImportCandidate,
     hash: String,
@@ -245,7 +243,7 @@ fn classify_by_destination(
 /// # Arguments
 /// * `file` - The dropped file.
 /// * `state` - The plan so far. It is updated, so the order of calls matters.
-//
+///
 /// # Returns
 /// What the import would do with the file, and why if it is skipped.
 ///

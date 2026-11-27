@@ -23,7 +23,7 @@ mod list_import_file;
 mod import_file_classified;
 
 
-// Why is this here? only classify_imported_candidates uses this.
+// Why is this here? only classify_import_files uses this.
 /// The file types that can be imported, as lowercase extensions without the dot.
 ///
 /// A file's extension is lowercased before it is compared, so `Chapter.TXT` is accepted. Anything not
