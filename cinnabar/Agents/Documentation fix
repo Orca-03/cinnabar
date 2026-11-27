@@ -9,10 +9,10 @@ Here is the rename map, then the full renamed files. Two changes go beyond cosme
 | Old | New |
 |---|---|
 | `projects/project_path.rs` | `projects/project_path_check.rs` |
-| `story_index/classify.rs` | `story_index/classify_dropped_file.rs` |
+| `story_index/classify.rs` | `story_index/classify_import_file.rs` |
 | `story_index/hashing.rs` | `story_index/content_hash.rs` |
-| `story_index/planned_file.rs` | `story_index/import_file_metadata.rs` |
-| `story_index/walk.rs` | `story_index/list_imported_files.rs` |
+| `story_index/planned_file.rs` | `story_index/import_file_classified.rs` |
+| `story_index/walk.rs` | `story_index/list_import_file.rs` |
 | `story_index/version_store.rs` | `story_index/file_version_index.rs` |
 
 **Types and fields**
@@ -20,13 +20,13 @@ Here is the rename map, then the full renamed files. Two changes go beyond cosme
 | Old | New |
 |---|---|
 | `FileStats` (`size_bytes`, `modified_ms`) | `FileSizeAndTime` (`size_in_bytes`, `modified_at_unix_ms`) |
-| `PlannedKind` | `ImportedFileState` |
+| `PlannedKind` | `ImportContextResult` |
 | `New` / `AlreadyInProject` / `Conflict` / `Unsupported` | `NewFile` / `AlreadyInProject` / `PathConflict` / `NotImportable` |
 | `PlannedFile` | `PlannedImportFile` |
 | `relative_path` / `reason` / `incoming` / `existing` | `relative_path_in_files` / `skip_reason` / `incoming_file` / `existing_file` |
-| `CollectedFile` | `DroppedFile` |
+| `CollectedFile` | `ImportCandidate` |
 | `PlanContext` | `DropPlanningState` |
-| its fields `canonical_project`, `files_root`, `known_hashes`, `planned_hashes`, `planned_destinations` | `resolved_project_folder`, `project_files_folder`, `hashes_already_in_project`, `hashes_planned_in_this_drop`, `destinations_planned_in_this_drop` |
+| its fields `canonical_project`, `files_root`, `known_hashes`, `planned_hashes`, `planned_destinations` | `resolved_project_folder`, `project_files_folder`, `hashes_already_in_project`, `hashes_planned_in_this_import`, `destinations_planned_in_this_import` |
 | `SUPPORTED_EXTENSIONS` | `SUPPORTED_FILE_EXTENSIONS` |
 
 **Functions**
@@ -39,7 +39,7 @@ Here is the rename map, then the full renamed files. Two changes go beyond cosme
 | `hash_file` | `hash_file_content` |
 | `stats_of` | `read_file_size_and_time` |
 | `is_hidden` | `is_hidden_name` |
-| `walk_folder` | `add_files_in_folder` |
+| `walk_folder` | `add_candidates_in_folder` |
 | `collect_files` | `list_files_in_dropped_path` |
 | `read_known_hashes` | `read_recorded_content_hashes` |
 | `has_supported_extension` | `has_supported_file_extension` |
@@ -47,8 +47,8 @@ Here is the rename map, then the full renamed files. Two changes go beyond cosme
 | `planned` / `skipped` | `build_planned_file` / `build_skipped_file` |
 | `existing_at_destination` | `find_file_at_destination` |
 | `classify_destination` | `classify_by_destination` |
-| `classify` | `classify_dropped_file` |
-| `plan_files` | `plan_dropped_paths` |
+| `classify` | `classify_import_file` |
+| `plan_files` | `plan_files_to_import` |
 
 `validate_project_path`, `plan_import` and the command's other argument names stay, since they were already explicit.
 
@@ -162,15 +162,15 @@ pub fn validate_project_path(root: &Path, path: &Path) -> Result<(), String> {
 pub mod plan_import;
 
 /// Decides what an import would do with each dropped file.
-mod classify_dropped_file;
+mod classify_import_file;
 /// Fingerprints a file's content.
 mod content_hash;
 /// Reads the project's record of every version of every file.
 mod file_version_index;
 /// Finds every file inside a dropped file or folder.
-mod list_imported_files;
+mod list_import_file;
 /// The data shapes sent to the frontend by the planning command.
-mod import_file_metadata;
+mod import_file_classified;
 
 /// The file types that can be imported, as lowercase extensions without the dot.
 ///
@@ -178,7 +178,7 @@ mod import_file_metadata;
 /// in this list is reported as not importable and skipped. This list is the only place that decides
 /// which types are accepted.
 ///
-/// Used by: `classify_dropped_file`
+/// Used by: `classify_import_file`
 const SUPPORTED_FILE_EXTENSIONS: [&str; 4] = ["txt", "md", "epub", "pdf"];
 ```
 
@@ -211,7 +211,7 @@ use std::path::Path;
 /// The system's error text if the file cannot be opened or read, for example because another
 /// program has locked it.
 ///
-/// Used by: `classify_dropped_file`
+/// Used by: `classify_import_file`
 pub fn hash_file_content(path: &Path) -> Result<String, String> {
     let mut file = File::open(path).map_err(|e| e.to_string())?;
     let mut hasher = Sha256::new();
@@ -220,7 +220,7 @@ pub fn hash_file_content(path: &Path) -> Result<String, String> {
 }
 ```
 
-## `commands/story_index/import_file_metadata.rs`
+## `commands/story_index/import_file_classified.rs`
 
 ```rust
 //! The data shapes that `plan_import` sends back to the frontend.
@@ -248,7 +248,7 @@ pub struct FileSizeAndTime {
 /// What an import would do with one file.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub enum ImportedFileState {
+pub enum ImportContextResult {
     /// The file's path and content are both new to the project. It would be copied in.
     NewFile,
     /// The same content is already in the project, in a saved version or earlier in this drop, or the
@@ -273,7 +273,7 @@ pub struct PlannedImportFile {
     /// Always uses `/` as the separator, even on Windows.
     pub relative_path_in_files: String,
     /// What the import would do with the file.
-    pub kind: ImportedFileState,
+    pub kind: ImportContextResult,
     /// Why the file is skipped. `Some` for `AlreadyInProject` and `NotImportable`, `None` otherwise.
     pub skip_reason: Option<String>,
     /// Size and modified time of the dropped file.
@@ -293,7 +293,7 @@ pub struct PlannedImportFile {
 /// # Returns
 /// The file's size in bytes and its modified time in milliseconds since 1970.
 ///
-/// Used by: `classify_dropped_file`
+/// Used by: `classify_import_file`
 pub fn read_file_size_and_time(path: &Path) -> FileSizeAndTime {
     let Ok(metadata) = fs::metadata(path) else {
         return FileSizeAndTime::default();
@@ -307,7 +307,7 @@ pub fn read_file_size_and_time(path: &Path) -> FileSizeAndTime {
 }
 ```
 
-## `commands/story_index/list_imported_files.rs`
+## `commands/story_index/list_import_file.rs`
 
 ```rust
 //! Finds every file inside the files and folders the user dropped.
@@ -319,7 +319,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 /// One file found inside a dropped file or folder.
-pub struct DroppedFile {
+pub struct ImportCandidate {
     /// The file's absolute path where it was dropped from.
     pub source_path: PathBuf,
     /// Where the file would sit inside the project's `files` folder, starting with the dropped
@@ -335,7 +335,7 @@ pub struct DroppedFile {
 /// # Arguments
 /// * `name` - The name of the file or folder, without its path.
 ///
-/// Used by: `add_files_in_folder`, `list_files_in_dropped_path`
+/// Used by: `add_candidates_in_folder`, `list_files_in_dropped_path`
 fn is_hidden_name(name: &str) -> bool {
     name.starts_with('.')
 }
@@ -347,7 +347,7 @@ fn is_hidden_name(name: &str) -> bool {
 /// # Arguments
 /// * `path` - The path to examine.
 ///
-/// Used by: `add_files_in_folder`, `list_files_in_dropped_path`
+/// Used by: `add_candidates_in_folder`, `list_files_in_dropped_path`
 fn is_symbolic_link_ignoring_errors(path: &Path) -> bool {
     fs::symlink_metadata(path)
         .map(|metadata| metadata.file_type().is_symlink())
@@ -371,10 +371,10 @@ fn is_symbolic_link_ignoring_errors(path: &Path) -> bool {
 /// so a plan is never based on half a folder.
 ///
 /// Used by: `list_files_in_dropped_path`
-fn add_files_in_folder(
+fn add_candidates_in_folder(
     folder: &Path,
     relative_prefix: &str,
-    found_files: &mut Vec<DroppedFile>,
+    found_files: &mut Vec<ImportCandidate>,
 ) -> Result<(), String> {
     let mut entries = fs::read_dir(folder)
         .map_err(|e| e.to_string())?
@@ -389,9 +389,9 @@ fn add_files_in_folder(
         }
         let relative_path = format!("{relative_prefix}/{name}");
         if path.is_dir() {
-            add_files_in_folder(&path, &relative_path, found_files)?;
+            add_candidates_in_folder(&path, &relative_path, found_files)?;
         } else if path.is_file() {
-            found_files.push(DroppedFile { source_path: path, relative_path_in_files: relative_path });
+            found_files.push(ImportCandidate { source_path: path, relative_path_in_files: relative_path });
         }
     }
     Ok(())
@@ -413,10 +413,10 @@ fn add_files_in_folder(
 ///
 /// # Errors
 /// "Dropped path has no name" for a path such as a drive root, "Not found: ..." if the path does not
-/// exist, or the error from `add_files_in_folder` if a folder cannot be read.
+/// exist, or the error from `add_candidates_in_folder` if a folder cannot be read.
 ///
-/// Used by: `plan_dropped_paths`
-pub fn list_files_in_dropped_path(dropped_path: &Path) -> Result<Vec<DroppedFile>, String> {
+/// Used by: `plan_files_to_import`
+pub fn list_files_in_dropped_path(dropped_path: &Path) -> Result<Vec<ImportCandidate>, String> {
     let name = dropped_path
         .file_name()
         .ok_or_else(|| "Dropped path has no name".to_string())?
@@ -427,9 +427,9 @@ pub fn list_files_in_dropped_path(dropped_path: &Path) -> Result<Vec<DroppedFile
     }
     let mut found_files = Vec::new();
     if dropped_path.is_dir() {
-        add_files_in_folder(dropped_path, &name, &mut found_files)?;
+        add_candidates_in_folder(dropped_path, &name, &mut found_files)?;
     } else if dropped_path.is_file() {
-        found_files.push(DroppedFile {
+        found_files.push(ImportCandidate {
             source_path: dropped_path.to_path_buf(),
             relative_path_in_files: name,
         });
@@ -480,7 +480,7 @@ use std::path::Path;
 /// A map from each fingerprint to the path of the first file it was recorded for. When the same
 /// content is recorded for several paths, the first one found is kept.
 ///
-/// Used by: `plan_dropped_paths`
+/// Used by: `plan_files_to_import`
 pub fn read_recorded_content_hashes(project_folder: &Path) -> HashMap<String, String> {
     let mut recorded_hashes = HashMap::new();
     let index_path = project_folder.join(".cinnabar").join("file-version-index.json");
@@ -507,12 +507,12 @@ pub fn read_recorded_content_hashes(project_folder: &Path) -> HashMap<String, St
 }
 ```
 
-## `commands/story_index/classify_dropped_file.rs`
+## `commands/story_index/classify_import_file.rs`
 
 ```rust
 //! Decides what an import would do with each dropped file.
 //!
-//! `classify_dropped_file` looks at one file at a time and follows a fixed order of checks. A
+//! `classify_import_file` looks at one file at a time and follows a fixed order of checks. A
 //! [`DropPlanningState`] remembers what earlier files in the same drop were planned to do, so
 //! duplicates and path clashes inside one drop are caught as well. Nothing is written to disk here.
 
@@ -521,13 +521,13 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use super::content_hash::hash_file_content;
-use super::list_imported_files::DroppedFile;
-use super::import_file_metadata::{
-    read_file_size_and_time, FileSizeAndTime, ImportedFileState, PlannedImportFile,
+use super::list_import_file::ImportCandidate;
+use super::import_file_classified::{
+    read_file_size_and_time, FileSizeAndTime, ImportContextResult, PlannedImportFile,
 };
 use super::SUPPORTED_FILE_EXTENSIONS;
 
-/// Everything `classify_dropped_file` needs to remember while it plans one drop.
+/// Everything `classify_import_file` needs to remember while it plans one drop.
 pub struct DropPlanningState {
     /// The project folder with links and `..` parts resolved. Used to recognise files that were
     /// dropped from inside the project.
@@ -538,11 +538,11 @@ pub struct DropPlanningState {
     hashes_already_in_project: HashMap<String, String>,
     /// Fingerprint to relative path, for files planned earlier in this drop. Catches the same
     /// content dropped twice.
-    hashes_planned_in_this_drop: HashMap<String, String>,
+    hashes_planned_in_this_import: HashMap<String, String>,
     /// Lowercase relative path to the fingerprint and size and time of the file planned there earlier
     /// in this drop. Catches two files that would land on the same path. The key is lowercase because
     /// Windows treats `Chapter.txt` and `chapter.txt` as the same path.
-    destinations_planned_in_this_drop: HashMap<String, (String, FileSizeAndTime)>,
+    destinations_planned_in_this_import: HashMap<String, (String, FileSizeAndTime)>,
 }
 
 impl DropPlanningState {
@@ -563,8 +563,8 @@ impl DropPlanningState {
             resolved_project_folder: fs::canonicalize(project_folder).map_err(|e| e.to_string())?,
             project_files_folder: project_folder.join("files"),
             hashes_already_in_project,
-            hashes_planned_in_this_drop: HashMap::new(),
-            destinations_planned_in_this_drop: HashMap::new(),
+            hashes_planned_in_this_import: HashMap::new(),
+            destinations_planned_in_this_import: HashMap::new(),
         })
     }
 }
@@ -576,7 +576,7 @@ impl DropPlanningState {
 /// # Arguments
 /// * `path` - The file to check.
 ///
-/// Used by: `classify_dropped_file`
+/// Used by: `classify_import_file`
 fn has_supported_file_extension(path: &Path) -> bool {
     path.extension()
         .and_then(|extension| extension.to_str())
@@ -593,7 +593,7 @@ fn has_supported_file_extension(path: &Path) -> bool {
 /// * `state` - The plan, which holds the resolved project folder.
 /// * `source_path` - The dropped file.
 ///
-/// Used by: `classify_dropped_file`
+/// Used by: `classify_import_file`
 fn is_file_inside_project_folder(state: &DropPlanningState, source_path: &Path) -> bool {
     fs::canonicalize(source_path)
         .map(|resolved| resolved.starts_with(&state.resolved_project_folder))
@@ -614,8 +614,8 @@ fn is_file_inside_project_folder(state: &DropPlanningState, source_path: &Path) 
 ///
 /// Used by: `build_skipped_file`, `classify_by_destination`
 fn build_planned_file(
-    file: &DroppedFile,
-    kind: ImportedFileState,
+    file: &ImportCandidate,
+    kind: ImportContextResult,
     skip_reason: Option<String>,
     existing_file: Option<FileSizeAndTime>,
 ) -> PlannedImportFile {
@@ -636,8 +636,8 @@ fn build_planned_file(
 /// * `kind` - `AlreadyInProject` or `NotImportable`.
 /// * `skip_reason` - The sentence shown to the user, such as "Unsupported file type".
 ///
-/// Used by: `classify_dropped_file`, `classify_by_destination`
-fn build_skipped_file(file: &DroppedFile, kind: ImportedFileState, skip_reason: String) -> PlannedImportFile {
+/// Used by: `classify_import_file`, `classify_by_destination`
+fn build_skipped_file(file: &ImportCandidate, kind: ImportContextResult, skip_reason: String) -> PlannedImportFile {
     build_planned_file(file, kind, Some(skip_reason), None)
 }
 
@@ -657,7 +657,7 @@ fn build_skipped_file(file: &DroppedFile, kind: ImportedFileState, skip_reason: 
 /// Used by: `classify_by_destination`
 fn find_file_at_destination(
     state: &DropPlanningState,
-    file: &DroppedFile,
+    file: &ImportCandidate,
 ) -> Option<(String, FileSizeAndTime)> {
     let destination = state.project_files_folder.join(&file.relative_path_in_files);
     if destination.is_file() {
@@ -665,7 +665,7 @@ fn find_file_at_destination(
         return Some((hash, read_file_size_and_time(&destination)));
     }
     state
-        .destinations_planned_in_this_drop
+        .destinations_planned_in_this_import
         .get(&file.relative_path_in_files.to_lowercase())
         .cloned()
 }
@@ -683,33 +683,33 @@ fn find_file_at_destination(
 /// * `hash` - The file's fingerprint.
 /// * `state` - The plan, updated with what this file is planned to do.
 ///
-/// Used by: `classify_dropped_file`
+/// Used by: `classify_import_file`
 fn classify_by_destination(
-    file: &DroppedFile,
+    file: &ImportCandidate,
     hash: String,
     state: &mut DropPlanningState,
 ) -> PlannedImportFile {
     match find_file_at_destination(state, file) {
         None => {
             state
-                .hashes_planned_in_this_drop
+                .hashes_planned_in_this_import
                 .insert(hash.clone(), file.relative_path_in_files.clone());
-            state.destinations_planned_in_this_drop.insert(
+            state.destinations_planned_in_this_import.insert(
                 file.relative_path_in_files.to_lowercase(),
                 (hash, read_file_size_and_time(&file.source_path)),
             );
-            build_planned_file(file, ImportedFileState::NewFile, None, None)
+            build_planned_file(file, ImportContextResult::NewFile, None, None)
         }
         Some((existing_hash, _)) if existing_hash == hash => build_skipped_file(
             file,
-            ImportedFileState::AlreadyInProject,
+            ImportContextResult::AlreadyInProject,
             format!("Already in project at {}", file.relative_path_in_files),
         ),
         Some((_, existing_file)) => {
             state
-                .hashes_planned_in_this_drop
+                .hashes_planned_in_this_import
                 .insert(hash, file.relative_path_in_files.clone());
-            build_planned_file(file, ImportedFileState::PathConflict, None, Some(existing_file))
+            build_planned_file(file, ImportContextResult::PathConflict, None, Some(existing_file))
         }
     }
 }
@@ -737,25 +737,25 @@ fn classify_by_destination(
 /// # Returns
 /// What the import would do with the file, and why if it is skipped.
 ///
-/// Used by: `plan_dropped_paths`
-pub fn classify_dropped_file(file: &DroppedFile, state: &mut DropPlanningState) -> PlannedImportFile {
+/// Used by: `plan_files_to_import`
+pub fn classify_import_file(file: &ImportCandidate, state: &mut DropPlanningState) -> PlannedImportFile {
     let source_path = file.source_path.as_path();
     if is_file_inside_project_folder(state, source_path) {
         return build_skipped_file(
             file,
-            ImportedFileState::NotImportable,
+            ImportContextResult::NotImportable,
             "Already inside the project".into(),
         );
     }
     if !has_supported_file_extension(source_path) {
-        return build_skipped_file(file, ImportedFileState::NotImportable, "Unsupported file type".into());
+        return build_skipped_file(file, ImportContextResult::NotImportable, "Unsupported file type".into());
     }
     let hash = match hash_file_content(source_path) {
         Ok(hash) => hash,
         Err(error) => {
             return build_skipped_file(
                 file,
-                ImportedFileState::NotImportable,
+                ImportContextResult::NotImportable,
                 format!("Could not read file: {error}"),
             )
         }
@@ -763,14 +763,14 @@ pub fn classify_dropped_file(file: &DroppedFile, state: &mut DropPlanningState) 
     if let Some(path) = state.hashes_already_in_project.get(&hash) {
         return build_skipped_file(
             file,
-            ImportedFileState::AlreadyInProject,
+            ImportContextResult::AlreadyInProject,
             format!("Already in project at {path}"),
         );
     }
-    if let Some(path) = state.hashes_planned_in_this_drop.get(&hash) {
+    if let Some(path) = state.hashes_planned_in_this_import.get(&hash) {
         return build_skipped_file(
             file,
-            ImportedFileState::AlreadyInProject,
+            ImportContextResult::AlreadyInProject,
             format!("Already in this drop at {path}"),
         );
     }
@@ -789,10 +789,10 @@ pub fn classify_dropped_file(file: &DroppedFile, state: &mut DropPlanningState) 
 use std::path::Path;
 use tauri::AppHandle;
 
-use super::classify_dropped_file::{classify_dropped_file, DropPlanningState};
+use super::classify_import_file::{classify_import_file, DropPlanningState};
 use super::file_version_index::read_recorded_content_hashes;
-use super::list_imported_files::list_files_in_dropped_path;
-use super::import_file_metadata::PlannedImportFile;
+use super::list_import_file::list_files_in_dropped_path;
+use super::import_file_classified::PlannedImportFile;
 use crate::commands::projects::project_path_check::validate_project_path;
 use crate::commands::projects::projects_root;
 
@@ -805,7 +805,7 @@ use crate::commands::projects::projects_root;
 ///
 /// # Arguments
 /// * `project_folder` - The project folder, already validated.
-/// * `dropped_paths` - The dropped files and folders.
+/// * `paths_to_import` - The dropped files and folders.
 ///
 /// # Returns
 /// One `PlannedImportFile` for each file found.
@@ -815,18 +815,18 @@ use crate::commands::projects::projects_root;
 /// cannot be read. No partial plan is returned.
 ///
 /// Used by: `plan_import`
-fn plan_dropped_paths(
+fn plan_files_to_import(
     project_folder: &Path,
-    dropped_paths: &[String],
+    paths_to_import: &[String],
 ) -> Result<Vec<PlannedImportFile>, String> {
     let mut state = DropPlanningState::new(
         project_folder,
         read_recorded_content_hashes(project_folder),
     )?;
     let mut planned_files = Vec::new();
-    for dropped_path in dropped_paths {
+    for dropped_path in paths_to_import {
         for file in list_files_in_dropped_path(Path::new(dropped_path))? {
-            planned_files.push(classify_dropped_file(&file, &mut state));
+            planned_files.push(classify_import_file(&file, &mut state));
         }
     }
     Ok(planned_files)
@@ -847,24 +847,24 @@ fn plan_dropped_paths(
 /// # Arguments
 /// * `app` - The app handle, used to find the Cinnabar folder.
 /// * `project_path` - The absolute path of the project folder.
-/// * `dropped_paths` - The absolute paths of the dropped files and folders.
+/// * `paths_to_import` - The absolute paths of the dropped files and folders.
 ///
 /// # Returns
 /// One `PlannedImportFile` for each file found in the dropped paths.
 ///
 /// # Errors
 /// The messages from `validate_project_path` for a bad project path, or the error from
-/// `plan_dropped_paths` for a dropped path that cannot be read.
+/// `plan_files_to_import` for a dropped path that cannot be read.
 #[tauri::command]
 pub async fn plan_import(
     app: AppHandle,
     project_path: String,
-    dropped_paths: Vec<String>,
+    paths_to_import: Vec<String>,
 ) -> Result<Vec<PlannedImportFile>, String> {
     let root = projects_root(&app)?;
     validate_project_path(&root, Path::new(&project_path))?;
     tauri::async_runtime::spawn_blocking(move || {
-        plan_dropped_paths(Path::new(&project_path), &dropped_paths)
+        plan_files_to_import(Path::new(&project_path), &paths_to_import)
     })
     .await
     .map_err(|e| e.to_string())?

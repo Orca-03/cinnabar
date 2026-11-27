@@ -24,7 +24,7 @@ use std::path::Path;
 /// The system's error text if the file cannot be opened or read, for example because another
 /// program has locked it.
 ///
-/// Used by: `classify_dropped_file`
+/// Used by: `classify_import_file`
 pub fn hash_file_content(path: &Path) -> Result<String, String> {
     let mut file = File::open(path).map_err(|e| e.to_string())?;
     let mut hasher = Sha256::new();

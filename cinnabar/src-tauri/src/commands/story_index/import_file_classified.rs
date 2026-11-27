@@ -32,7 +32,7 @@ impl FileSizeAndTime {
     /// # Returns
     /// The file's size in bytes and its modified time in milliseconds since 1970.
     ///
-    /// Used by: `classify_dropped_file`
+    /// Used by: `classify_import_file`
     pub fn read_from(path: &Path) -> Self {
         let Ok(metadata) = fs::metadata(path) else {
             return FileSizeAndTime::default();
@@ -50,7 +50,7 @@ impl FileSizeAndTime {
 /// What an import would do with one file.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub enum ImportedFileState {
+pub enum ImportContextResult {
     /// The file's path and content are both new to the project. It would be copied in.
     NewFile,
     /// The same content is already in the project, in a saved version or earlier in this drop, or the
@@ -67,7 +67,7 @@ pub enum ImportedFileState {
 /// One dropped file and what an import would do with it.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct FileImportAction {
+pub struct ClassifiedImportFile {
     /// The file's absolute path where the user dropped it from, exactly as the system gave it.
     pub source_path: String,
     /// Where the file would sit inside the project's `files` folder. A dropped folder keeps its own
@@ -75,7 +75,7 @@ pub struct FileImportAction {
     /// Always uses `/` as the separator, even on Windows.
     pub relative_path_in_files: String,
     /// State of the file NewFile, AlreadyInProject, PathConflict.
-    pub kind: ImportedFileState,
+    pub context_result: ImportContextResult,
     /// Why the file is skipped. `Some` for `AlreadyInProject` and `NotImportable`, `None` otherwise.
     pub skip_reason: Option<String>,
     /// Size and modified time of the dropped file.

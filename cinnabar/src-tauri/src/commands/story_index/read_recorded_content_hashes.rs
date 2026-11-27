@@ -35,7 +35,7 @@ use std::path::Path;
 /// A map from each fingerprint to the path of the first file it was recorded for. When the same
 /// content is recorded for several paths, the first one found is kept.
 ///
-/// Used by: `plan_dropped_paths`
+/// Used by: `plan_files_to_import`
 pub fn read_recorded_content_hashes(project_folder: &Path) -> HashMap<String, String> {
     let mut recorded_hashes = HashMap::new();
     let index_path = project_folder.join(".cinnabar").join("file-version-index.json");

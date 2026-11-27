@@ -1,6 +1,6 @@
 //! Decides what an import would do with each dropped file.
 //!
-//! `classify_dropped_file` looks at one file at a time and follows a fixed order of checks. A
+//! `classify_import_file` looks at one file at a time and follows a fixed order of checks. A
 //! [`ImportContext `] remembers what earlier files in the same drop were planned to do, so
 //! duplicates and path clashes inside one drop are caught as well. Nothing is written to disk here.
 
@@ -23,18 +23,18 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use super::hash_file_content::hash_file_content;
-use super::list_imported_files::DroppedFile;
-use super::import_file_metadata::{
-    FileSizeAndTime, ImportedFileState, FileImportAction,
+use super::list_import_file::ImportCandidate;
+use super::import_file_classified::{
+    FileSizeAndTime, ImportContextResult, ClassifiedImportFile,
 };
 use super::SUPPORTED_FILE_EXTENSIONS;
 
-// Why does this have the same data as the one found in import_file_metadata.rs
+// Why does this have the same data as the one found in import_file_classified.rs
 // I mean one is data in what to do with the import file.
 // THis is about preparing the import file. I don't like how they share too similar names though.
 // Maybe change it to something about this being in the import/drop phase?
 // Change name to ImportBatchState
-/// Everything `classify_imported_file` needs to remember while it plans one drop.
+/// Everything `classify_imported_candidate` needs to remember while it plans one drop.
 pub struct ImportContext  {
     /// The project folder with links and `..` parts resolved. Used to recognise files that were
     /// dropped from inside the project.
@@ -45,12 +45,12 @@ pub struct ImportContext  {
     hashes_already_in_project: HashMap<String, String>,
     /// Fingerprint to relative path, for files also imported earlier in the same batch drop. Catches the same
     /// content dropped twice.
-    hashes_planned_in_this_drop: HashMap<String, String>,
+    hashes_planned_in_this_import: HashMap<String, String>,
     /// Lowercase relative path to the fingerprint and size and time of the file planned there earlier
     /// in this drop. Catches two files that would land on the same path. The key is lowercase because
     /// Windows treats `Chapter.txt` and `chapter.txt` as the same path. 
     /// Required since some files have different content but the same name. 
-    destinations_planned_in_this_drop: HashMap<String, (String, FileSizeAndTime)>,
+    destinations_planned_in_this_import: HashMap<String, (String, FileSizeAndTime)>,
 }
 
 
@@ -74,8 +74,8 @@ impl ImportContext {
             resolved_project_folder: fs::canonicalize(project_folder).map_err(|e| e.to_string())?,
             project_files_folder: project_folder.join("files"),
             hashes_already_in_project,
-            hashes_planned_in_this_drop: HashMap::new(),
-            destinations_planned_in_this_drop: HashMap::new(),
+            hashes_planned_in_this_import: HashMap::new(),
+            destinations_planned_in_this_import: HashMap::new(),
         })
     }
 }
@@ -87,7 +87,7 @@ impl ImportContext {
 /// # Arguments
 /// * `path` - The file to check.
 ///
-/// Used by: `classify_dropped_file`
+/// Used by: `classify_import_file`
 fn has_supported_file_extension(path: &Path) -> bool {
     path.extension()
         .and_then(|extension| extension.to_str())
@@ -104,7 +104,7 @@ fn has_supported_file_extension(path: &Path) -> bool {
 /// * `state` - The plan, which holds the resolved project folder.
 /// * `source_path` - The dropped file.
 ///
-/// Used by: `classify_dropped_file`
+/// Used by: `classify_import_file`
 fn is_file_inside_project_folder(state: &ImportContext, source_path: &Path) -> bool {
     fs::canonicalize(source_path)
         .map(|resolved| resolved.starts_with(&state.resolved_project_folder))
@@ -115,25 +115,25 @@ fn is_file_inside_project_folder(state: &ImportContext, source_path: &Path) -> b
 ///
 /// # Arguments
 /// * `file` - The dropped file.
-/// * `kind` - What the import would do with it.
+/// * `context_result` - What the import would do with it.
 /// * `skip_reason` - Why it is skipped, or `None`.
 /// * `existing_file` - The size and time of the file already at the destination, for a path
 ///   conflict, or `None`.
 ///
 /// # Returns
-/// `FileImportAction` with the dropped file's own size and time filled in.
+/// `ClassifiedImportFile` with the dropped file's own size and time filled in.
 ///
 /// Used by: `build_skipped_file`, `classify_by_destination`
 fn build_planned_file(
-    file: &DroppedFile,
-    kind: ImportedFileState,
+    file: &ImportCandidate,
+    context_result: ImportContextResult,
     skip_reason: Option<String>,
     existing_file: Option<FileSizeAndTime>,
-) -> FileImportAction {
-    FileImportAction {
+) -> ClassifiedImportFile {
+    ClassifiedImportFile {
         source_path: file.source_path.to_string_lossy().into_owned(),
         relative_path_in_files: file.relative_path_in_files.clone(),
-        kind,
+       context_result,
         skip_reason,
         incoming_file: FileSizeAndTime::read_from(&file.source_path),
         existing_file,
@@ -144,12 +144,12 @@ fn build_planned_file(
 ///
 /// # Arguments
 /// * `file` - The dropped file.
-/// * `kind` - `AlreadyInProject` or `NotImportable`.
+/// * `context_result` - `AlreadyInProject` or `NotImportable`.
 /// * `skip_reason` - The sentence shown to the user, such as "Unsupported file type".
 ///
-/// Used by: `classify_dropped_file`, `classify_by_destination`
-fn build_skipped_file(file: &DroppedFile, kind: ImportedFileState, skip_reason: String) -> FileImportAction {
-    build_planned_file(file, kind, Some(skip_reason), None)
+/// Used by: `classify_import_file`, `classify_by_destination`
+fn build_skipped_file(file: &ImportCandidate, context_result: ImportContextResult, skip_reason: String) -> ClassifiedImportFile {
+    build_planned_file(file, context_result, Some(skip_reason), None)
 }
 /// Finds what already sits at a file's destination, on disk or earlier in this drop.
 ///
@@ -167,7 +167,7 @@ fn build_skipped_file(file: &DroppedFile, kind: ImportedFileState, skip_reason: 
 /// Used by: `classify_by_destination`
 fn find_file_at_destination(
     state: &ImportContext ,
-    file: &DroppedFile,
+    file: &ImportCandidate,
 ) -> Option<(String, FileSizeAndTime)> {
     let destination = state.project_files_folder.join(&file.relative_path_in_files);
     if destination.is_file() {
@@ -175,7 +175,7 @@ fn find_file_at_destination(
         return Some((hash, FileSizeAndTime::read_from(&destination)));
     }
     state
-        .destinations_planned_in_this_drop
+        .destinations_planned_in_this_import
         .get(&file.relative_path_in_files.to_lowercase())
         .cloned()
 }
@@ -193,35 +193,35 @@ fn find_file_at_destination(
 /// * `hash` - The file's fingerprint.
 /// * `state` - The plan, updated with what this file is planned to do.
 ///
-/// Used by: `classify_dropped_file`
+/// Used by: `classify_import_file`
 
-// FileImportAction
+// ClassifiedImportFile
 fn classify_by_destination(
-    file: &DroppedFile,
+    file: &ImportCandidate,
     hash: String,
     state: &mut ImportContext ,
-) -> FileImportAction {
+) -> ClassifiedImportFile {
     match find_file_at_destination(state, file) {
         None => {
             state
-                .hashes_planned_in_this_drop
+                .hashes_planned_in_this_import
                 .insert(hash.clone(), file.relative_path_in_files.clone());
-            state.destinations_planned_in_this_drop.insert(
+            state.destinations_planned_in_this_import.insert(
                 file.relative_path_in_files.to_lowercase(),
                 (hash, FileSizeAndTime::read_from(&file.source_path)),
             );
-            build_planned_file(file, ImportedFileState::NewFile, None, None)
+            build_planned_file(file, ImportContextResult::NewFile, None, None)
         }
         Some((existing_hash, _)) if existing_hash == hash => build_skipped_file(
             file,
-            ImportedFileState::AlreadyInProject,
+            ImportContextResult::AlreadyInProject,
             format!("Already in project at {}", file.relative_path_in_files),
         ),
         Some((_, existing_file)) => {
             state
-                .hashes_planned_in_this_drop
+                .hashes_planned_in_this_import
                 .insert(hash, file.relative_path_in_files.clone());
-            build_planned_file(file, ImportedFileState::PathConflict, None, Some(existing_file))
+            build_planned_file(file, ImportContextResult::PathConflict, None, Some(existing_file))
         }
     }
 }
@@ -249,25 +249,25 @@ fn classify_by_destination(
 /// # Returns
 /// What the import would do with the file, and why if it is skipped.
 ///
-/// Used by: `plan_dropped_paths`
-pub fn classify_dropped_file(file: &DroppedFile, state: &mut ImportContext) -> FileImportAction {
+/// Used by: `plan_files_to_import`
+pub fn classify_import_file(file: &ImportCandidate, state: &mut ImportContext) -> ClassifiedImportFile {
     let source_path = file.source_path.as_path();
     if is_file_inside_project_folder(state, source_path) {
         return build_skipped_file(
             file,
-            ImportedFileState::NotImportable,
+            ImportContextResult::NotImportable,
             "Already inside the project".into(),
         );
     }
     if !has_supported_file_extension(source_path) {
-        return build_skipped_file(file, ImportedFileState::NotImportable, "Unsupported file type".into());
+        return build_skipped_file(file, ImportContextResult::NotImportable, "Unsupported file type".into());
     }
     let hash = match hash_file_content(source_path) {
         Ok(hash) => hash,
         Err(error) => {
             return build_skipped_file(
                 file,
-                ImportedFileState::NotImportable,
+                ImportContextResult::NotImportable,
                 format!("Could not read file: {error}"),
             )
         }
@@ -275,14 +275,14 @@ pub fn classify_dropped_file(file: &DroppedFile, state: &mut ImportContext) -> F
     if let Some(path) = state.hashes_already_in_project.get(&hash) {
         return build_skipped_file(
             file,
-            ImportedFileState::AlreadyInProject,
+            ImportContextResult::AlreadyInProject,
             format!("Already in project at {path}"),
         );
     }
-    if let Some(path) = state.hashes_planned_in_this_drop.get(&hash) {
+    if let Some(path) = state.hashes_planned_in_this_import.get(&hash) {
         return build_skipped_file(
             file,
-            ImportedFileState::AlreadyInProject,
+            ImportContextResult::AlreadyInProject,
             format!("Already in this drop at {path}"),
         );
     }

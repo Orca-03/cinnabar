@@ -7,7 +7,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 /// One file found inside a dropped file or folder.
-pub struct DroppedFile {
+pub struct ImportCandidate {
     /// The file's absolute path where it was dropped from.
     pub source_path: PathBuf,
     /// Where the file would sit inside the project's `files` folder, starting with the dropped
@@ -23,7 +23,7 @@ pub struct DroppedFile {
 /// # Arguments
 /// * `name` - The name of the file or folder, without its path.
 ///
-/// Used by: `add_files_in_folder`, `list_imported_files`
+/// Used by: `add_candidates_in_folder`, `list_import_file`
 fn is_hidden_name(name: &str) -> bool {
     name.starts_with('.')
 }
@@ -35,7 +35,7 @@ fn is_hidden_name(name: &str) -> bool {
 /// # Arguments
 /// * `path` - The path to examine.
 ///
-/// Used by: `add_files_in_folder`, `list_imported_files`
+/// Used by: `add_candidates_in_folder`, `list_import_file`
 fn is_symbolic_link_ignoring_errors(path: &Path) -> bool {
     fs::symlink_metadata(path)
         .map(|metadata| metadata.file_type().is_symlink())
@@ -58,11 +58,11 @@ fn is_symbolic_link_ignoring_errors(path: &Path) -> bool {
 /// The system's error text if the folder cannot be read. One unreadable folder stops the whole walk,
 /// so a plan is never based on half a folder.
 ///
-/// Used by: `list_imported_files`
-fn add_files_in_folder(
+/// Used by: `list_import_file`
+fn add_candidates_in_folder(
     folder: &Path,
     relative_prefix: &str,
-    found_files: &mut Vec<DroppedFile>,
+    found_files: &mut Vec<ImportCandidate>,
 ) -> Result<(), String> {
     let mut entries = fs::read_dir(folder)
         .map_err(|e| e.to_string())?
@@ -77,9 +77,9 @@ fn add_files_in_folder(
         }
         let relative_path = format!("{relative_prefix}/{name}");
         if path.is_dir() {
-            add_files_in_folder(&path, &relative_path, found_files)?;
+            add_candidates_in_folder(&path, &relative_path, found_files)?;
         } else if path.is_file() {
-            found_files.push(DroppedFile { source_path: path, relative_path_in_files: relative_path });
+            found_files.push(ImportCandidate { source_path: path, relative_path_in_files: relative_path });
         }
     }
     Ok(())
@@ -101,10 +101,10 @@ fn add_files_in_folder(
 ///
 /// # Errors
 /// "Dropped path has no name" for a path such as a drive root, "Not found: ..." if the path does not
-/// exist, or the error from `add_files_in_folder` if a folder cannot be read.
+/// exist, or the error from `add_candidates_in_folder` if a folder cannot be read.
 ///
-/// Used by: `plan_dropped_paths`
-pub fn list_imported_files(dropped_path: &Path) -> Result<Vec<DroppedFile>, String> {
+/// Used by: `plan_files_to_import`
+pub fn list_import_file(dropped_path: &Path) -> Result<Vec<ImportCandidate>, String> {
     let name = dropped_path
         .file_name()
         .ok_or_else(|| "Dropped path has no name".to_string())?
@@ -115,9 +115,9 @@ pub fn list_imported_files(dropped_path: &Path) -> Result<Vec<DroppedFile>, Stri
     }
     let mut found_files = Vec::new();
     if dropped_path.is_dir() {
-        add_files_in_folder(dropped_path, &name, &mut found_files)?;
+        add_candidates_in_folder(dropped_path, &name, &mut found_files)?;
     } else if dropped_path.is_file() {
-        found_files.push(DroppedFile {
+        found_files.push(ImportCandidate {
             source_path: dropped_path.to_path_buf(),
             relative_path_in_files: name,
         });
