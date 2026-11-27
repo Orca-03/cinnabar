@@ -11,8 +11,8 @@ Here is the rename map, then the full renamed files. Two changes go beyond cosme
 | `projects/project_path.rs` | `projects/project_path_check.rs` |
 | `story_index/classify.rs` | `story_index/classify_dropped_file.rs` |
 | `story_index/hashing.rs` | `story_index/content_hash.rs` |
-| `story_index/planned_file.rs` | `story_index/planned_import_file.rs` |
-| `story_index/walk.rs` | `story_index/list_dropped_files.rs` |
+| `story_index/planned_file.rs` | `story_index/import_file_metadata.rs` |
+| `story_index/walk.rs` | `story_index/list_imported_files.rs` |
 | `story_index/version_store.rs` | `story_index/file_version_index.rs` |
 
 **Types and fields**
@@ -20,7 +20,7 @@ Here is the rename map, then the full renamed files. Two changes go beyond cosme
 | Old | New |
 |---|---|
 | `FileStats` (`size_bytes`, `modified_ms`) | `FileSizeAndTime` (`size_in_bytes`, `modified_at_unix_ms`) |
-| `PlannedKind` | `PlannedFileKind` |
+| `PlannedKind` | `ImportedFileState` |
 | `New` / `AlreadyInProject` / `Conflict` / `Unsupported` | `NewFile` / `AlreadyInProject` / `PathConflict` / `NotImportable` |
 | `PlannedFile` | `PlannedImportFile` |
 | `relative_path` / `reason` / `incoming` / `existing` | `relative_path_in_files` / `skip_reason` / `incoming_file` / `existing_file` |
@@ -56,8 +56,6 @@ Here is the rename map, then the full renamed files. Two changes go beyond cosme
 
 ```rust
 //! Checks that a path really is a Cinnabar project folder.
-//!
-//! The project path always arrives from the webview, which cannot be trusted to send a safe value.
 //! Every command that reads or changes a project calls [`validate_project_path`] first, so a wrong
 //! or hostile path is refused before any file is touched.
 
@@ -170,9 +168,9 @@ mod content_hash;
 /// Reads the project's record of every version of every file.
 mod file_version_index;
 /// Finds every file inside a dropped file or folder.
-mod list_dropped_files;
+mod list_imported_files;
 /// The data shapes sent to the frontend by the planning command.
-mod planned_import_file;
+mod import_file_metadata;
 
 /// The file types that can be imported, as lowercase extensions without the dot.
 ///
@@ -222,7 +220,7 @@ pub fn hash_file_content(path: &Path) -> Result<String, String> {
 }
 ```
 
-## `commands/story_index/planned_import_file.rs`
+## `commands/story_index/import_file_metadata.rs`
 
 ```rust
 //! The data shapes that `plan_import` sends back to the frontend.
@@ -250,7 +248,7 @@ pub struct FileSizeAndTime {
 /// What an import would do with one file.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub enum PlannedFileKind {
+pub enum ImportedFileState {
     /// The file's path and content are both new to the project. It would be copied in.
     NewFile,
     /// The same content is already in the project, in a saved version or earlier in this drop, or the
@@ -275,7 +273,7 @@ pub struct PlannedImportFile {
     /// Always uses `/` as the separator, even on Windows.
     pub relative_path_in_files: String,
     /// What the import would do with the file.
-    pub kind: PlannedFileKind,
+    pub kind: ImportedFileState,
     /// Why the file is skipped. `Some` for `AlreadyInProject` and `NotImportable`, `None` otherwise.
     pub skip_reason: Option<String>,
     /// Size and modified time of the dropped file.
@@ -309,7 +307,7 @@ pub fn read_file_size_and_time(path: &Path) -> FileSizeAndTime {
 }
 ```
 
-## `commands/story_index/list_dropped_files.rs`
+## `commands/story_index/list_imported_files.rs`
 
 ```rust
 //! Finds every file inside the files and folders the user dropped.
@@ -523,9 +521,9 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use super::content_hash::hash_file_content;
-use super::list_dropped_files::DroppedFile;
-use super::planned_import_file::{
-    read_file_size_and_time, FileSizeAndTime, PlannedFileKind, PlannedImportFile,
+use super::list_imported_files::DroppedFile;
+use super::import_file_metadata::{
+    read_file_size_and_time, FileSizeAndTime, ImportedFileState, PlannedImportFile,
 };
 use super::SUPPORTED_FILE_EXTENSIONS;
 
@@ -617,7 +615,7 @@ fn is_file_inside_project_folder(state: &DropPlanningState, source_path: &Path) 
 /// Used by: `build_skipped_file`, `classify_by_destination`
 fn build_planned_file(
     file: &DroppedFile,
-    kind: PlannedFileKind,
+    kind: ImportedFileState,
     skip_reason: Option<String>,
     existing_file: Option<FileSizeAndTime>,
 ) -> PlannedImportFile {
@@ -639,7 +637,7 @@ fn build_planned_file(
 /// * `skip_reason` - The sentence shown to the user, such as "Unsupported file type".
 ///
 /// Used by: `classify_dropped_file`, `classify_by_destination`
-fn build_skipped_file(file: &DroppedFile, kind: PlannedFileKind, skip_reason: String) -> PlannedImportFile {
+fn build_skipped_file(file: &DroppedFile, kind: ImportedFileState, skip_reason: String) -> PlannedImportFile {
     build_planned_file(file, kind, Some(skip_reason), None)
 }
 
@@ -700,18 +698,18 @@ fn classify_by_destination(
                 file.relative_path_in_files.to_lowercase(),
                 (hash, read_file_size_and_time(&file.source_path)),
             );
-            build_planned_file(file, PlannedFileKind::NewFile, None, None)
+            build_planned_file(file, ImportedFileState::NewFile, None, None)
         }
         Some((existing_hash, _)) if existing_hash == hash => build_skipped_file(
             file,
-            PlannedFileKind::AlreadyInProject,
+            ImportedFileState::AlreadyInProject,
             format!("Already in project at {}", file.relative_path_in_files),
         ),
         Some((_, existing_file)) => {
             state
                 .hashes_planned_in_this_drop
                 .insert(hash, file.relative_path_in_files.clone());
-            build_planned_file(file, PlannedFileKind::PathConflict, None, Some(existing_file))
+            build_planned_file(file, ImportedFileState::PathConflict, None, Some(existing_file))
         }
     }
 }
@@ -745,19 +743,19 @@ pub fn classify_dropped_file(file: &DroppedFile, state: &mut DropPlanningState) 
     if is_file_inside_project_folder(state, source_path) {
         return build_skipped_file(
             file,
-            PlannedFileKind::NotImportable,
+            ImportedFileState::NotImportable,
             "Already inside the project".into(),
         );
     }
     if !has_supported_file_extension(source_path) {
-        return build_skipped_file(file, PlannedFileKind::NotImportable, "Unsupported file type".into());
+        return build_skipped_file(file, ImportedFileState::NotImportable, "Unsupported file type".into());
     }
     let hash = match hash_file_content(source_path) {
         Ok(hash) => hash,
         Err(error) => {
             return build_skipped_file(
                 file,
-                PlannedFileKind::NotImportable,
+                ImportedFileState::NotImportable,
                 format!("Could not read file: {error}"),
             )
         }
@@ -765,14 +763,14 @@ pub fn classify_dropped_file(file: &DroppedFile, state: &mut DropPlanningState) 
     if let Some(path) = state.hashes_already_in_project.get(&hash) {
         return build_skipped_file(
             file,
-            PlannedFileKind::AlreadyInProject,
+            ImportedFileState::AlreadyInProject,
             format!("Already in project at {path}"),
         );
     }
     if let Some(path) = state.hashes_planned_in_this_drop.get(&hash) {
         return build_skipped_file(
             file,
-            PlannedFileKind::AlreadyInProject,
+            ImportedFileState::AlreadyInProject,
             format!("Already in this drop at {path}"),
         );
     }
@@ -793,8 +791,8 @@ use tauri::AppHandle;
 
 use super::classify_dropped_file::{classify_dropped_file, DropPlanningState};
 use super::file_version_index::read_recorded_content_hashes;
-use super::list_dropped_files::list_files_in_dropped_path;
-use super::planned_import_file::PlannedImportFile;
+use super::list_imported_files::list_files_in_dropped_path;
+use super::import_file_metadata::PlannedImportFile;
 use crate::commands::projects::project_path_check::validate_project_path;
 use crate::commands::projects::projects_root;
 

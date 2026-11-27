@@ -12,16 +12,18 @@
 pub mod plan_import;
 
 /// Decides what an import would do with each dropped file.
-mod classify_dropped_file;
+mod classify_imported_file;
 /// Fingerprints a file's content.
 mod hash_file_content;
 /// Reads the project's record of every version of every file.
 mod read_recorded_content_hashes;
 /// Finds every file inside a dropped file or folder.
-mod list_dropped_files;
+mod list_imported_files;
 /// The data shapes sent to the frontend by the planning command.
-mod planned_import_file;
+mod import_file_metadata;
 
+
+// Why is this here? only classify_imported_files uses this.
 /// The file types that can be imported, as lowercase extensions without the dot.
 ///
 /// A file's extension is lowercased before it is compared, so `Chapter.TXT` is accepted. Anything not

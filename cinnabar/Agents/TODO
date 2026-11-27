@@ -1,14 +1,11 @@
 # Do not implement without permission
 
-## In Project Page
-
-Implement user's ability to Delete projects. 
 
 ## Import Page
 
 have frontend's StoryIndexWorkspace recieve imported files
+Need units test.
 
-    Have not decided how imports would be organized yet. (date or extraction runs?)
 
     Python uses extraction.py to each imported file.
     This creates multiple JSONs of all extracted terms one for each file.

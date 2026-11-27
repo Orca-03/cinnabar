@@ -23,7 +23,7 @@ pub struct DroppedFile {
 /// # Arguments
 /// * `name` - The name of the file or folder, without its path.
 ///
-/// Used by: `add_files_in_folder`, `list_dropped_files`
+/// Used by: `add_files_in_folder`, `list_imported_files`
 fn is_hidden_name(name: &str) -> bool {
     name.starts_with('.')
 }
@@ -35,7 +35,7 @@ fn is_hidden_name(name: &str) -> bool {
 /// # Arguments
 /// * `path` - The path to examine.
 ///
-/// Used by: `add_files_in_folder`, `list_dropped_files`
+/// Used by: `add_files_in_folder`, `list_imported_files`
 fn is_symbolic_link_ignoring_errors(path: &Path) -> bool {
     fs::symlink_metadata(path)
         .map(|metadata| metadata.file_type().is_symlink())
@@ -58,7 +58,7 @@ fn is_symbolic_link_ignoring_errors(path: &Path) -> bool {
 /// The system's error text if the folder cannot be read. One unreadable folder stops the whole walk,
 /// so a plan is never based on half a folder.
 ///
-/// Used by: `list_dropped_files`
+/// Used by: `list_imported_files`
 fn add_files_in_folder(
     folder: &Path,
     relative_prefix: &str,
@@ -104,7 +104,7 @@ fn add_files_in_folder(
 /// exist, or the error from `add_files_in_folder` if a folder cannot be read.
 ///
 /// Used by: `plan_dropped_paths`
-pub fn list_dropped_files(dropped_path: &Path) -> Result<Vec<DroppedFile>, String> {
+pub fn list_imported_files(dropped_path: &Path) -> Result<Vec<DroppedFile>, String> {
     let name = dropped_path
         .file_name()
         .ok_or_else(|| "Dropped path has no name".to_string())?

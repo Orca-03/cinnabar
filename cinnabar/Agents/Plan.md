@@ -1,4 +1,4 @@
-The plan is below. Your real code changed a few things:
+  The plan is below. Your real code changed a few things:
 - **`file-version-index.json` is seeded with `"files": []`** (a list), but the design keys it by path (an object). E1 reads both shapes, and a one-line change makes new projects seed `{}`.
 - **`METADATA_DIRS` still says `runs`.** It becomes `batches`. Existing projects keep their old `runs/` folder, which is harmless.
 - **`validate_project_path` is private in `delete_project.rs`.** It moves to `projects/project_path.rs` so both commands share it, and `delete_project` behaves the same.

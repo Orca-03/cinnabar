@@ -46,10 +46,11 @@ impl FileSizeAndTime {
     }
 }
 
+// Might need to rename the enum properties to differentiate from ImportContext
 /// What an import would do with one file.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub enum PlannedFileKind {
+pub enum ImportedFileState {
     /// The file's path and content are both new to the project. It would be copied in.
     NewFile,
     /// The same content is already in the project, in a saved version or earlier in this drop, or the
@@ -66,15 +67,15 @@ pub enum PlannedFileKind {
 /// One dropped file and what an import would do with it.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PlannedImportFile {
+pub struct FileImportAction {
     /// The file's absolute path where the user dropped it from, exactly as the system gave it.
     pub source_path: String,
     /// Where the file would sit inside the project's `files` folder. A dropped folder keeps its own
     /// name at the start (`Harry Potter/Chapter 1.txt`), and a single dropped file is just its name.
     /// Always uses `/` as the separator, even on Windows.
     pub relative_path_in_files: String,
-    /// What the import would do with the file.
-    pub kind: PlannedFileKind,
+    /// State of the file NewFile, AlreadyInProject, PathConflict.
+    pub kind: ImportedFileState,
     /// Why the file is skipped. `Some` for `AlreadyInProject` and `NotImportable`, `None` otherwise.
     pub skip_reason: Option<String>,
     /// Size and modified time of the dropped file.
