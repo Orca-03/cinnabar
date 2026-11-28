@@ -1,0 +1,18 @@
+import { invoke } from "@tauri-apps/api/core";
+import type { ImportBatchData } from "../sourcePanel/types/importBatchData"; 
+
+/**
+ * Utility (Import). Asks the backend for every import batch of a project, newest first.
+ * Calls the Rust command `list_batches`.
+ */
+export async function listBatches(projectPath: string): Promise<ImportBatchData[]> {
+  return invoke<ImportBatchData[]>("list_batches", { projectPath });
+}
+
+/**
+ * Utility (Import). Asks the backend to start the project's open batch. If one is already open,
+ * that one comes back and no second is made. Calls the Rust command `create_batch`.
+ */
+export async function createBatch(projectPath: string): Promise<ImportBatchData> {
+  return invoke<ImportBatchData>("create_batch", { projectPath });
+}

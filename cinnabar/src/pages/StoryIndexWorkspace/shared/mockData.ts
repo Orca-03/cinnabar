@@ -1,4 +1,4 @@
-import type { EntityStatus } from "../../shared/entityStatus";
+import type { EntityStatus } from "../../../shared/entityStatus";
 
 /**
  * Data (Shared). Placeholder data and the types that describe it.

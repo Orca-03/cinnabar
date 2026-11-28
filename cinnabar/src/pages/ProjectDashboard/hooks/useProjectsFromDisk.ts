@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { listProjects } from "./shared/projectCommands";
-import type { ProjectData } from "./shared/projectData";
+import { listProjects } from "../shared/projectCommands";
+import type { ProjectData } from "../shared/projectData";
 
 /**
  * Hook (Projects). Loads the projects found on disk and lets callers reload them.

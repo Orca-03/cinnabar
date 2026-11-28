@@ -1,6 +1,6 @@
 import EntriesCompiledBatch from "./entriesCompiledBatch";
-import { sortNewestFirst } from "../batchUtils";
-import { outputBatches } from "../mockData";
+import { sortNewestFirst } from "../shared/batchUtils";
+import { outputBatches } from "../shared/mockData";
 
 /**
  * Component (Output side). The Output panel: one card per import batch, newest first.

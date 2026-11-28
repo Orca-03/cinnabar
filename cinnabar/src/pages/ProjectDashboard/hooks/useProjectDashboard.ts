@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { useActiveProject } from "../../context/activeProjectContext";
-import { emptyPendingSummary } from "./shared/pending";
-import { createProject } from "./shared/projectCommands";
-import type { ProjectData } from "./shared/projectData";
+import { useActiveProject } from "@/context/activeProjectContext";
+import { emptyPendingSummary } from "../shared/pending";
+import { createProject } from "../shared/projectCommands";
+import type { ProjectData } from "../shared/projectData";
 import useDeleteProject from "./useDeleteProject";
 import useProjectsFromDisk from "./useProjectsFromDisk";
 

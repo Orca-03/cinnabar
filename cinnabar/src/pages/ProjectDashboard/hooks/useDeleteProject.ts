@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { deleteProject } from "./shared/projectCommands";
-import type { ProjectData } from "./shared/projectData";
+import { deleteProject } from "../shared/projectCommands"; 
+import type { ProjectData } from "../shared/projectData";
 
 /** Turns whatever was thrown into text for the dialog. */
 function errorText(error: unknown): string {

@@ -24,6 +24,7 @@ pub enum FileStagingState {
 }
 
 // This has the same fields as Classified Import File with the exception of the size and time.
+// This still feels redundant
 // Is this used before or after file is classified? seems like the later.
 // ClassifiedImportFile:
 // source path

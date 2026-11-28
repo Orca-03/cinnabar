@@ -1,4 +1,4 @@
-import useProjectDashboard from "./useProjectDashboard";
+import useProjectDashboard from "./hooks/useProjectDashboard";
 import ProjectListPanel from "./projectList/projectListPanel";
 import ProjectBanner from "./projectDetail/projectBanner";
 import DashboardTabs from "./projectDetail/dashboardTabs";

@@ -1,9 +1,9 @@
 import { Layout, Model, type IJsonModel, type TabNode } from "flexlayout-react";
 import "flexlayout-react/style/alpha_dark.css";
-import { HighlightProvider } from "./highlightContext";
+import { HighlightProvider } from "./shared/highlightContext";
 import SourcePanel from "./sourcePanel/sourcePanel";
 import OutputPanel from "./outputPanel/outputPanel";
-import PreviewPanel from "./previewPanel";
+import PreviewPanel from "./previewPanel/previewPanel";
 
 const json: IJsonModel = {
   global: { tabEnableClose: false },
