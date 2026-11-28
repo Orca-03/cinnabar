@@ -433,4 +433,4 @@ await window.__TAURI_INTERNALS__.invoke("plan_import", {
 - **Yes, `~/Cinnabar` is the folder holding all projects.** It is not created once. `create_dir_all` makes it the first time a project is added, and every later add reuses it.
 - **`write_json` is the helper that writes a JSON file:** it writes a temporary file and then renames it, so a crash can't leave half a file. The seed files are the first JSON files a project gets. E2 and E3 will reuse it, so it will move out of `add_project.rs` at that point.
 
-Once E1 passes, E2 is `commit_import` for new files, Keep both and the batch record, plus `list_batches`. Want me to write it after you've tested E1?
+Once E1 passes, E2 is `execute_import` for new files, Keep both and the batch record, plus `list_batches`. Want me to write it after you've tested E1?

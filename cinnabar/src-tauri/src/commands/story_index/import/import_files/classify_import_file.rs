@@ -22,18 +22,14 @@ use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use super::hash_file_content::hash_file_content;
+use crate::commands::story_index::indexing::hash_file_content::hash_file_content;
 use super::list_import_file::ImportCandidate;
-use super::import_file_classified::{
+use super::classified_import_file::{
     FileSizeAndTime, ImportContextResult, ClassifiedImportFile,
 };
-use super::SUPPORTED_FILE_EXTENSIONS;
 
-// Why does this have the same data as the one found in import_file_classified.rs
-// I mean one is data in what to do with the import file.
-// THis is about preparing the import file. I don't like how they share too similar names though.
-// Maybe change it to something about this being in the import/drop phase?
-// Change name to ImportBatchState
+const SUPPORTED_FILE_EXTENSIONS: [&str; 4] = ["txt", "md", "epub", "pdf"];
+
 /// Everything `classify_import_file` needs to remember while it plans one drop.
 pub struct ImportContext  {
     /// The project folder with links and `..` parts resolved. Used to recognise files that were

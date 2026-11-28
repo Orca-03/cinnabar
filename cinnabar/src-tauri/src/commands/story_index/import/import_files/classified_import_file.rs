@@ -3,14 +3,14 @@
 //! Every struct is converted to JSON with camelCase field names. The frontend has a TypeScript type
 //! of the same shape (added in step E4), so a change here needs the same change there.
 
-use serde::Serialize;
+use serde::{Deserialize,Serialize};
 use std::fs;
 use std::path::Path;
 use std::time::UNIX_EPOCH;
 
 /// The size and modified time of a file, shown to the user when two files conflict so they can
 /// tell which one is newer or larger.
-#[derive(Serialize, Clone, Default)]
+#[derive(Deserialize, Serialize, Clone, Default, Debug, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct FileSizeAndTime {
     /// The file's size in bytes. Zero if the size could not be read.

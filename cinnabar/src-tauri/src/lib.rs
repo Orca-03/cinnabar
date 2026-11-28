@@ -14,7 +14,11 @@ pub fn run() {
             commands::projects::delete_project::delete_project,
             commands::projects::find_project::find_project,
             commands::projects::list_projects::list_projects,
-            commands::story_index::plan_import::plan_import,
+            commands::story_index::import::import_files::plan_import::plan_import,
+            commands::story_index::import::import_files::plan_import::plan_import,
+commands::story_index::import::batch::create_batch::create_batch,
+commands::story_index::import::batch::list_batches::list_batches,
+commands::story_index::import::import_execution::execute_import::execute_import,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

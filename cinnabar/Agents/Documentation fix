@@ -11,7 +11,7 @@ Here is the rename map, then the full renamed files. Two changes go beyond cosme
 | `projects/project_path.rs` | `projects/project_path_check.rs` |
 | `story_index/classify.rs` | `story_index/classify_import_file.rs` |
 | `story_index/hashing.rs` | `story_index/content_hash.rs` |
-| `story_index/planned_file.rs` | `story_index/import_file_classified.rs` |
+| `story_index/planned_file.rs` | `story_index/classified_import_file.rs` |
 | `story_index/walk.rs` | `story_index/list_import_file.rs` |
 | `story_index/version_store.rs` | `story_index/file_version_index.rs` |
 
@@ -155,7 +155,7 @@ pub fn validate_project_path(root: &Path, path: &Path) -> Result<(), String> {
 //! ```text
 //! 1. plan_import    examines the dropped files and writes nothing
 //! 2. (frontend)     asks the user about conflicts
-//! 3. commit_import  copies the files and records the batch          (step E2)
+//! 3. execute_import  copies the files and records the batch          (step E2)
 //! ```
 
 /// The command that reports what an import would do. It writes nothing.
@@ -170,7 +170,7 @@ mod file_version_index;
 /// Finds every file inside a dropped file or folder.
 mod list_import_file;
 /// The data shapes sent to the frontend by the planning command.
-mod import_file_classified;
+mod classified_import_file;
 
 /// The file types that can be imported, as lowercase extensions without the dot.
 ///
@@ -220,7 +220,7 @@ pub fn hash_file_content(path: &Path) -> Result<String, String> {
 }
 ```
 
-## `commands/story_index/import_file_classified.rs`
+## `commands/story_index/classified_import_file.rs`
 
 ```rust
 //! The data shapes that `plan_import` sends back to the frontend.
@@ -522,7 +522,7 @@ use std::path::{Path, PathBuf};
 
 use super::content_hash::hash_file_content;
 use super::list_import_file::ImportCandidate;
-use super::import_file_classified::{
+use super::classified_import_file::{
     read_file_size_and_time, FileSizeAndTime, ImportContextResult, PlannedImportFile,
 };
 use super::SUPPORTED_FILE_EXTENSIONS;
@@ -792,7 +792,7 @@ use tauri::AppHandle;
 use super::classify_import_file::{classify_import_file, DropPlanningState};
 use super::file_version_index::read_recorded_content_hashes;
 use super::list_import_file::list_files_in_dropped_path;
-use super::import_file_classified::PlannedImportFile;
+use super::classified_import_file::PlannedImportFile;
 use crate::commands::projects::project_path_check::validate_project_path;
 use crate::commands::projects::projects_root;
 

@@ -8,8 +8,8 @@ use tauri::AppHandle;
 
 use super::classify_import_file::{classify_import_file, ImportContext};
 use super::list_import_file::list_import_file;
-use super::import_file_classified::ClassifiedImportFile;
-use super::read_recorded_content_hashes::read_recorded_content_hashes;
+use super::classified_import_file::ClassifiedImportFile;
+use crate::commands::story_index::indexing::read_recorded_content_hashes::read_recorded_content_hashes;
 use crate::commands::projects::validate_project_path::validate_project_path;
 use crate::commands::projects::projects_root;
 
@@ -32,7 +32,7 @@ use crate::commands::projects::projects_root;
 /// cannot be read. No partial plan is returned.
 ///
 /// Used by: `plan_import`
-fn plan_files_to_import(
+pub (crate) fn plan_files_to_import(
     project_folder: &Path,
     paths_to_import: &[String],
 ) -> Result<Vec<ClassifiedImportFile>, String> {
@@ -56,7 +56,7 @@ fn plan_files_to_import(
 /// deleted.
 ///
 /// The project path comes from the webview, so it is checked first. It must be a real project folder
-/// directly inside the Cinnabar folder. The planning itself runs on a separate thread, because
+/// directly inside the Cinnabar folder. The import_files itself runs on a separate thread, because
 /// reading and fingerprinting many large files would otherwise block the app's other commands.
 ///
 /// From JavaScript it is called as `invoke("plan_import", { paths_to_import})`.
