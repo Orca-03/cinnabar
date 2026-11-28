@@ -1,0 +1,93 @@
+/// Why a path conflict is skipped when the user made no decision.
+const CONFLICT_SKIP_REASON: &str = "A different file is already at this path";
+
+/// What `commit_import` returns: the saved batch, and every file skipped in this drop.
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ExecuteImportResult {
+    pub batch: ImportBatch,
+    pub skipped: Vec<BatchFile>,
+}
+
+/// Builds the skipped record. It is added to the batch once, but always returned, so a re-dropped
+/// file still shows up in the message.
+fn record_skipped_file(
+    batch: &mut ImportBatch,
+    file: &ClassifiedImportFile,
+    reason: Option<String>,
+) -> BatchFile {
+    let record = BatchFile {
+        source_path: file.source_path.clone(),
+        path: file.relative_path_in_files.clone(),
+        stage: FileStage::Skipped,
+        skip_reason: reason,
+        size_and_time: file.incoming_file.clone(),
+    };
+    let already_recorded = batch
+        .files
+        .iter()
+        .any(|existing| existing.stage == FileStage::Skipped && existing.source_path == record.source_path);
+    if !already_recorded {
+        batch.files.push(record.clone());
+    }
+    record
+}
+
+/// Does what the plan says for one file. Returns the skipped record if the file was skipped, or
+/// nothing if it was imported.
+fn import_classified_file(
+    project_folder: &Path,
+    file: &ClassifiedImportFile,
+    decisions: &Decisions,
+    batch: &mut ImportBatch,
+) -> Result<Option<BatchFile>, String> {
+    match file.context_result {
+        ImportContextResult::NewFile => {
+            copy_and_record(project_folder, file, &file.relative_path_in_files, batch)?;
+            Ok(None)
+        }
+        ImportContextResult::PathConflict => match decisions.get(&file.source_path) {
+            Some(ImportDecision::KeepBoth) => {
+                let relative_path = find_free_relative_path(
+                    &project_folder.join("files"),
+                    &file.relative_path_in_files,
+                );
+                copy_and_record(project_folder, file, &relative_path, batch)?;
+                Ok(None)
+            }
+            Some(ImportDecision::Replace) => {
+                replace_and_record(project_folder, file, batch)?;
+                Ok(None)
+            }
+            None => Ok(Some(record_skipped_file(
+                batch,
+                file,
+                Some(CONFLICT_SKIP_REASON.to_string()),
+            ))),
+        },
+        ImportContextResult::AlreadyInProject | ImportContextResult::NotImportable => Ok(Some(
+            record_skipped_file(batch, file, file.skip_reason.clone()),
+        )),
+    }
+}
+
+fn commit_files_to_batch(
+    project_folder: &Path,
+    batch_id: &str,
+    paths_to_import: &[String],
+    decisions: &Decisions,
+) -> Result<ExecuteImportResult, String> {
+    let mut batch = read_batch_by_id(project_folder, batch_id)?;
+    if !batch.is_open() {
+        return Err("Batch is no longer open".into());
+    }
+    let classified_files = plan_files_to_import(project_folder, paths_to_import)?;
+    let mut skipped = Vec::new();
+    for file in &classified_files {
+        if let Some(record) = import_classified_file(project_folder, file, decisions, &mut batch)? {
+            skipped.push(record);
+        }
+    }
+    write_batch(project_folder, &batch)?;
+    Ok(ExecuteImportResult { batch, skipped })
+}

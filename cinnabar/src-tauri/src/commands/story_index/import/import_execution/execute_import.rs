@@ -5,8 +5,7 @@
 
 use std::collections::HashMap;
 use std::path::Path;
-
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use tauri::AppHandle;
 
 use super::copy_file_into_project::copy_file_into_project;
@@ -45,23 +44,39 @@ fn find_undecided_conflict<'a>(
         .map(|file| file.source_path.as_str())
 }
 
-/// Adds a skipped file and its reason to the batch (in memory only). A file already recorded as
-/// skipped from the same source is not added twice.
-fn record_skipped_file(batch: &mut ImportBatch, file: &ClassifiedImportFile) {
-    let already_recorded = batch
-        .files
-        .iter()
-        .any(|record| record.stage == FileStagingState::Skipped && record.source_path == file.source_path);
-    if already_recorded {
-        return;
-    }
-    batch.files.push(BatchFile {
+/// Why a path conflict is skipped when the user made no decision.
+const CONFLICT_SKIP_REASON: &str = "A different file is already at this path";
+
+/// What `commit_import` returns: the saved batch, and every file skipped in this drop.
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ExecuteImportResult {
+    pub batch: ImportBatch,
+    pub skipped: Vec<BatchFile>,
+}
+
+/// Builds the skipped record. It is added to the batch once, but always returned, so a re-dropped
+/// file still shows up in the message.
+fn record_skipped_file(
+    batch: &mut ImportBatch,
+    file: &ClassifiedImportFile,
+    reason: Option<String>,
+) -> BatchFile {
+    let record = BatchFile {
         source_path: file.source_path.clone(),
         path: file.relative_path_in_files.clone(),
         stage: FileStagingState::Skipped,
-        skip_reason: file.skip_reason.clone(),
+        skip_reason: reason,
         size_and_time: file.incoming_file.clone(),
-    });
+    };
+    let already_recorded = batch
+        .files
+        .iter()
+        .any(|existing| existing.stage == FileStagingState::Skipped && existing.source_path == record.source_path);
+    if !already_recorded {
+        batch.files.push(record.clone());
+    }
+    record
 }
 
 /// Copies one file into the project at the given path, adds it to the batch as staged and saves the
@@ -103,17 +118,19 @@ fn replace_and_record(
     copy_and_record(project_folder, file, relative_path, batch)
 }
 
-/// Does what the plan says for one file: copy a new file, resolve a conflict by the user's
-/// decision, or record a skip.
+
+/// Does what the plan says for one file. Returns the skipped record if the file was skipped, or
+/// nothing if it was imported.
 fn import_classified_file(
     project_folder: &Path,
     file: &ClassifiedImportFile,
     decisions: &Decisions,
     batch: &mut ImportBatch,
-) -> Result<(), String> {
+) -> Result<Option<BatchFile>, String> {
     match file.context_result {
         ImportContextResult::NewFile => {
-            copy_and_record(project_folder, file, &file.relative_path_in_files, batch)
+            copy_and_record(project_folder, file, &file.relative_path_in_files, batch)?;
+            Ok(None)
         }
         ImportContextResult::PathConflict => match decisions.get(&file.source_path) {
             Some(ImportDecision::KeepBoth) => {
@@ -121,15 +138,22 @@ fn import_classified_file(
                     &project_folder.join("files"),
                     &file.relative_path_in_files,
                 );
-                copy_and_record(project_folder, file, &relative_path, batch)
+                copy_and_record(project_folder, file, &relative_path, batch)?;
+                Ok(None)
             }
-            Some(ImportDecision::Replace) => replace_and_record(project_folder, file, batch),
-            None => Err(format!("No decision for conflict: {}", file.source_path)),
+            Some(ImportDecision::Replace) => {
+                replace_and_record(project_folder, file, batch)?;
+                Ok(None)
+            }
+            None => Ok(Some(record_skipped_file(
+                batch,
+                file,
+                Some(CONFLICT_SKIP_REASON.to_string()),
+            ))),
         },
-        ImportContextResult::AlreadyInProject | ImportContextResult::NotImportable => {
-            record_skipped_file(batch, file);
-            Ok(())
-        }
+        ImportContextResult::AlreadyInProject | ImportContextResult::NotImportable => Ok(Some(
+            record_skipped_file(batch, file, file.skip_reason.clone()),
+        )),
     }
 }
 
@@ -137,27 +161,25 @@ fn import_classified_file(
 /// imports each file into the batch. Nothing is copied until those checks pass. If a file fails
 /// partway, the files before it stay imported and recorded.
 ///
-/// # Errors
-/// "Batch is no longer open", "No decision for conflict: ...", or the system's error text.
 fn commit_files_to_batch(
     project_folder: &Path,
     batch_id: &str,
     paths_to_import: &[String],
     decisions: &Decisions,
-) -> Result<ImportBatch, String> {
+) -> Result<ExecuteImportResult, String> {
     let mut batch = parse_batch_by_id(project_folder, batch_id)?;
     if !batch.is_active() {
         return Err("Batch is no longer open".into());
     }
     let classified_files = plan_files_to_import(project_folder, paths_to_import)?;
-    if let Some(source_path) = find_undecided_conflict(&classified_files, decisions) {
-        return Err(format!("No decision for conflict: {source_path}"));
-    }
+    let mut skipped = Vec::new();
     for file in &classified_files {
-        import_classified_file(project_folder, file, decisions, &mut batch)?;
+        if let Some(record) = import_classified_file(project_folder, file, decisions, &mut batch)? {
+            skipped.push(record);
+        }
     }
     write_batch(project_folder, &batch)?;
-    Ok(batch)
+    Ok(ExecuteImportResult { batch, skipped })
 }
 
 /// Copies the files that `plan_import` classified into an open batch.
@@ -173,7 +195,7 @@ pub async fn execute_import(
     batch_id: String,
     paths_to_import: Vec<String>,
     decisions: HashMap<String, ImportDecision>,
-) -> Result<ImportBatch, String> {
+) -> Result<ExecuteImportResult, String> {
     let root = projects_root(&app)?;
     validate_project_path(&root, Path::new(&project_path))?;
     tauri::async_runtime::spawn_blocking(move || {

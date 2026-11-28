@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createBatch, listBatches } from "../../shared/storyIndexCommands"; 
 import type { ImportBatchData } from "../types/importBatchData";
-import { isBatchActive } from "./isBatchActive";
+import { isBatchActive } from "../logic/isBatchActive";
 
 // One load gives both parts of the panel: the open batch, and the finished ones for History.
 export default function useImportBatches(projectPath: string | null) {

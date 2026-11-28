@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import type { ImportBatchData } from "../sourcePanel/types/importBatchData"; 
+import type { ExecuteImportResult } from "../sourcePanel/types/executeImportResults";
 
 /**
  * Utility (Import). Asks the backend for every import batch of a project, newest first.
@@ -15,4 +16,13 @@ export async function listBatches(projectPath: string): Promise<ImportBatchData[
  */
 export async function createBatch(projectPath: string): Promise<ImportBatchData> {
   return invoke<ImportBatchData>("create_batch", { projectPath });
+}
+
+/** Copies the dropped paths into the batch. A conflicting path is skipped, so no decisions are sent. */
+export async function commitImport(
+  projectPath: string,
+  batchId: string,
+  pathsToImport: string[],
+): Promise<ExecuteImportResult> {
+  return invoke<ExecuteImportResult>("execute_import", { projectPath, batchId, pathsToImport, decisions: {} });
 }

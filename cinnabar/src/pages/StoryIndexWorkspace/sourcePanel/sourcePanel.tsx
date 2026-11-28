@@ -4,11 +4,18 @@ import useVerticalSplit from "@/shared/useVerticalSplit";
 import ImportBatch from "./currentBatch/importBatch";
 import BatchHistory from "./history/batchHistory";
 import useImportBatches from "./hooks/useImportBatches";
+import { useDropZone } from "@/components/useDropZone";
+import useImportFiles from "./hooks/useImportFiles"; 
+
 
 export default function SourcePanel() {
   const { activeProjectPath } = useActiveProject();
-  const { currentBatch, historyBatches, hasLoaded, isBusy, startBatch } = useImportBatches(activeProjectPath);
+  // const { currentBatch, historyBatches, hasLoaded, isBusy, startBatch } = useImportBatches(activeProjectPath);
   const { height, dividerProps } = useVerticalSplit(160, 80);
+  const { currentBatch, historyBatches, hasLoaded, isBusy, startBatch, reloadBatches } =
+    useImportBatches(activeProjectPath);
+  const { importPaths, isImporting } = useImportFiles(activeProjectPath, currentBatch?.id ?? null, reloadBatches);
+  const { isDragging, dropProps } = useDropZone<HTMLDivElement>(importPaths);
 
   return (
     <div className="flex h-full flex-col bg-(--bg) text-(color:--text)">
@@ -17,7 +24,12 @@ export default function SourcePanel() {
         {/* Run does nothing until the Extract step exists. */}
         <IconButton icon="run" label="Run extraction" disabled />
       </header>
-      <div className="min-h-0 flex-1">
+      <div
+        {...dropProps}
+        className={`min-h-0 flex-1 ${isImporting ? "opacity-60" : ""} ${
+          isDragging && currentBatch ? "outline outline-2 -outline-offset-2 outline-dashed outline-(color:--primary)" : ""
+        }`}
+      >
         {currentBatch ? (
           <ImportBatch batch={currentBatch} />
         ) : (

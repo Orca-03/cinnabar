@@ -1,5 +1,5 @@
-import type { ImportBatchData } from "../importBatchData";
-import HistoryRow from "./historyRow";
+import type { ImportBatchData } from "../types/importBatchData";
+import HistoryRow from "./historyRow.tsx";
 
 export default function BatchHistory({ batches }: { batches: ImportBatchData[] }) {
   return (
