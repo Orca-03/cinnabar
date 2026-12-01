@@ -8,5 +8,5 @@ import type { ImportBatchData } from "../types/importBatchData";
  * `ImportBatch::is_active` in the Rust file `batch_record.rs`, so keep the two in step.
  */
 export function isBatchActive(batch: ImportBatchData): boolean {
-  return batch.files.every((file) => file.stage === "staged" || file.stage === "skipped");
+  return batch.active;
 }

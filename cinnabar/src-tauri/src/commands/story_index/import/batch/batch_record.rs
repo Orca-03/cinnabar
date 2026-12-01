@@ -60,14 +60,14 @@ pub struct ImportBatch {
     /// Local time of creation, like `2026-09-12T14:15:03`. Sorts correctly as text.
     pub created_at: String,
     pub files: Vec<BatchFile>,
+    /// Whether this batch is active (open for adding files). True when no file is extracting or extracted.
+    pub active: bool,
 }
 
 impl ImportBatch {
-    /// Tells whether files can still be added. True while no file is extracting or extracted, so a
-    /// new empty batch is open.
+    /// Tells whether this batch is active (open for adding files).
+    /// True when the `active` field is set, which should be kept in sync with file stages.
     pub fn is_active(&self) -> bool {
-        self.files
-            .iter()
-            .all(|file| matches!(file.stage, FileStagingState::Staged | FileStagingState::Skipped))
+        self.active
     }
 }

@@ -11,8 +11,12 @@ use crate::commands::projects::validate_project_path::validate_project_path;
 /// Testable without Tauri's app handler
 /// Returns the project's open batch, or saves and returns a new empty one if there is none.
 fn open_batch(project_folder: &Path) -> Result<ImportBatch, String> {
-    if let Some(batch) = find_active_batch(project_folder) {
-        return Ok(batch);
+    
+    // Old behaviour: only create new batch if there are no active batch.
+    // New behaviour: create new batch make it active regardless of previous active batch. Turn old batch inactive. 
+    if let Some( mut batch) = find_active_batch(project_folder) {
+        batch.active = false;          // <-- sets the existing batch to inactive
+        let _ = write_batch(project_folder, &batch);  // <-- saves it back to disk
     }
     let batch = new_import_batch(project_folder);
     write_batch(project_folder, &batch)?;

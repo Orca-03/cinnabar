@@ -28,5 +28,6 @@ export type ImportBatchData = {
   schemaVersion: number;
   id: string;
   createdAt: string;
+  active: boolean;
   files: BatchFile[];
 };

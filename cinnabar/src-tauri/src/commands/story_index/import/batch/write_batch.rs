@@ -119,6 +119,7 @@ pub fn new_import_batch(project_folder: &Path) -> ImportBatch {
         id: find_free_batch_id(project_folder, &now.format("%Y%m%d-%H%M%S").to_string()),
         created_at: now.format("%Y-%m-%dT%H:%M:%S").to_string(),
         files: Vec::new(),
+        active: true,
     }
 }
 

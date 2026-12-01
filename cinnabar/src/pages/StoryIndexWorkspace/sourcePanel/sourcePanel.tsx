@@ -20,7 +20,7 @@ export default function SourcePanel() {
   return (
     <div className="flex h-full flex-col bg-(--bg) text-(color:--text)">
       <header className="flex items-center justify-end gap-1 px-2 py-1">
-        <IconButton icon="plus" label="New batch" disabled={isBusy || currentBatch !== null} onClick={startBatch} />
+        <IconButton icon="plus" label="New batch" onClick={startBatch} />
         {/* Run does nothing until the Extract step exists. */}
         <IconButton icon="run" label="Run extraction" disabled />
       </header>
