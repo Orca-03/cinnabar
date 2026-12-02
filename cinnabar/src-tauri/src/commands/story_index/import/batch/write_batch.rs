@@ -130,8 +130,14 @@ pub fn new_import_batch(project_folder: &Path) -> ImportBatch {
 pub fn write_batch(project_folder: &Path, batch: &ImportBatch) -> Result<(), String> {
     fs::create_dir_all(batches_folder(project_folder)).map_err(|e| e.to_string())?;
     let path = batch_file_path(project_folder, &batch.id);
+
     let temp_path = path.with_extension("json.tmp");
     let text = serde_json::to_string_pretty(batch).map_err(|e| e.to_string())?;
     fs::write(&temp_path, text).map_err(|e| e.to_string())?;
     fs::rename(&temp_path, &path).map_err(|e| e.to_string())
+}
+
+/// Returns the full path of the JSON record for a given batch id.
+pub fn batch_json_file_path(project_folder: &Path, batch_id: &str) -> PathBuf {
+    batch_file_path(project_folder, batch_id)
 }

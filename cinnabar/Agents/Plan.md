@@ -1,4 +1,6 @@
 // Refer to Agents.md for code styling.
+// Don't get too creative and add features I never asked for. 
+// Pause and ask user for permission if you want to add a guard clause that you think is absolutely necessary.
 
 // Send project folder path and files to extract for python
 // They must send the specific batch.json and the project file folder.
