@@ -5,8 +5,8 @@ import MoreButton from "@/components/moreButton";
 import type { EntityStatus } from "../../../shared/entityStatus";
 
 import type {
-  EntityData,
-  EntityGroupData,
+  OutputEntityData,
+  OutputGroupData,
 } from "../shared/mockData";
 
 const VISIBLE_ENTITIES = 4;
@@ -27,11 +27,11 @@ const STATUS_RANK: Record<EntityStatus, number> = {
  *
  * @internal
  */
-export function sortBySignificance(entities: EntityData[]): EntityData[] {
-  return [...entities].sort(
-    (a, b) => STATUS_RANK[a.status] - STATUS_RANK[b.status],
-  );
-}
+// export function sortBySignificance(entities: OutputEntityData[]): OutputEntityData[] {
+//   return [...entities].sort(
+//     (a, b) => STATUS_RANK[a.status] - STATUS_RANK[b.status],
+//   );
+// }
 
 /**
  * Component (Output side, internal). A titled list of entities, for example "Characters".
@@ -50,7 +50,7 @@ export function sortBySignificance(entities: EntityData[]): EntityData[] {
  *
  * @internal
  */
-export function EntityGroup({ group }: { group: EntityGroupData }) {
+export function EntityGroup({ group }: { group: OutputGroupData }) {
   const sorted = sortBySignificance(group.entities);
   const { visible, hasMore, expand } = useTruncate(sorted, VISIBLE_ENTITIES);
 

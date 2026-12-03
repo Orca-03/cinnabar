@@ -1,4 +1,4 @@
-import { previewEntry } from "../shared/mockData";
+import { previewEntry } from "../shared/mockData.old";
 
 /**
  * Component (Preview side). The Preview panel showing one encyclopedia entry: name, summary and mentions.

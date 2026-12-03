@@ -20,6 +20,7 @@ pub fn run() {
             commands::story_index::import::batch::list_batches::list_batches,
             commands::story_index::import::import_execution::execute_import::execute_import,
             commands::story_index::extract::extract::extract,
+            commands::story_index::output::read_batch_outputs::read_batch_outputs,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

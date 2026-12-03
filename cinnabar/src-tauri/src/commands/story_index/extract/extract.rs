@@ -4,6 +4,7 @@ use serde_json::{json, Value};
 use std::path::Path;
 use tauri::AppHandle;
 
+use super::summarize_extraction::summarize_extraction;
 use super::build_extraction_file_name::build_extraction_file_name;
 use super::mark_files_extracted::mark_files_extracted;
 use super::parse_extraction_output::parse_extraction_output;
@@ -44,12 +45,23 @@ fn save_results(
         }
         let name = build_extraction_file_name(&file.path, &date);
         write_extraction_file(project_folder, &name, &build_extraction(file, result))?;
+        if let Err(error) =
+            summarize_extraction(project_folder, &batch.id, &batch.created_at, &file.path, result)
+        {
+            errors.push(format!("{}: {error}", file.path));
+            continue;
+        }
         mark_files_extracted(batch, std::slice::from_ref(&file.path));
         write_batch(project_folder, batch)?;
-        extracted += 1;
+        extracted += 1; 
+
+
     }
     Ok(ExtractResult { extracted, errors })
 }
+
+
+// ... existing code, and in save_results replace the loop body:
 
 fn run_extraction(project_folder: &Path) -> Result<ExtractResult, String> {
     let mut batch = find_active_batch(project_folder).ok_or("No active batch")?;

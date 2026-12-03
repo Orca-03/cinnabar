@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import type { OutputBatchData } from "./mockData";
 import type { ImportBatchData } from "../sourcePanel/types/importBatchData"; 
 import type { ExecuteImportResult } from "../sourcePanel/types/executeImportResults";
 
@@ -33,3 +34,10 @@ export type ExtractResult = { extracted: number; errors: string[] };
 export async function extract(projectPath: string): Promise<ExtractResult> {
   return invoke<ExtractResult>("extract", { projectPath });
 }
+
+
+/** The Output panel's cards, newest first. Calls the Rust command `read_batch_outputs`. */
+export async function readBatchOutputs(projectPath: string): Promise<OutputBatchData[]> {
+  return invoke<OutputBatchData[]>("read_batch_outputs", { projectPath });
+}
+
