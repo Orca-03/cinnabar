@@ -35,4 +35,5 @@
 // story_index/mod.rs
 pub mod import;
 pub mod indexing;
+pub mod extract;
 

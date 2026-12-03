@@ -26,3 +26,10 @@ export async function commitImport(
 ): Promise<ExecuteImportResult> {
   return invoke<ExecuteImportResult>("execute_import", { projectPath, batchId, pathsToImport, decisions: {} });
 }
+
+export type ExtractResult = { extracted: number; errors: string[] };
+
+/** Extracts the active batch's staged files with Python. Calls the Rust command `extract`. */
+export async function extract(projectPath: string): Promise<ExtractResult> {
+  return invoke<ExtractResult>("extract", { projectPath });
+}

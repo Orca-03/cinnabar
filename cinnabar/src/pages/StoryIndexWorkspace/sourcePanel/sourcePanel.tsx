@@ -6,6 +6,7 @@ import BatchHistory from "./history/batchHistory";
 import useImportBatches from "./hooks/useImportBatches";
 import { useDropZone } from "@/components/useDropZone";
 import useImportFiles from "./hooks/useImportFiles"; 
+import useRunExtraction from "./hooks/useRunExtraction";
 
 
 export default function SourcePanel() {
@@ -16,13 +17,14 @@ export default function SourcePanel() {
     useImportBatches(activeProjectPath);
   const { importPaths, isImporting } = useImportFiles(activeProjectPath, currentBatch?.id ?? null, reloadBatches);
   const { isDragging, dropProps } = useDropZone<HTMLDivElement>(importPaths);
+  const { runExtraction, isExtracting } = useRunExtraction(activeProjectPath, reloadBatches);
 
   return (
     <div className="flex h-full flex-col bg-(--bg) text-(color:--text)">
       <header className="flex items-center justify-end gap-1 px-2 py-1">
         <IconButton icon="plus" label="New batch" onClick={startBatch} />
         {/* Run does nothing until the Extract step exists. */}
-        <IconButton icon="run" label="Run extraction" disabled />
+        <IconButton icon="run" label="Run extraction" disabled={isExtracting || currentBatch === null} onClick={runExtraction} />
       </header>
       <div
         {...dropProps}

@@ -23,11 +23,14 @@
 // the extract.json which would be titled using an id based on date and name of the file.
 // it would be sent to rust via a buffer I believe.
 
-// then rust has a function that recieve that file buffer of the run 
+// Currently we are here:
+// within story_index/extract write the code
+// then rust has a function that recieve that file buffer of the run from python
 // then using tauri fs create a new file using titled with the file it's extracted from and the date.
 // then put it into "runs" or extracted dir, I don't remember
-
-// And we need unit tests for all of these. 
+// Make this a command let's call it extract
+// And we need unit tests for this.
+// run all the functions
 
 
 

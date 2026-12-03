@@ -21,32 +21,18 @@ from engine.parse_booknlp import (
     parse_quotes,
 )
 
-
 def get_batch_file_paths(batch_json_path: str, project_folder: str) -> List[str]:
-    """Read a batch JSON file and return a list of source file paths.
-
-    The batch JSON is expected to have the structure defined in
-    `cinnabar/src-tauri/src/commands/story_index/import/batch/batch_record.rs`
-    (ImportBatch with Vec<BatchFile>). Each BatchFile has a `source_path`
-    field pointing to where the file was originally dropped from.
-    """
+    """Return the project copies of the batch's staged files, in batch order."""
     batch_path = Path(batch_json_path)
-    project_dir = Path(project_folder)
-
     if not batch_path.exists():
         return []
-
     with open(batch_path, mode="r", encoding="utf-8") as f:
-        batch_data = json.load(f)
-
-    batch = batch_data  # ImportBatch deserialized
-    source_paths: List[str] = []
-    for bf in batch.get("files", []):
-        src = bf.get("source_path", "")
-        if src:
-            source_paths.append(src)
-    return source_paths
-
+        batch = json.load(f)
+    return [
+        str(Path(project_folder) / "files" / bf["path"])
+        for bf in batch.get("files", [])
+        if bf.get("stage") == "staged"
+    ]
 
 def _run_booknlp_parsed(input_file: Path, output_dir: Path, book_id: str) -> dict:
     """Run BookNLP and parse its TSV/JSON outputs into a unified dict."""
@@ -188,23 +174,7 @@ def extract_file_terms(file_path: str) -> dict:
     entities = build_entities(booknlp_results, gliner_results)
 
     metadata = build_metadata(p)
-
-    date_str = datetime.now().strftime("%Y-%m-%d")
-    original_name = p.stem  # filename without extension
-    output_dir = p.parent / "extracts"
-    output_dir.mkdir(parents=True, exist_ok=True)
-    output_filename = f"{date_str}_{original_name}.json"
-    output_path = output_dir / output_filename
-
-    write_json({"metadata": metadata, "entities": entities}, output_path)
-
-    return {
-        "source_file": p.name,
-        "output_path": str(output_path),
-        "metadata": metadata,
-        "entities": entities,
-    }
-
+    return {"metadata": metadata, "entities": entities}
 
 def extract_batch_contents(file_paths: List[str]) -> List[dict]:
     """Extract terms from a list of files.
@@ -218,19 +188,15 @@ def extract_batch_contents(file_paths: List[str]) -> List[dict]:
         results.append(result)
     return results
 
-
 if __name__ == "__main__":
     import sys
 
     if len(sys.argv) < 3:
-        print("Usage: python extract_terms.py <batch_json_path> <project_folder>")
+        print("Usage: python -m engine.extract_terms <batch_json_path> <project_folder>")
         sys.exit(1)
 
-    batch_json_path = sys.argv[1]
-    project_folder = sys.argv[2]
-
-    file_paths = get_batch_file_paths(batch_json_path, project_folder)
-    results = extract_batch_contents(file_paths)
-
-    # Print JSON to stdout for the Rust caller to capture
+    real_stdout = sys.stdout
+    sys.stdout = sys.stderr  # library logs go to stderr, so stdout carries only the JSON
+    results = extract_batch_contents(get_batch_file_paths(sys.argv[1], sys.argv[2]))
+    sys.stdout = real_stdout
     print(json.dumps(results))

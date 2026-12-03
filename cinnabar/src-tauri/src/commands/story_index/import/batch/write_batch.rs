@@ -30,7 +30,7 @@ fn batches_folder(project_folder: &Path) -> PathBuf {
 /// creates the ID and json file for a batch
 /// it's not the files contained within a batch, but the record for the batch itself
 ///build batch record , needs to differentiate with the one actually making the record
-fn batch_file_path(project_folder: &Path, batch_id: &str) -> PathBuf {
+pub fn batch_file_path(project_folder: &Path, batch_id: &str) -> PathBuf {
     batches_folder(project_folder).join(format!("{batch_id}.json"))
 }
 
@@ -135,9 +135,4 @@ pub fn write_batch(project_folder: &Path, batch: &ImportBatch) -> Result<(), Str
     let text = serde_json::to_string_pretty(batch).map_err(|e| e.to_string())?;
     fs::write(&temp_path, text).map_err(|e| e.to_string())?;
     fs::rename(&temp_path, &path).map_err(|e| e.to_string())
-}
-
-/// Returns the full path of the JSON record for a given batch id.
-pub fn batch_json_file_path(project_folder: &Path, batch_id: &str) -> PathBuf {
-    batch_file_path(project_folder, batch_id)
 }

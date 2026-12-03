@@ -19,15 +19,9 @@ pub fn run() {
             commands::story_index::import::batch::create_batch::create_batch,
             commands::story_index::import::batch::list_batches::list_batches,
             commands::story_index::import::import_execution::execute_import::execute_import,
-            commands::story_index::import::batch::create_batch::create_batch,
-            commands::extract::get_active_batch_info,
-            commands::extract::run_python_extraction,
-            commands::extract::save_extracted_files,
-        ]
+            commands::story_index::extract::extract::extract,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
-
-pub mod extract;
   
