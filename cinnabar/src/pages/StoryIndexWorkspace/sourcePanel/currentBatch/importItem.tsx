@@ -38,9 +38,9 @@ export default function ImportItem({ item, depth }: { item: ImportItemData; dept
   }
 
   const isFolder = item.kind === "folder";
-  const rowColor = highlightedIds.includes(item.id)
-    ? "bg-(--bg-light) text-(color:--primary)"
-    : "hover:bg-(--bg-light)";
+  // const rowColor = highlightedIds.includes(item.id)
+  //   ? "bg-(--bg-light) text-(color:--primary)"
+  //   : "hover:bg-(--bg-light)";
   const dim = isOmitted ? "opacity-40" : item.stage === "skipped" ? "opacity-60" : "";
 
   return (
@@ -51,7 +51,8 @@ export default function ImportItem({ item, depth }: { item: ImportItemData; dept
         onContextMenu={openMenu}
         onClick={isFolder ? () => setIsExpanded((prev) => !prev) : undefined}
         style={{ paddingLeft: ROW_PADDING_PX + depth * INDENT_PX }}
-        className={`group flex h-6 items-center gap-1 pr-2 ${rowColor} ${dim} ${isFolder ? "cursor-pointer" : ""}`}
+        // className={`group flex h-6 items-center gap-1 pr-2 ${rowColor} ${dim} ${isFolder ? "cursor-pointer" : ""}`}
+        className={`group flex h-6 items-center gap-1 pr-2 ${dim} ${isFolder ? "cursor-pointer" : ""}`}
       >
         <span className="w-3 shrink-0 text-center text-xs text-(color:--text-muted)">
           {isFolder ? (isExpanded ? "▾" : "▸") : ""}

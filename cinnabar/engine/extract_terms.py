@@ -101,6 +101,7 @@ def build_entities(booknlp_results: dict, gliner_results: list) -> list:
                 "source": "booknlp_character",
                 "start": span["start"],
                 "end": span["end"],
+                "coref_id": coref_id,
             }
         )
 
@@ -112,6 +113,7 @@ def build_entities(booknlp_results: dict, gliner_results: list) -> list:
                 "source": "booknlp_mention",
                 "start": mention.get("start_char"),
                 "end": mention.get("end_char"),
+                "coref_id": mention.get("coref_id"),
             }
         )
 

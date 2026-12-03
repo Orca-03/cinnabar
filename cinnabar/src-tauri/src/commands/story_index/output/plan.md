@@ -1,9 +1,9 @@
 
-fn read_extraction_json(file_path: &Path) -> Result<ExtractionData, Box<dyn std::error::Error>> {
-    let content = fs::read_to_string(file_path)?;
-    let data = serde_json::from_str(&content)?;
-    Ok(data)
-}
+// fn read_extraction_json(file_path: &Path) -> Result<ExtractionData, Box<dyn std::error::Error>> {
+//     let content = fs::read_to_string(file_path)?;
+//     let data = serde_json::from_str(&content)?;
+//     Ok(data)
+// }
 
 // Unit test
 // Input: extract file

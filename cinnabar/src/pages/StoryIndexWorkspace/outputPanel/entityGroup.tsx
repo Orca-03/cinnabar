@@ -32,6 +32,13 @@ const STATUS_RANK: Record<EntityStatus, number> = {
 //     (a, b) => STATUS_RANK[a.status] - STATUS_RANK[b.status],
 //   );
 // }
+export function sortBySignificance(entities: OutputEntityData[]): OutputEntityData[] {
+  return [...entities].sort(
+    (a, b) =>
+      (STATUS_RANK[a.status as EntityStatus] ?? Number.MAX_SAFE_INTEGER) -
+      (STATUS_RANK[b.status as EntityStatus] ?? Number.MAX_SAFE_INTEGER),
+  );
+}
 
 /**
  * Component (Output side, internal). A titled list of entities, for example "Characters".
