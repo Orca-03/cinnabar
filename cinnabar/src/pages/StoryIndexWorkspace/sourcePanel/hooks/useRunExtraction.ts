@@ -8,7 +8,7 @@ export default function useRunExtraction(projectPath: string | null, reloadBatch
 
   async function runExtraction() {
 
-    if (projectPath === null || isExtracting) return;
+    if (projectPath === null ) return;
     setIsExtracting(true);
     showMessage("Extracting...");
     try {
@@ -18,10 +18,11 @@ export default function useRunExtraction(projectPath: string | null, reloadBatch
     } catch (error) {
       showMessage(error instanceof Error ? error.message : String(error), "error");
     } finally {
-      // await reloadBatches();
+      await reloadBatches();
       setIsExtracting(false);
     }
   }
 
   return { runExtraction, isExtracting };
+  // return { runExtraction};
 }

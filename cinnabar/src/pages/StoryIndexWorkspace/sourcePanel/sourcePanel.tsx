@@ -18,6 +18,7 @@ export default function SourcePanel() {
   const { importPaths, isImporting } = useImportFiles(activeProjectPath, currentBatch?.id ?? null, reloadBatches);
   const { isDragging, dropProps } = useDropZone<HTMLDivElement>(importPaths);
   const { runExtraction, isExtracting } = useRunExtraction(activeProjectPath, reloadBatches);
+  // const { runExtraction} = useRunExtraction(activeProjectPath, reloadBatches);
 
   return (
     <div className="flex h-full flex-col bg-(--bg) text-(color:--text)">
@@ -25,6 +26,7 @@ export default function SourcePanel() {
         <IconButton icon="plus" label="New batch" onClick={startBatch} />
         {/* Run does nothing until the Extract step exists. */}
         <IconButton icon="run" label="Run extraction" disabled={isExtracting || currentBatch === null} onClick={runExtraction} />
+        {/* <IconButton icon="run" label="Run extraction" onClick={runExtraction} /> */}
       </header>
       <div
         {...dropProps}
