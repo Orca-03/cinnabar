@@ -22,6 +22,8 @@ pub fn run() {
             commands::story_index::extract::extract::extract,
             commands::story_index::output::read_batch_outputs::read_batch_outputs,
             commands::story_index::output::load_output_batches::load_output_batches,
+            commands::story_index::browse::list_entry_files::list_entry_files,
+            commands::story_index::browse::read_entry_file::read_entry_file,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

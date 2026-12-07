@@ -1,6 +1,6 @@
 use super::extracted_entity::ExtractedEntity;
 
-const MIN_CONFIDENCE: f64 = 0.5;
+const MIN_CONFIDENCE: f64 = 0.3;
 const TRAIT_LABELS: [&str; 2] = ["physical appearance", "personality trait"];
 
 /// The parts of an extraction that are used. Quotes, places and the rest are left out.

@@ -83,7 +83,7 @@ fn build_project(root: &Path, name: &str) -> Result<(), String> {
 /// Creates a new project folder under Cinnabar in the home folder and returns its path.
 /// If anything fails, the half-built folder is removed. This is safe because the name was free, so the folder is new.
 #[tauri::command]
-pub async fn add_project(app: tauri::AppHandle) -> Result<String, String> {
+pub async fn add_project(app: AppHandle) -> Result<String, String> {
     let parent = super::projects_root(&app)?;
     let name = find_free_name(&parent);
     let root = parent.join(&name);

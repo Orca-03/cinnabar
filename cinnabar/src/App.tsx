@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { useActiveProject } from "./context/activeProjectContext";
-import StoryIndexWorkspace from "./pages/StoryIndexWorkspace/storyIndexWorkspace";
-import ProjectDashboard from "./pages/ProjectDashboard/projectDashboard";
+import { useActiveProject } from "@/context/activeProjectContext";
+import StoryIndexWorkspace from "@/pages/StoryIndexWorkspace/storyIndexWorkspace";
+import ProjectDashboard from "@/pages/ProjectDashboard/projectDashboard";
+import BrowsePage from "./pages/Browse/browsePage";
 import "./App.css";
-import { StatusMessageProvider } from "./context/statusMessageContext";
-import GlobalStatusBar from "./components/globalStatusBar";
+import { StatusMessageProvider } from "@/context/statusMessageContext";
+import GlobalStatusBar from "@/components/globalStatusBar";
 
 const TABS = ["Projects", "Import", "Browse", "Write"] as const;
 type Tab = (typeof TABS)[number];
@@ -58,6 +59,8 @@ function App() {
           <ProjectDashboard onIndex={() => setActiveTab("Import")} />
         ) : currentTab === "Import" ? (
           <StoryIndexWorkspace />
+        ) : currentTab === "Browse" ? (
+          <BrowsePage />
         ) : (
           <p className="p-6 text-(color:--text-muted)">{currentTab} is not built yet.</p>
         )}

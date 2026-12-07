@@ -4,20 +4,26 @@
 /* Change values only */
 
 :root {
-  --bg: hsl(251, 30%, 11%);
-  --bg-dark: hsl(253, 70%, 5%);
+  /* --bg: hsl(45, 29%, 11%);
+  --bg-dark: hsl(0, 0%, 20%);
   --bg-light: hsl(253, 70%, 15%);
   --text: hsl(258, 27%, 82%);
   --text-muted: hsl(258, 27%, 60%);
-  --text-more-muted: hsl(258, 27%, 30%);
-  --primary: hsl(197, 100%, 66%);
-  --secondary: hsl(225, 82%, 36%);
+  --text-more-muted: hsl(258, 27%, 30%); */
+  --bg: hsl(43, 62%, 76%);
+  --bg-dark: hsl(45, 22%, 4%);
+  --bg-light: hsl(45, 72%, 87%);
+  --text: hsl(247, 7%, 47%);
+  --text-muted: hsl(255, 3%, 31%);
+  --text-more-muted: hsl(260, 4%, 40%);
+  --primary: hsl(0, 86%, 70%);
+  --secondary: hsl(0, 41%, 51%);
   --gradient: linear-gradient(0deg, var(--bg), var(--bg-light));
   --highlight: hsl(0%, 0%, 100%);
   --error-color: hsl(332, 74%, 61%);
-  --success: hsl(142, 70%, 50%);
-  --warning: hsl(30, 100%, 60%);
-  --merge: hsl(292, 80%, 60%);
+  --success: hsl(142, 72%, 35%);
+  --warning: hsl(30, 65%, 37%);
+  --merge: hsl(292, 54%, 36%);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-header: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
   --max-width: 64rem;
