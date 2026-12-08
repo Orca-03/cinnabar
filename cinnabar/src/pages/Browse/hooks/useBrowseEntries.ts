@@ -1,5 +1,7 @@
+// this might be redundant because there are already browse entries function and it got repeated under search
+
 import { useCallback, useEffect, useState } from "react";
-import { listEntryFiles, readEntryFile } from "./browseCommands";
+import { listEntryFiles, readEntryFile } from "../browseCommands";
 
 export function useBrowseEntries(projectPath: string | null) {
   const [entries, setEntries] = useState<string[]>([]);

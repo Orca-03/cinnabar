@@ -1,7 +1,7 @@
 import { useActiveProject } from "@/context/activeProjectContext";
 import EntryList from "./entryList";
 import EntryViewer from "./entryViewer";
-import { useBrowseEntries } from "./useBrowseEntries";
+import { useBrowseEntries } from "./hooks/useBrowseEntries";
 import IconButton from "@/components/iconButton"; 
 
 export default function BrowsePage() {

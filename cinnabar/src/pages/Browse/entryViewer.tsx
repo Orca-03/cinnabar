@@ -25,7 +25,7 @@ export default function EntryViewer({
         ) : isLoading ? (
           <p className="text-sm text-(color:--text-muted)">Reading {selectedEntry}.md...</p>
         ) : (
-          <article className="rounded-md bg-(--bg-dark) p-5">
+          <article className="rounded-md bg-(--bg-light) p-5">
             <pre className="whitespace-pre-wrap break-words font-mono text-sm leading-relaxed text-(color:--text)">
               {content ?? ""}
             </pre>
