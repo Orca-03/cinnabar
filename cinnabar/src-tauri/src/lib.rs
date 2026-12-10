@@ -27,7 +27,7 @@ pub fn run() {
             commands::story_index::browse::read_entry_file::read_entry_file,
             commands::story_index::search::reload_search_index::reload_search_index,
             commands::story_index::search::search_project::search_project,
-
+            commands::story_index::search::search_project_files::search_project_files,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

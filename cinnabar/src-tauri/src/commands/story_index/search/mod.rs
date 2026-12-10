@@ -10,3 +10,5 @@ pub mod search_index;
 pub mod search_project;
 pub mod search_state;
 pub mod tokenize;
+pub mod search_project_files;
+pub mod search_files_via_entries;

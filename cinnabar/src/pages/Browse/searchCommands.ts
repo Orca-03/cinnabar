@@ -12,3 +12,8 @@ export async function reloadSearchIndex(projectPath: string): Promise<number> {
 export async function searchProject(projectPath: string, query: string, filter: SearchFilter): Promise<SearchHit[]> {
   return invoke<SearchHit[]>("search_project", { projectPath, query, filter });
 }
+
+/** Searches the entries and returns the project files they appear in. */
+export async function searchProjectFiles(projectPath: string, query: string, filter: SearchFilter): Promise<SearchHit[]> {
+  return invoke<SearchHit[]>("search_project_files", { projectPath, query, filter });
+}

@@ -29,10 +29,11 @@ pub struct SearchHit {
     pub title: String,
     pub score: f64,
     pub matched_terms: Vec<String>,
+    pub via_entries: Vec<String>,
 }
 
 /// The lowercase name and file set of the person in `appears_with`. An unknown person has no files.
-fn files_of_person(index: &Index, filter: &SearchFilter) -> PersonFiles {
+pub fn files_of_person(index: &Index, filter: &SearchFilter) -> PersonFiles {
     let name = filter.appears_with.as_ref()?.to_lowercase();
     let files = index
         .docs
@@ -60,7 +61,7 @@ fn passes_filter(doc: &Document, filter: &SearchFilter, with: &PersonFiles) -> b
 
 /// BM25 score per document: each query term is expanded to exact, prefix and typo matches, and each
 /// match adds its weighted score.
-fn score_documents(index: &Index, terms: &[String]) -> HashMap<usize, Matches> {
+pub fn score_documents(index: &Index, terms: &[String]) -> HashMap<usize, Matches> {
     let total = index.docs.len();
     let mut scores: HashMap<usize, Matches> = HashMap::new();
     for query_term in terms {
@@ -80,7 +81,8 @@ fn score_documents(index: &Index, terms: &[String]) -> HashMap<usize, Matches> {
 fn build_hit(doc: &Document, score: f64, matched: HashSet<String>) -> SearchHit {
     let mut matched_terms: Vec<String> = matched.into_iter().collect();
     matched_terms.sort();
-    SearchHit { id: doc.id.clone(), kind: doc.kind, title: doc.title.clone(), score, matched_terms }
+// SearchHit { id: doc.id.clone(), kind: doc.kind, title: doc.title.clone(), score, matched_terms, via_entries }
+    SearchHit { id: doc.id.clone(), kind: doc.kind, title: doc.title.clone(), score, matched_terms, via_entries: Vec::new() }
 }
 
 /// Ranks documents for a query. An empty query lists every document that passes an `appears_in` or
@@ -101,6 +103,17 @@ pub fn search_index(index: &Index, query: &str, filter: &SearchFilter) -> Vec<Se
         .filter(|(i, _)| passes_filter(&index.docs[*i], filter, &with))
         .map(|(i, (score, matched))| build_hit(&index.docs[i], score, matched))
         .collect();
+    // hits.sort_by(|a, b| {
+    //     b.score.partial_cmp(&a.score).unwrap_or(std::cmp::Ordering::Equal).then_with(|| a.title.cmp(&b.title))
+    // });
+    // hits.truncate(MAX_HITS);
+    // hits
+    rank_hits(hits)
+
+}
+
+/// Highest score first, ties by title, at most 20.
+pub(super) fn rank_hits(mut hits: Vec<SearchHit>) -> Vec<SearchHit> {
     hits.sort_by(|a, b| {
         b.score.partial_cmp(&a.score).unwrap_or(std::cmp::Ordering::Equal).then_with(|| a.title.cmp(&b.title))
     });
