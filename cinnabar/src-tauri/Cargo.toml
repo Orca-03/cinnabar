@@ -24,4 +24,16 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tauri-plugin-fs = "2"
 trash = "5.3.0"
+sha2 = "0.11.1"
+chrono = "0.4.45"
+edit-distance = "2.2.2"
+
+# Strip debug symbols from dependencies to stay under the Windows PDB module limit
+[profile.dev.package."*"]
+debug = false
+
+# Optional: Keep line numbers for stack traces in your own code while shrinking the PDB further
+[profile.dev]
+debug = "line-tables-only"
+
 

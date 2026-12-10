@@ -1,37 +1,24 @@
 # Do not implement without permission
 
-## In Project Page
 
-- implement import functionality (read data from text files and convert it to usable data)
-- implement output (results from importing the data)
-- implement preview data
-- remove placeholder data
+## Python Sidecar
 
-## Import Page
+So users do not need to install python and BookNLP GLiNER on their own.
 
-have frontend's StoryIndexWorkspace recieve imported files
+Instead of having a big 6gb install file we need another tauri plugin.
 
-    Have not decided how imports would be organized yet. (date or extraction runs?)
-
-    Python uses extraction.py to each imported file.
-    This creates multiple JSONs of all extracted terms one for each file.
-
-    summarizer.py would be a Tauri rust file instead of a python file.
-    https://github.com/orgs/tauri-apps/discussions/1645
+We decouple and have the user install the model separately via huggingFace. 
 
 
-    (Now we need a python sidecar)
-    If we decouple and have the user install the model separately from huggingFace instead of having a big 6gb install file we need another tauri plugin.
+## Change projectDashboard to display actual pending items
 
-Anyways reworked summarizer calls Tauri command to read files from the "entries directory" and see duplicates. If not then create new entry/ file using Tauri command. Then paste organized JSON results into their respective entries.
-
-The Extracted.json would be sent to tauri. Now I don't need to make a complicated python rust bridge.
-
-Will use serde library again then to read JSON.
-
---
+## Implement source linking module. 
+Used in previewPanel in storyWorkspaceIndex
+Make it work for the linking too
 
 
+## Change BookNLP
+Drop BookNLP replace with a more modern light weight co-reference model 
 
 # CSS
 Have to implement spacing systems either LiftKit or Sajid's

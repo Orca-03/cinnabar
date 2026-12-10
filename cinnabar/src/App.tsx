@@ -1,8 +1,11 @@
 import { useState } from "react";
-import { useActiveProject } from "./context/activeProjectContext";
-import StoryIndexWorkspace from "./pages/StoryIndexWorkspace/storyIndexWorkspace";
-import ProjectDashboard from "./pages/ProjectDashboard/projectDashboard";
+import { useActiveProject } from "@/context/activeProjectContext";
+import StoryIndexWorkspace from "@/pages/StoryIndexWorkspace/storyIndexWorkspace";
+import ProjectDashboard from "@/pages/ProjectDashboard/projectDashboard";
+import BrowsePage from "./pages/Browse/browsePage";
 import "./App.css";
+import { StatusMessageProvider } from "@/context/statusMessageContext";
+import GlobalStatusBar from "@/components/globalStatusBar";
 
 const TABS = ["Projects", "Import", "Browse", "Write"] as const;
 type Tab = (typeof TABS)[number];
@@ -36,6 +39,7 @@ function App() {
   const currentTab = isTabDisabled(activeTab, hasProject) ? "Projects" : activeTab;
 
   return (
+    <StatusMessageProvider>
     <div className="flex flex-col h-screen bg-(--bg) text-(color:--text)">
       <nav className="bg-(--bg-dark) flex border-t border-(color:--text-more-muted)">
         {TABS.map((tab) => (
@@ -55,12 +59,18 @@ function App() {
           <ProjectDashboard onIndex={() => setActiveTab("Import")} />
         ) : currentTab === "Import" ? (
           <StoryIndexWorkspace />
+        ) : currentTab === "Browse" ? (
+          <BrowsePage />
         ) : (
           <p className="p-6 text-(color:--text-muted)">{currentTab} is not built yet.</p>
         )}
       </div>
-      <header className="bg-(--bg-dark) px-4 py-2 text-sm">Tips bar</header> 
+
+        <GlobalStatusBar />
+      
+      {/* <header className="bg-(--bg-dark) px-4 py-2 text-sm">Tips bar</header>  */}
     </div>
+    </StatusMessageProvider>
   );
 }
 

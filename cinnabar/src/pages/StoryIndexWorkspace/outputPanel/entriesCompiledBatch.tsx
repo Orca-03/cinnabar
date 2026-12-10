@@ -6,8 +6,8 @@
  */
 
 
-import { formatBatchName } from "../batchUtils";
-import type { OutputBatchData } from "../mockData";
+import { formatBatchName } from "../shared/batchUtils";
+import type { OutputBatchData } from "../shared/mockData";
 import { EntityGroup } from "./entityGroup";
 
 /**

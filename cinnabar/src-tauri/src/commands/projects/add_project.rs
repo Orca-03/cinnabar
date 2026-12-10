@@ -5,11 +5,6 @@ use serde_json::{json, Value};
 
 use super::{DEFAULT_PROJECT_NAME, SCHEMA_VERSION, METADATA_DIRS};
 
-// Multiple questions for this one
-// This should only appear or run once when cinnabar isn't set up yet, but should cinnabar even have a root folder?
-// I guess so,  a projects folder holding all the projects is that what this is?
-
-
 
 /// The first project name that has no folder yet: "New Project", "New Project 2", and so on.
 fn find_free_name(parent: &Path) -> String {
@@ -31,7 +26,6 @@ fn create_directories(root: &Path) -> Result<(), String> {
     Ok(())
 }
 
-// What's this JSON file for?
 /// Writes a JSON file by writing a temporary file first, then renaming it.
 fn write_json(path: &Path, value: &Value) -> Result<(), String> {
     let temp = path.with_extension("json.tmp");
@@ -50,7 +44,7 @@ fn write_seed_files(root: &Path, name: &str) -> Result<(), String> {
     let metadata = root.join(".cinnabar");
     write_json(
         &metadata.join("file-version-index.json"),
-        &json!({ "schemaVersion": SCHEMA_VERSION, "files": [] }),
+        &json!({ "schemaVersion": SCHEMA_VERSION, "files": {} }),
     )?;
     write_json(
         &metadata.join("entries").join("index.json"),
@@ -89,7 +83,7 @@ fn build_project(root: &Path, name: &str) -> Result<(), String> {
 /// Creates a new project folder under Cinnabar in the home folder and returns its path.
 /// If anything fails, the half-built folder is removed. This is safe because the name was free, so the folder is new.
 #[tauri::command]
-pub async fn add_project(app: tauri::AppHandle) -> Result<String, String> {
+pub async fn add_project(app: AppHandle) -> Result<String, String> {
     let parent = super::projects_root(&app)?;
     let name = find_free_name(&parent);
     let root = parent.join(&name);

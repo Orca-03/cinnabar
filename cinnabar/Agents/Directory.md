@@ -27,6 +27,7 @@
     ├── 📁 src/
     │   ├── 📁 assets/
     │   ├── 📁 components/
+    │   │   └── 📄 confirmDialog.tsx
     │   ├── 📁 shared/
     │   ├── 📁 documentation/
     │   │   ├── 📁 flex-layout/                 # existing, untouched
@@ -36,9 +37,12 @@
     │   │   │   └── 📁 pages/StoryIndexWorkspace/
     │   │   └── 📁 guides/                      # HAND-WRITTEN, never touched by TypeDoc
     │   │       ├── 📄 index.md
-    │   │       └── 📄 highlight-flow.md
+    │   │       ├── 📄 highlight-flow.md
+    │   │       ├── 📄 project-delete-flow.md
+    │   │       └── 📄 import-plan-flow.md
     │   ├── 📁 pages/
     │   │   ├── 📁 ProjectDashboard/
+    │   │   │   ├── 📄 useDeleteProject.ts
     │   │   │   ├── 📁 detail/
     │   │   │   ├── 📁 list/
     │   │   │   └── 📁 shared/
@@ -48,6 +52,27 @@
     │   ├── ⚛️ main.tsx
     │   └── 📘 vite-env.d.ts
     ├── 📁 src-tauri/
+    │   ├── 📁 src/
+    │   │   ├── 📁 commands/
+    │   │   │   ├── 📁 images/
+    │   │   │   ├── 📁 projects/
+    │   │   │   │   ├── 📄 add_project.rs
+    │   │   │   │   ├── 📄 delete_project.rs
+    │   │   │   │   ├── 📄 find_project.rs
+    │   │   │   │   ├── 📄 list_projects.rs
+    │   │   │   │   ├── 📄 project_path.rs
+    │   │   │   │   └── 📄 mod.rs
+    │   │   │   ├── 📁 story_index/
+    │   │   │   │   ├── 📄 classify.rs
+    │   │   │   │   ├── 📄 hashing.rs
+    │   │   │   │   ├── 📄 planned_file.rs
+    │   │   │   │   ├── 📄 plan_import.rs
+    │   │   │   │   ├── 📄 version_store.rs
+    │   │   │   │   ├── 📄 walk.rs
+    │   │   │   │   └── 📄 mod.rs
+    │   │   │   └── 📄 mod.rs
+    │   │   └── 📄 lib.rs
+    │   └── 📋 Cargo.toml
     ├── 🛠️ .gitignore
     ├── 🌐 index.html
     ├── 📋 package-lock.json

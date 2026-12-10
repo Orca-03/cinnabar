@@ -8,6 +8,7 @@ Hand-written guides: this folder.
 - [Dashboard state](./dashboard-state.md)
 - [Project list flow](./project-list-flow.md)
 - [Project delete flow](./project-delete-flow.md)
+- [Import plan flow](./import-plan-flow.md)
 
 ## Component tree
 
@@ -61,6 +62,8 @@ App
     ├── ProjectBanner → useDropZone, pickImagePath, loadImageUrl
     ├── DashboardTabs → DashboardTab
     ├── PendingCard → PendingRow
+    ├── ConfirmDialog
+    ├── useDeleteProject
     └── IndexButton
 ```
 

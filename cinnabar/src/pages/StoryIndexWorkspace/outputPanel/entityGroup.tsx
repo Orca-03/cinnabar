@@ -1,13 +1,13 @@
 import { EntityRow } from "./entityRow";
-import { useTruncate } from "../useTruncate";
+import { useTruncate } from "../shared/useTruncate";
 import MoreButton from "@/components/moreButton";
 
 import type { EntityStatus } from "../../../shared/entityStatus";
 
 import type {
-  EntityData,
-  EntityGroupData,
-} from "../mockData";
+  OutputEntityData,
+  OutputGroupData,
+} from "../shared/mockData";
 
 const VISIBLE_ENTITIES = 4;
 
@@ -27,9 +27,16 @@ const STATUS_RANK: Record<EntityStatus, number> = {
  *
  * @internal
  */
-export function sortBySignificance(entities: EntityData[]): EntityData[] {
+// export function sortBySignificance(entities: OutputEntityData[]): OutputEntityData[] {
+//   return [...entities].sort(
+//     (a, b) => STATUS_RANK[a.status] - STATUS_RANK[b.status],
+//   );
+// }
+export function sortBySignificance(entities: OutputEntityData[]): OutputEntityData[] {
   return [...entities].sort(
-    (a, b) => STATUS_RANK[a.status] - STATUS_RANK[b.status],
+    (a, b) =>
+      (STATUS_RANK[a.status as EntityStatus] ?? Number.MAX_SAFE_INTEGER) -
+      (STATUS_RANK[b.status as EntityStatus] ?? Number.MAX_SAFE_INTEGER),
   );
 }
 
@@ -50,7 +57,7 @@ export function sortBySignificance(entities: EntityData[]): EntityData[] {
  *
  * @internal
  */
-export function EntityGroup({ group }: { group: EntityGroupData }) {
+export function EntityGroup({ group }: { group: OutputGroupData }) {
   const sorted = sortBySignificance(group.entities);
   const { visible, hasMore, expand } = useTruncate(sorted, VISIBLE_ENTITIES);
 
